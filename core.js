@@ -1,0 +1,106 @@
+// Phần lõi không đụng giao diện: đọc giáo trình, lịch ôn, chấm câu, gộp tiến độ. Có tự kiểm ở cuối.
+const DAY = 864e5, STEPS = [0, 1, 3, 7, 14, 30, 60];
+const dkey = (d = new Date()) => d.toLocaleDateString('sv');
+const shift = (k, n) => { const d = new Date(k + 'T12:00'); d.setDate(d.getDate() + n); return dkey(d); };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// ---- Giáo trình ----
+function sections(text) {
+  const out = [];
+  for (const l of text.trim().split('\n')) {
+    if (l[0] === '#') { const [level, title] = l.slice(1).split('|'); out.push({ level, title, rows: [] }); }
+    else if (l.trim()) out.at(-1).rows.push(l);
+  }
+  return out;
+}
+const VOCAB = sections(VOCAB_TEXT).map(s => ({ ...s, id: 'v:' + s.title, words: s.rows.map(r => { const [w, m, ex, exv] = r.split('|'); return { w, m, ex, exv, lv: s.level }; }) }));
+const TALK = sections(TALK_TEXT).map(s => {
+  const cut = r => { const [en, vi] = r.split('|'); return { en, vi }; };
+  return { ...s, id: 't:' + s.title, lines: s.rows.filter(r => r[1] === ':').map(r => ({ who: r[0], ...cut(r.slice(2)) })), keys: s.rows.filter(r => r[0] === '+').map(r => cut(r.slice(1))) };
+});
+const GRAMMAR = sections(GRAMMAR_TEXT).map(s => ({ ...s, id: 'g:' + s.title,
+  rules: s.rows.filter(r => r[0] === '=').map(r => r.slice(1)),
+  egs: s.rows.filter(r => r.startsWith('e:')).map(r => r.slice(2).split('|')),
+  qs: s.rows.filter(r => r[0] === '?').map(r => { const p = r.slice(1).split('|'); return { q: p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1) }; }) }));
+const SOUND = sections(SOUND_TEXT).map(s => ({ ...s, id: 's:' + s.title,
+  rules: s.rows.filter(r => r[0] === '=').map(r => r.slice(1)),
+  pairs: s.rows.filter(r => r.startsWith('p:')).flatMap(r => r.slice(2).split('|').map(p => p.split('/'))),
+  says: s.rows.filter(r => r.startsWith('s:')).map(r => { const [en, vi] = r.slice(2).split('|'); return { en, vi }; }) }));
+
+// ---- Ôn lặp lại ngắt quãng ---- g: 0 quên, 1 khó, 2 nhớ
+function nextCard(c, g, now) {
+  const b = g === 0 ? 0 : g === 1 ? Math.max(c?.b ?? 0, 1) : Math.min((c?.b ?? 0) + 1, STEPS.length - 1);
+  return { b, d: now + STEPS[b] * DAY * (g === 1 ? .5 : 1), t: now };
+}
+function streak(days, today) {
+  let k = days[today] ? today : shift(today, -1), n = 0;
+  while (days[k] > 0) { n++; k = shift(k, -1); }
+  return n;
+}
+
+// ---- So câu ----
+const EXPAND = { "i'm": 'i am', "you're": 'you are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "we're": 'we are', "they're": 'they are', "can't": 'can not', cannot: 'can not', "won't": 'will not', "let's": 'let us', gonna: 'going to', wanna: 'want to', ok: 'okay' };
+const NUM = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+const words = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').trim().split(/\s+/).filter(Boolean)
+  .flatMap(w => (EXPAND[w] || w.replace(/n't$/, ' not').replace(/'ll$/, ' will').replace(/'ve$/, ' have').replace(/'re$/, ' are').replace(/^'|'$/g, '')).split(' ')).map(w => NUM[w] ?? w);
+// Trả về từng từ của câu gốc kèm đúng/thiếu, và tỉ lệ khớp (dãy con chung dài nhất).
+function compare(target, said) {
+  const a = words(target), b = words(said), L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const marks = []; let i = 0, j = 0;
+  while (i < a.length) if (j < b.length && a[i] === b[j]) { marks.push([a[i++], true]); j++; } else if (j < b.length && L[i][j + 1] >= L[i + 1][j]) j++; else marks.push([a[i++], false]);
+  return { marks, score: L[0][0] / Math.max(a.length, b.length, 1) };
+}
+function near(a, b) { // sai tối đa 1 ký tự
+  if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.max(a.length, b.length) < 5) return false;
+  let i = 0; while (a[i] === b[i] && i < a.length) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i);
+}
+// Dạng gốc có thể có của một từ trong bài đọc.
+const stems = w => { w = w.toLowerCase().replace(/[’]/g, "'").replace(/'s$|[^a-z' -]/g, ''); return [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/(.)\1ed$/, '$1'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/(.)\1ing$/, '$1'), w.replace(/ly$/, '')]; };
+
+// ---- Gộp tiến độ hai máy: thẻ lấy lần ôn mới hơn, điểm ngày và bài xong lấy số lớn hơn, từ tự thêm lấy cả hai trừ từ đã xóa.
+const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', set: 0, daily: { d: '', ok: {} } });
+function merge(a, b) {
+  const o = { ...blank(), ...a, cards: { ...a.cards }, days: { ...a.days }, done: { ...a.done }, del: { ...b.del, ...a.del }, mine: [...(a.mine || [])] };
+  for (const k in b.del) o.del[k] = Math.max(o.del[k] || 0, b.del[k]);
+  for (const k in b.cards) if (!o.cards[k] || b.cards[k].t > o.cards[k].t) o.cards[k] = b.cards[k];
+  for (const k in b.days) o.days[k] = Math.max(o.days[k] || 0, b.days[k]);
+  for (const k in b.done) o.done[k] = Math.max(o.done[k] || 0, b.done[k]);
+  for (const w of b.mine || []) if (!o.mine.some(x => x.w === w.w)) o.mine.push(w);
+  o.mine = o.mine.filter(w => !(o.del[w.w] >= (w.t || 0)));
+  for (const k in o.del) if (o.cards[k] && o.cards[k].t <= o.del[k]) delete o.cards[k];
+  if ((b.set || 0) > (a.set || 0)) { o.goal = b.goal; o.level = b.level; o.set = b.set; }
+  const da = a.daily || { d: '' }, db = b.daily || { d: '' };
+  o.daily = da.d === db.d ? { ...db, ...da, ok: { ...db.ok, ...da.ok } } : da.d > db.d ? da : db;
+  return o;
+}
+
+// ---- Đọc câu trả lời của gia sư khi trò chuyện ----
+function parseTalk(text) {
+  const o = { en: '', vi: '', fix: '', why: '', hints: [] };
+  let cur = 'en';
+  for (const raw of text.split('\n')) {
+    const m = raw.match(/^\s*\**(EN|VI|FIX|WHY|HINT)\**\s*:\s*\**\s*(.*)$/); const l = m ? m[2] : raw.trim();
+    if (m) cur = m[1].toLowerCase();
+    if (!l) continue;
+    if (cur === 'hint') o.hints.push(...l.split('|').map(s => s.trim()).filter(Boolean)); else o[cur] += (o[cur] ? ' ' : '') + l;
+  }
+  o.hints = o.hints.slice(0, 3); return o;
+}
+
+// ---- Tự kiểm ----
+{
+  const ok = (c, m) => console.assert(c, 'LỖI core: ' + m);
+  ok(nextCard(undefined, 2, 0).d === DAY && nextCard({ b: 6 }, 2, 0).b === 6 && nextCard({ b: 4 }, 0, 9).d === 9 && nextCard({ b: 3 }, 1, 0).b === 3, 'nextCard');
+  ok(streak({ '2026-12-31': 1, '2027-01-01': 5 }, '2027-01-01') === 2 && streak({ '2026-12-30': 1 }, '2027-01-01') === 0, 'streak');
+  ok(compare("I'm going to the store.", 'I am going to store').score === 5 / 6 && compare('Hi there', 'hi there!').score === 1, 'compare');
+  ok(compare('It takes 10 minutes', 'it takes ten minutes').score === 1, 'số');
+  ok(near('refund', 'refnd') && near('customer', 'custoner') && !near('cat', 'car'), 'near');
+  const m = merge({ cards: { a: { b: 1, t: 1 }, z: { b: 2, t: 2 } }, days: { d: 3 }, mine: [{ w: 'x', t: 1 }], set: 1, goal: 30, del: { z: 5 } }, { cards: { a: { b: 2, t: 9 } }, days: { d: 2 }, mine: [{ w: 'x', t: 1 }, { w: 'y', t: 1 }], del: { x: 4 }, set: 2, goal: 80 });
+  ok(m.cards.a.b === 2 && !m.cards.z && m.days.d === 3 && m.mine.length === 1 && m.mine[0].w === 'y' && m.goal === 80, 'merge');
+  const t = parseTalk('FIX: I went home.\nWHY: quá khứ\nEN: Nice!\nWhat next?\nVI: Hay!\nHINT: a | b');
+  ok(t.fix === 'I went home.' && t.en === 'Nice! What next?' && t.hints.length === 2, 'parseTalk');
+  ok(stems('studies').includes('study') && stems('stopped').includes('stop') && stems('making').includes('make'), 'stems');
+  ok(VOCAB.every(s => s.words.length === 10 && s.words.every(w => w.exv)) && GRAMMAR.every(s => s.qs.length > 2 && s.qs.every(q => q.wrong.length === 2 && q.why)) && TALK.every(s => s.lines.length === 6 && s.lines.every(l => l.vi)) && SOUND.every(s => s.pairs.every(p => p.length === 2)), 'giáo trình thiếu cột');
+}

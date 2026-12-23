@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tuyến Tiếng Anh</title>
+<meta name="description" content="Học tiếng Anh cho người Việt: từ vựng, giao tiếp, ngữ pháp, phát âm, nghe chép, bài đọc và ôn thẻ.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="login" class="band head"><div class="stack">
+<h1>Tuyến Tiếng Anh</h1>
+<p>Mỗi ngày một chuyến: từ mới, giao tiếp, phát âm, nghe chép và ôn tập.</p>
+<form id="auth" class="stack">
+<h2 id="auth-title">Đăng nhập</h2>
+<input id="auth-name" placeholder="Tên gọi của bạn" aria-label="Tên gọi" maxlength="40" autocomplete="nickname" hidden>
+<input id="auth-email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+<input id="auth-pass" type="password" placeholder="Mật khẩu, ít nhất 8 ký tự" aria-label="Mật khẩu" autocomplete="current-password" minlength="8" required>
+<button class="btn main" id="auth-go">Đăng nhập</button>
+<button type="button" class="btn" id="auth-switch">Chưa có tài khoản? Đăng ký</button>
+<p class="mute" id="auth-msg" role="status"></p>
+</form>
+<p class="mute">Nguồn dữ liệu: CEFR-J Wordlist (Open Language Profiles), <a href="https://github.com/open-dict-data/ipa-dict">ipa-dict</a> (MIT), từ điển Anh-Việt của Hồ Ngọc Đức (GPL), câu mẫu <a href="https://tatoeba.org">Tatoeba</a> (CC BY 2.0).</p>
+</div></main>
+<nav id="nav" aria-label="Chức năng" hidden></nav>
+<main id="main" hidden><p class="wait">Đang mở app…</p></main>
+<div id="player" role="dialog" aria-modal="true" aria-label="Bài học" hidden></div>
+<div id="sheet" role="dialog" aria-label="Tra từ" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="login.js"></script>
+</body>
+</html>

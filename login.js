@@ -15,7 +15,15 @@
     e.preventDefault(); if (!sb) return; const email = id('auth-email').value.trim(), password = id('auth-pass').value;
     id('auth-go').disabled = true; msg('Đang xử lý…');
     try {
-      const { data, error } = signUp ? await sb.auth.signUp({ email, password, options: { data: { name: id('auth-name').value.trim().slice(0, 40) } } }) : await sb.auth.signInWithPassword({ email, password });
+      const signIn = () => sb.auth.signInWithPassword({ email, password });
+      let { data, error } = signUp ? await sb.auth.signUp({ email, password, options: { data: { name: id('auth-name').value.trim().slice(0, 40) } } }) : await signIn();
+      // Đăng ký lại email đã có: Supabase giả vờ thành công (identities rỗng) hoặc báo quá nhiều thư, nên thử đăng nhập luôn.
+      if (signUp && !data.session) {
+        const old = await signIn();
+        if (old.data.session) ({ data, error } = old);
+        else if (data.user && !data.user.identities?.length) error = { code: 'user_already_exists' };
+      }
+      if (signUp && error?.code === 'user_already_exists') id('auth-switch').onclick();
       if (error) msg(ERR[error.code] || 'Chưa được: ' + error.message);
       else if (!data.session) msg('Mở email để xác nhận tài khoản, rồi quay lại đăng nhập.');
       else enter(data.session);

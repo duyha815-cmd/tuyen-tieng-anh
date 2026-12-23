@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bg:light-dark(#ffffff,#0e1122);--panel:light-dark(#f3f4f9,#191d35);--ink:light-dark(#12142b,#eef0fb);--mute:light-dark(#5a5e78,#a7acc9);--line:light-dark(#d6d9e6,#333959);
   --blue:light-dark(#0019a8,#8fa2ff);--field:light-dark(#0019a8,#141d63);--on:light-dark(#ffffff,#0e1122);
   --ok:light-dark(#0b7a3b,#5fd694);--okbg:light-dark(#ddf3e5,#123524);--no:light-dark(#c3161c,#ff8b87);--nobg:light-dark(#fde4e2,#431a1e);

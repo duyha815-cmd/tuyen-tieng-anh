@@ -32,6 +32,7 @@ a{color:var(--blue)}
 #main{padding-bottom:96px}
 .band{padding:26px max(18px,env(safe-area-inset-right,0px),calc(50% - 450px)) 26px max(18px,env(safe-area-inset-left,0px),calc(50% - 450px))}
 .band.head{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+@media(max-width:899px){#nav .wide{display:none}}
 @media(min-width:900px){
   #nav{inset:0 auto 0 0;width:196px;grid-auto-flow:row;align-content:start;gap:4px;padding:26px 12px;border:0;border-right:1px solid var(--line)}
   #nav a{grid-template-columns:28px 1fr;justify-items:start;align-items:center;gap:12px;padding:12px;font-size:16px}
@@ -62,6 +63,9 @@ a{color:var(--blue)}
 .track{height:10px;border-radius:99px;background:var(--panel);overflow:hidden}.track i{display:block;height:100%;background:var(--c);border-radius:99px}
 .alt{background:var(--panel)}.alt .track{background:var(--bg)}
 
+.me{color:inherit;font-weight:600;padding:10px 0}
+.week{display:grid;gap:12px;background:var(--panel);border-radius:14px;padding:18px;margin-top:18px}.week .btn:not(.main){background:var(--bg)}.week .ga .dot{background:var(--panel)}.week .ga .done .dot{background:var(--c)}
+.alt .ga .dot{background:var(--panel)}.alt .ga .done .dot{background:var(--c)}
 /* Chọn tuyến và danh sách ga */
 .seg{display:flex;gap:8px;overflow-x:auto;padding:3px;scrollbar-width:none}
 .seg button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--c,var(--blue));background:none;font-weight:600}
@@ -74,7 +78,7 @@ a{color:var(--blue)}
 .ga .done .dot{background:var(--c)}.ga .now .dot{left:3px;margin-top:-15px;width:30px;height:30px;border-color:var(--ink)}
 .ga button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;min-height:60px}
 .ga li:last-child button{border-bottom:0}
-.ga b{display:block;font-size:18px;font-weight:600}.ga .now b{font-weight:700}
+.ga button>span:last-child{flex:none}.ga b{display:block;font-size:18px;font-weight:600}.ga .now b{font-weight:700}
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 28px}.links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}.links span{display:block;color:var(--ink);font-size:16px}
 
 /* Màn học */

@@ -27,6 +27,18 @@ const SOUND = sections(SOUND_TEXT).map(s => ({ ...s, id: 's:' + s.title,
   pairs: s.rows.filter(r => r.startsWith('p:')).flatMap(r => r.slice(2).split('|').map(p => p.split('/'))),
   says: s.rows.filter(r => r.startsWith('s:')).map(r => { const [en, vi] = r.slice(2).split('|'); return { en, vi }; }) }));
 
+// ---- Lộ trình 52 tuần ---- week: {n, lv, part, t: chủ đề, goal, ids: bài nền}
+const PARTS = [], WEEKS = [];
+for (const l of ROADMAP_TEXT.trim().split('\n')) {
+  const p = l.split('|');
+  if (l[0] === '#') PARTS.push({ lv: p[0].slice(1), t: p[1], need: +p[2], goal: p[3], weeks: [] });
+  else { const w = { n: WEEKS.length + 1, lv: PARTS.at(-1).lv, part: PARTS.at(-1), t: p[0], goal: p[1], ids: p[2] ? p[2].split(';') : [] }; WEEKS.push(w); w.part.weeks.push(w); }
+}
+const LESSON = new Map([...VOCAB, ...TALK, ...GRAMMAR, ...SOUND].map(t => [t.id, t]));
+// Tuần tính từ thứ Hai; bắt đầu từ thứ Năm trở đi thì tuần 1 kéo sang hết tuần sau (giống week trong bai-moi.py).
+const monday = k => shift(k, -((new Date(k + 'T12:00').getDay() + 6) % 7));
+const weekOf = (k, begin) => Math.min(52, Math.max(1, Math.round((new Date(monday(k) + 'T12:00') - new Date(monday(shift(begin, 4)) + 'T12:00')) / DAY / 7) + 1));
+
 // ---- Ôn lặp lại ngắt quãng ---- g: 0 quên, 1 khó, 2 nhớ
 function nextCard(c, g, now) {
   const b = g === 0 ? 0 : g === 1 ? Math.max(c?.b ?? 0, 1) : Math.min((c?.b ?? 0) + 1, STEPS.length - 1);
@@ -60,7 +72,7 @@ function near(a, b) { // sai tối đa 1 ký tự
 const stems = w => { w = w.toLowerCase().replace(/[’]/g, "'").replace(/'s$|[^a-z' -]/g, ''); return [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/(.)\1ed$/, '$1'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/(.)\1ing$/, '$1'), w.replace(/ly$/, '')]; };
 
 // ---- Gộp tiến độ hai máy: thẻ lấy lần ôn mới hơn, điểm ngày và bài xong lấy số lớn hơn, từ tự thêm lấy cả hai trừ từ đã xóa.
-const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', set: 0, daily: { d: '', ok: {} } });
+const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', begin: '', from: 1, set: 0, daily: { d: '', ok: {} } });
 function merge(a, b) {
   const o = { ...blank(), ...a, cards: { ...a.cards }, days: { ...a.days }, done: { ...a.done }, del: { ...b.del, ...a.del }, mine: [...(a.mine || [])] };
   for (const k in b.del) o.del[k] = Math.max(o.del[k] || 0, b.del[k]);
@@ -70,7 +82,8 @@ function merge(a, b) {
   for (const w of b.mine || []) if (!o.mine.some(x => x.w === w.w)) o.mine.push(w);
   o.mine = o.mine.filter(w => !(o.del[w.w] >= (w.t || 0)));
   for (const k in o.del) if (o.cards[k] && o.cards[k].t <= o.del[k]) delete o.cards[k];
-  if ((b.set || 0) > (a.set || 0)) { o.goal = b.goal; o.level = b.level; o.set = b.set; }
+  if ((b.set || 0) > (a.set || 0)) { o.goal = b.goal; o.level = b.level; o.set = b.set; o.begin = b.begin || a.begin || ''; o.from = b.from || 1; }
+  else if (b.begin && (!o.begin || (a.set || 0) === (b.set || 0) && b.begin < o.begin)) { o.begin = b.begin; o.from = b.from || 1; }
   const da = a.daily || { d: '' }, db = b.daily || { d: '' };
   o.daily = da.d === db.d ? { ...db, ...da, ok: { ...db.ok, ...da.ok } } : da.d > db.d ? da : db;
   return o;
@@ -99,6 +112,9 @@ function parseTalk(text) {
   ok(near('refund', 'refnd') && near('customer', 'custoner') && !near('cat', 'car'), 'near');
   const m = merge({ cards: { a: { b: 1, t: 1 }, z: { b: 2, t: 2 } }, days: { d: 3 }, mine: [{ w: 'x', t: 1 }], set: 1, goal: 30, del: { z: 5 } }, { cards: { a: { b: 2, t: 9 } }, days: { d: 2 }, mine: [{ w: 'x', t: 1 }, { w: 'y', t: 1 }], del: { x: 4 }, set: 2, goal: 80 });
   ok(m.cards.a.b === 2 && !m.cards.z && m.days.d === 3 && m.mine.length === 1 && m.mine[0].w === 'y' && m.goal === 80, 'merge');
+  ok(weekOf('2026-12-24', '2026-12-24') === 1 && weekOf('2027-01-03', '2026-12-24') === 1 && weekOf('2027-01-04', '2026-12-24') === 2 && weekOf('2026-12-28', '2026-12-21') === 2, 'weekOf');
+  ok(merge({ begin: '2027-01-05' }, { begin: '2026-12-24' }).begin === '2026-12-24' && merge({ begin: '2026-12-01', from: 14, set: 5 }, { begin: '2026-11-01' }).from === 14 && merge({ begin: '2027-01-05' }, { set: 3 }).begin === '2027-01-05', 'merge lộ trình');
+  const ids = WEEKS.flatMap(w => w.ids); ok(WEEKS.length === 52 && ids.length === LESSON.size && new Set(ids).size === ids.length && ids.every(i => LESSON.has(i)), 'lộ trình thiếu hoặc trùng bài: ' + [...LESSON.keys()].filter(i => !ids.includes(i)).concat(ids.filter(i => !LESSON.has(i))));
   const t = parseTalk('FIX: I went home.\nWHY: quá khứ\nEN: Nice!\nWhat next?\nVI: Hay!\nHINT: a | b');
   ok(t.fix === 'I went home.' && t.en === 'Nice! What next?' && t.hints.length === 2, 'parseTalk');
   ok(stems('studies').includes('study') && stems('stopped').includes('stop') && stems('making').includes('make'), 'stems');

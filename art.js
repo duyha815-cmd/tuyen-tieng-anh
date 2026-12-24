@@ -74,7 +74,7 @@ function artOf(w) { // từ có hình riêng, hình soạn kèm bài, hoặc mư
 }
 function pict(w, cls = '') {
   const a = artOf(w), n = hash(w.w), pics = a?.pics || [['happy.wave', 'think.think', 'laugh.point', 'happy.hold'][n % 4], '💬'];
-  return h('span.art' + cls + (a?.move ? '.m-' + a.move : '') + (pics.length > 1 ? '.many' : ''), { 'aria-hidden': 'true', css: `--tint:${TINT[n % 6]}` }, pics.map((p, i) => p[0] === '#' ? h('span.txt.p' + i, 0, p.slice(1)) : h('span.p' + i, 0, /^[a-z]+\./.test(p) ? person(p, n >>> 3) : p)));
+  return h('span.art' + cls + (a?.move ? '.m-' + a.move : '') + (pics.length > 1 ? '.many' : ''), { 'aria-hidden': 'true', css: `--tint:${TINT[n % 6]}` }, pics.map((p, i) => p[0] === '#' ? h('span.txt.p' + i + (p.length > 4 ? '.dai' : ''), 0, p.slice(1)) : h('span.p' + i, 0, /^[a-z]+\./.test(p) ? person(p, n >>> 3) : p)));
 }
 // Tự kiểm: mọi từ trong giáo trình có hình riêng, mọi nhân vật gọi tên đúng
 for (const t of VOCAB) for (const w of t.words) if (!ART.has(w.w.toLowerCase())) console.error('LỖI art, thiếu hình:', w.w);

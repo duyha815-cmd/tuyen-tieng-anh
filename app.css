@@ -52,8 +52,8 @@ a{color:var(--blue)}
 .toi{--sky:linear-gradient(#0f1a66,#3547b8);--far:#24338f;--win:#ffe28a;--sol:#fff3c4;--cl:#5a6bd6}
 .hero,.scene-box{background:var(--sky);color:#12142b;overflow:clip}.hero.toi{color:#fff}
 .scene-box{border-radius:18px;padding-top:26px}
-.scene{position:relative;height:clamp(150px,24vw,210px);overflow:clip}
-.city{position:absolute;inset:0 0 26px;width:100%;height:calc(100% - 26px)}
+.scene{position:relative;height:clamp(150px,17vw,340px)}.scene-box .scene{height:160px}
+.city{overflow:visible;position:absolute;inset:0 0 26px;width:100%;height:calc(100% - 26px)}
 .city .far{fill:var(--far)}.city .win{fill:var(--win)}.city .sun{fill:var(--sol)}.city .cl{fill:var(--cl);opacity:.9}
 .via{position:absolute;inset:auto 0 0;height:26px;background:linear-gradient(#12142b 5px,#5d6384 5px 8px,#7c83a6 8px 15px,#0000 15px),repeating-linear-gradient(90deg,#666d90 0 12px,#3d4367 12px 96px)}
 .train{position:absolute;bottom:20px;left:calc(12px + var(--p)*(100% - var(--tw) - 24px));width:var(--tw);--tw:clamp(140px,22vw,200px);transition:left 1.5s cubic-bezier(.35,.05,.2,1)}

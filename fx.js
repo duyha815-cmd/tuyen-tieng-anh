@@ -1,5 +1,4 @@
 // Hoạt ảnh, âm thanh, tàu Tí và các dạng bài tập kiểu trò chơi. Nạp trước app.js; h, S, run... của app.js chỉ dùng lúc chạy.
-const svg = s => { const t = document.createElement('template'); t.innerHTML = s.trim(); return t.content.firstElementChild; }; // chỉ nhận chuỗi viết sẵn trong file này
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mv = (el, kf, ms = 260, o = {}) => calm() || !el?.animate ? Promise.resolve() : (el.animate(kf, { duration: ms, easing: 'cubic-bezier(.3,1.4,.5,1)', ...o }), new Promise(r => setTimeout(r, ms))); // hẹn giờ thay vì .finished: cửa sổ bị ẩn thì hoạt ảnh đứng, bài vẫn phải đi tiếp
 const later = (ms, it, f) => setTimeout(() => run?.cur === it && f(), ms); // bỏ qua nếu đã sang câu khác
@@ -53,9 +52,12 @@ const partOf = () => { const x = new Date().getHours(); return x >= 5 && x < 15 
 const scene = (p, sign) => { const d = h('div.scene', { css: `--p:${Math.min(1, Math.max(0, p))}` }); d.append(svg(CITY), h('div.via'), h('div.stop', 0, sign || ''), svg(TRAIN)); return d; };
 
 // ===== Hình minh họa cho từ =====
-const PIC = Object.fromEntries('name📛;live🏠;job💼;hobby🎨;language🗣️;country🗺️;parents👨‍👩‍👧;brother👦;sister👧;husband🤵;wife👰;friend🧑‍🤝‍🧑;grandmother👵;early🌅;breakfast🍳;rice🍚;chicken🍗;beef🥩;vegetable🥦;fruit🍎;hungry😋;thirsty🥤;sweet🍬;spicy🌶️;room🛋️;kitchen🍽️;bathroom🛁;bed🛏️;door🚪;window🪟;key🔑;fridge🧊;give🎁;wait⏳;buy🛒;pay💳;call📞;sleep😴;big🐘;small🐜;expensive💎;tired😩;hot🥵;cold🥶;rain🌧️;sunny☀️;cloudy☁️;wind💨;umbrella☂️;bus🚌;train🚆;motorbike🛵;drive🚗;walk🚶;ticket🎫;airport✈️;traffic🚦;shirt👕;shoes👟;color🌈;price🏷️;store🏪;head🙂;hand✋;eye👁️;sick🤢;doctor🧑‍⚕️;medicine💊;fever🤒;excited🤩;nervous😬;bored😑;angry😡;surprised😲;proud😎;lonely🥺;relaxed😌;shy😳;funny😂;lazy🦥;menu📋;bill🧾;salty🧂;snack🍿;takeaway🥡;left⬅️;right➡️;straight⬆️;bridge🌉;quiet🤫;luggage🧳;passport🛂;beach🏖️;movie🎬;band🎸;novel📖;gym🏋️;match⚽;win🏆;run🏃;strong💪;screen🖥️;battery🔋;charge🔌;password🔒;download📥;upload📤;search🔍;link🔗;comment💬;boss👔;meeting👥;report📊;deadline⏰;file📁;print🖨️;salary💰;day off🏝️;delivery🚚;cart🛒;package📦;customer🙋;apologize🙇;damaged💔;reply↩️;receipt🧾;cash💵;save🐷;wake up⏰;turn on💡;learn📚;forget🤯;interview🎤;promotion📈;schedule📅;agree👍;disagree👎;warehouse🏭;profit🤑;target🎯;launch🚀;decrease📉;increase📈;break up💔;crush😍;date🌹;promise🤞;news📰;government🏛️;law⚖️;accident🚑;environment🌳;recycle♻️;climate🌡️;flood🌊;nature🌿;energy⚡;wildlife🦁;stress😫;take a break☕;calm down🧘;balance⚖️;grateful🙏;a piece of cake🍰;hit the sack😴;awesome🤩;do the dishes🧽;take a photo📸;coffee☕;water💧;dog🐕;cat🐈;book📕;phone📱;car🚗;egg🥚;milk🥛;tea🍵;bread🍞;fish🐟;school🏫;music🎵'.split(';').map(x => { const m = /^([a-z ]+)(.+)$/.exec(x); return [m[1], m[2]]; }));
-const pic = w => PIC[w.toLowerCase()];
-const pics = w => pic(w) && h('span.pic', { 'aria-hidden': 'true' }, pic(w));
+const QUIZ = new Set('name;live;job;hobby;language;country;parents;brother;sister;husband;wife;friend;grandmother;early;breakfast;rice;chicken;beef;vegetable;fruit;hungry;thirsty;sweet;spicy;room;kitchen;bathroom;bed;door;window;key;fridge;give;wait;buy;pay;call;sleep;big;small;expensive;tired;hot;cold;rain;sunny;cloudy;wind;umbrella;bus;train;motorbike;drive;walk;ticket;airport;traffic;shirt;shoes;color;price;store;head;hand;eye;sick;doctor;medicine;fever;excited;nervous;bored;angry;surprised;proud;lonely;relaxed;shy;funny;lazy;menu;bill;salty;snack;takeaway;left;right;straight;bridge;quiet;luggage;passport;beach;movie;band;novel;gym;match;win;run;strong;screen;battery;charge;password;download;upload;search;link;comment;boss;meeting;report;deadline;file;print;salary;day off;delivery;cart;package;customer;apologize;damaged;reply;receipt;cash;save;wake up;turn on;learn;forget;interview;promotion;schedule;agree;disagree;warehouse;profit;target;launch;decrease;increase;break up;crush;date;promise;news;government;law;accident;environment;recycle;climate;flood;nature;energy;wildlife;stress;take a break;calm down;balance;grateful;a piece of cake;hit the sack;awesome;do the dishes;take a photo;coffee;water;dog;cat;book;phone;car;egg;milk;tea;bread;fish;school;music;family;baby;child;man;woman;money;night;year;clock;hello;happy;sad;eat;drink;cook;read;listen;play;swim;fly;dance;sing;teacher;student;police;farmer;hospital;bank;hotel;restaurant;park;city;road;river;sea;mountain;tree;flower;sun;moon;star;sky;snow;fire;bird;horse;cow;pig;duck;bear;lion;monkey;elephant;mouse;snake;apple;banana;orange;grape;lemon;strawberry;tomato;potato;carrot;onion;cheese;butter;cake;pizza;sandwich;salad;ice cream;chocolate;cup;bottle;knife;spoon;chair;lamp;mirror;box;bag;hat;dress;coat;glasses;ring;pen;pencil;paper;letter;email;computer;camera;radio;television show;game;basketball;tennis;guitar;piano;gift;party;birthday;king;queen;ship;boat;plane;airplane;bicycle;bike;taxi;truck;world;map;flag;ear;nose;mouth;tooth;leg;foot;arm;heart;brain;hair;idea;answer;number;black;white;red;blue;green;yellow;brown;purple'.split(';')); // từ có hình đủ rõ để đố
+const pic = w => { const p = QUIZ.has(w.toLowerCase()) && ART.get(w.toLowerCase())?.pics[0]; return p && !p.startsWith('happy') ? p : ''; };
+
+// Nhân vật nói câu hỏi trong bong bóng; judge() đổi nét mặt theo kết quả
+const ask1 = (key, ...kids) => { const n = hash(String(key)), p = person(['happy.point', 'think.think', 'happy.hold', 'happy.wave'][n % 4], n >>> 3); p.dataset.who = n >>> 3; return h('div.ask', 0, p, h('div.bub', 0, kids)); };
+const react = ok => { const p = document.querySelector('.ask>.per'); p?.replaceWith(person(ok ? 'laugh.up' : 'sad.down', +p.dataset.who)); };
 
 // ===== Dạng bài mới =====
 const blankOf = w => { const m = w.ex && new RegExp('(^|[^A-Za-z])(' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i').exec(w.ex); if (!m) return null; const at = m.index + m[1].length; return [w.ex.slice(0, at), m[2], w.ex.slice(at + m[2].length)]; };
@@ -63,7 +65,7 @@ const PLAYS = {
   pic(it) { // nghe hoặc đọc từ, chọn hình
     const list = shuffle([it.word, ...it.other]).map((w, i) => { const b = h('button.pcard', { type: 'button', 'aria-label': w.m, onclick: () => {
       if (!keys.length) return; const ok = w === it.word; list.forEach((x, j) => { x.disabled = true; if (x.word === it.word) x.classList.add('ok'); x.append(h('small', 0, x.word.m)); }); if (!ok) b.classList.add('no'), wrongShake(b); say(it.word.w);
-      judge(ok, it, h('p', 0, `${it.word.w}: ${it.word.m}`)); } }, h('kbd', 0, i + 1), h('span.pic', { 'aria-hidden': 'true' }, pic(w.w))); b.word = w; return b; });
+      judge(ok, it, h('p', 0, `${it.word.w}: ${it.word.m}`)); } }, h('kbd', 0, i + 1), pict(w)); b.word = w; return b; });
     stage(h('p.mute', 0, it.blind ? 'Nghe và chọn hình' : 'Hình nào đúng?'), it.blind ? h('div', 0, playBtn(it.word.w, 'từ cần chọn', true)) : h('div.row', 0, h('p.word', 0, it.word.w), playBtn(it.word.w)), h('div.pgrid', 0, list));
     foot('', h('span.mute', 0, 'Phím 1 đến ' + list.length + ' để chọn')); keys = list; say(it.word.w);
   },
@@ -89,7 +91,7 @@ const PLAYS = {
     const put = b => { if (over) return; snd('pop'); fly(b, () => (b.parentNode === pool ? slots : pool).append(b)); if (slots.children.length === w.length) end(); };
     const end = () => { over = true; const got = [...slots.children].map(b => b.textContent).join(''), ok = got === w; slots.classList.add(ok ? 'ok' : 'no'); [...slots.children].forEach((b, i) => ok && mv(b, [{ transform: 'none' }, { transform: 'translateY(-12px)' }, { transform: 'none' }], 320, { delay: i * 45 })); document.querySelectorAll('.abc button,.slots button').forEach(b => b.disabled = true); say(w); judge(ok, it, [!ok && h('p', 0, 'Đáp án: ' + w), it.vi && h('p.mute', 0, it.vi)]); };
     slots.style.setProperty('--n', w.length);
-    stage(h('p.mute', 0, 'Ghép chữ thành từ'), h('div.row', 0, pics(w), h('p.q', 0, it.q)), h('div', 0, playBtn(w, 'Nghe gợi ý')), slots, pool);
+    stage(h('p.mute', 0, 'Ghép chữ thành từ'), h('div.row', 0, pict({ w }), h('p.q.grow', 0, it.q)), h('div', 0, playBtn(w, 'Nghe gợi ý')), slots, pool);
     foot('', btn('Không biết', () => over || end(), '.sm'), h('span.mute', 0, 'Gõ phím hoặc chạm chữ'));
     run.key = k => { if (k === 'Backspace') slots.lastChild && put(slots.lastChild); else { const b = [...pool.children].find(x => x.textContent === k.toLowerCase()); b && put(b); } };
   },
@@ -97,7 +99,7 @@ const PLAYS = {
     const hole = h('span.hole', 0, ' '), list = shuffle([it.right, ...it.wrong]).map(t => { const b = h('button', { type: 'button', onclick: async () => {
       if (!keys.length) return; keys = []; const ok = t === it.right; list.forEach(x => x.disabled = true); await fly(b, () => hole.replaceChildren(b)); if (run?.cur !== it) return;
       hole.classList.add(ok ? 'ok' : 'no'); if (ok) b.textContent = it.form; else wrongShake(hole); say(it.full); judge(ok, it, !ok && h('p', 0, 'Đáp án: ' + it.full)); } }, t); return b; });
-    stage(h('p.mute', 0, 'Chọn từ thả vào chỗ trống'), h('p.q.gap', 0, it.a, hole, it.b), h('p.mute', 0, it.vi), h('div.tiles', 0, list)); foot('', h('span.mute', 0, 'Phím 1 đến ' + list.length + ' để chọn')); keys = list;
+    stage(h('p.mute', 0, 'Chọn từ thả vào chỗ trống'), ask1(it.full, h('p.q.gap', 0, it.a, hole, it.b), h('p.mute', 0, it.vi)), h('div.tiles', 0, list)); foot('', h('span.mute', 0, 'Phím 1 đến ' + list.length + ' để chọn')); keys = list;
   },
   chat(it) { // nhắn tin: máy nói vai A, người học chọn câu cho vai B
     const log = h('div.chat', { 'aria-live': 'polite' }), box = h('div.stack'); let i = 0, miss = 0; const all = TALK.flatMap(t => t.lines).map(l => l.en), low = () => $('stage').scrollTo({ top: 1e6, behavior: calm() ? 'auto' : 'smooth' });
@@ -105,7 +107,7 @@ const PLAYS = {
     const next = () => {
       const l = it.lines[i++]; box.replaceChildren(); if (!l) { run.asked || (run.asked = 1); return cont('Tiếp tục', miss ? '' : 'ok', h('b', 0, miss ? 'Xong cuộc trò chuyện' : 'Đáp trúng hết, rất tự nhiên!')); }
       if (l.who === 'B') return choose(l);
-      const dots = h('div.say.dots', { 'aria-label': 'Đang nhắn' }, h('i'), h('i'), h('i')); log.append(dots); low();
+      const dots = h('div.say.dots', { 'aria-label': 'Đang nhắn' }, h('i'), h('i'), h('i')); log.append(h('div.arow', 0, person('happy.down', hash(it.title)), dots)); low();
       later(calm() ? 100 : 750, it, () => { const b = said(l); dots.replaceWith(b); mv(b, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }]); say(l.en); low(); later(calm() ? 200 : Math.min(2600, 500 + l.en.length * 45), it, next); });
     };
     const choose = l => {

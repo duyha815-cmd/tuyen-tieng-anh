@@ -17,10 +17,11 @@
 <p>Mỗi ngày một chuyến: từ mới, giao tiếp, phát âm, nghe chép và ôn tập.</p>
 <form id="auth" class="stack">
 <h2 id="auth-title">Đăng nhập</h2>
-<input id="auth-name" placeholder="Tên gọi của bạn" aria-label="Tên gọi" maxlength="40" autocomplete="nickname" hidden>
+<input id="auth-name" placeholder="Tên gọi của bạn" aria-label="Tên gọi" maxlength="40" autocomplete="nickname" hidden disabled>
 <input id="auth-email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
 <input id="auth-pass" type="password" placeholder="Mật khẩu, ít nhất 8 ký tự" aria-label="Mật khẩu" autocomplete="current-password" minlength="8" required>
 <button class="btn main" id="auth-go">Đăng nhập</button>
+<button type="button" class="btn" id="auth-forgot">Quên mật khẩu?</button>
 <button type="button" class="btn" id="auth-switch">Chưa có tài khoản? Đăng ký</button>
 <p class="mute" id="auth-msg" role="status"></p>
 </form>

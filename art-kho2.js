@@ -286,3 +286,6 @@ uncomfortably=😣 🪑;understandable,understanding=laugh.point 💡;unfairly=�
 wasteful=🗑️ 🍔;weaken,weakly,weakness=😩 🪶;westward=🧭 🌇;widen=↔️ 🛣️;worrying=sad.cover 💭;worsen=📉 😖/drop;wrongly=❌ 📝;youthful=🧒 🌱
 `;
 addArt(KHO2_TEXT);
+// Tự kiểm: mọi từ trong giáo trình có hình riêng, mọi nhân vật gọi tên đúng
+for (const t of VOCAB) for (const w of t.words) if (!ART.has(w.w.toLowerCase()) && !w.art) console.error('LỖI art, thiếu hình:', w.w);
+for (const [k, a] of ART) for (const p of a.pics) if (/^[a-z.]+$/.test(p) && !(FACE[p.split('.')[0]] && POSE[p.split('.')[1]])) console.error('LỖI art, sai nhân vật:', k, p);

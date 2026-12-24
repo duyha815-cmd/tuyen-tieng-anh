@@ -162,6 +162,60 @@ A:Do you really think so?|Cậu nghĩ thật thế à?
 B:Of course. Let's study together this time.|Tất nhiên. Lần này học cùng nhau đi.
 +Hang in there.|Cố lên nhé.
 +It's not the end of the world.|Chưa phải tận thế đâu mà.
+#B1|Lỡ chuyến bay
+A:I'm sorry, your connecting flight has already left.|Rất tiếc, chuyến nối của anh đã bay rồi.
+B:Oh no. My first flight was two hours late.|Ôi không. Chuyến đầu của tôi bị trễ hai tiếng.
+A:I understand. Let me check the next available flight.|Tôi hiểu. Để tôi xem chuyến gần nhất còn chỗ.
+B:Is there anything tonight? I have a meeting tomorrow.|Tối nay còn chuyến nào không? Mai tôi có cuộc họp.
+A:The next one is at six in the morning.|Chuyến kế tiếp là sáu giờ sáng.
+B:Okay. Will you pay for a hotel room?|Được. Hãng có trả tiền khách sạn không?
++Could you put me on the next flight?|Xếp tôi vào chuyến kế tiếp được không?
++I'd like that in writing, please.|Cho tôi xin xác nhận bằng văn bản.
+#B1|Tranh luận vui
+A:Cats are clearly better than dogs.|Rõ ràng mèo hơn chó.
+B:No way! A dog is happy when you come home.|Còn lâu! Chó mừng khi mình về nhà.
+A:Sure, but you have to walk it every day.|Ừ, nhưng ngày nào cũng phải dắt nó đi dạo.
+B:That's a good point, but walking keeps you healthy.|Ý đó đúng, nhưng đi bộ giúp mình khỏe.
+A:Fair enough. Still, cats are cleaner.|Cũng phải. Nhưng mèo sạch hơn.
+B:Let's agree to disagree, then.|Thôi mỗi người một ý vậy.
++I see your point, but hear me out.|Tôi hiểu ý bạn, nhưng nghe tôi nói đã.
++You've almost convinced me.|Bạn gần như thuyết phục được tôi rồi.
+#B1|Nói chuyện về phong tục
+A:What do people do at Tet in Vietnam?|Tết ở Việt Nam mọi người làm gì?
+B:We clean the house and visit our relatives.|Chúng tôi dọn nhà và đi thăm họ hàng.
+A:Is it okay to bring a gift?|Mang quà đến có được không?
+B:Yes, fruit or sweets are a safe choice.|Được, trái cây hoặc bánh kẹo là an toàn.
+A:Is there anything I should avoid?|Có điều gì tôi nên tránh không?
+B:Don't sweep the floor on the first day.|Đừng quét nhà vào mùng Một.
++Is it rude to say no?|Từ chối có bất lịch sự không?
++In my country, we do it differently.|Ở nước tôi thì làm khác.
+#B1|Mở đầu bài nói
+A:Good morning, everyone. Can you all hear me?|Chào buổi sáng. Mọi người nghe rõ tôi không?
+B:Yes, we can hear you clearly.|Có, chúng tôi nghe rõ.
+A:Today I'd like to talk about saving time.|Hôm nay tôi muốn nói về tiết kiệm thời gian.
+B:Will there be time for questions?|Có thời gian để hỏi không?
+A:Sure. Please save your questions for the end.|Có chứ. Mọi người để câu hỏi đến cuối nhé.
+B:Great. I already have two.|Tuyệt. Tôi có sẵn hai câu rồi.
++Let me start with a short story.|Để tôi bắt đầu bằng một câu chuyện ngắn.
++That brings me to my next point.|Điều đó dẫn tôi sang ý tiếp theo.
+#B1|Trò chuyện dài hơi
+A:So, what brought you to this event?|Điều gì đưa bạn đến sự kiện này?
+B:A friend invited me. I love live music.|Bạn tôi rủ. Tôi mê nhạc sống.
+A:Same here! Who was the last band you saw?|Tôi cũng vậy! Ban nhạc gần nhất bạn xem là ai?
+B:A small local band. They were surprisingly good.|Một ban nhạc nhỏ địa phương. Hay bất ngờ luôn.
+A:Speaking of local things, have you tried the food here?|Nói đến đồ địa phương, bạn thử đồ ăn ở đây chưa?
+B:Not yet. What would you recommend?|Chưa. Bạn gợi ý món gì?
++Tell me more about that.|Kể thêm cho tôi nghe đi.
++It was great talking to you. Let's keep in touch.|Nói chuyện với bạn vui lắm. Giữ liên lạc nhé.
+#B1|Một năm nhìn lại
+A:How has this year been for you?|Năm nay của bạn thế nào?
+B:Busy, but I've learned a lot.|Bận rộn, nhưng tôi học được nhiều.
+A:What are you most proud of?|Bạn tự hào nhất về điều gì?
+B:I can finally hold a conversation in English.|Cuối cùng tôi đã trò chuyện được bằng tiếng Anh.
+A:That's huge! What's next?|Tuyệt quá! Tiếp theo là gì?
+B:I'm thinking of taking the TOEIC test.|Tôi đang tính thi TOEIC.
++I've come a long way.|Tôi đã tiến bộ nhiều rồi.
++My goal for next year is simple.|Mục tiêu năm sau của tôi rất đơn giản.
 `;
 
 // NGỮ PHÁP. "=" giải thích (nhiều dòng), "e:" ví dụ|dịch, "?" câu hỏi|đáp án đúng|sai|sai|giải thích.
@@ -358,6 +412,341 @@ e:Have you been waiting long?|Bạn đợi lâu chưa?
 ?It has been ___ all day.|raining|rained|rain|Has been + ing.
 ?How long ___ you been working here?|have|are|did|You dùng have.
 ?She's tired because she ___ been running.|has|is|was|She dùng has.
+#A1|There is, there are
+=There is đi với một thứ hoặc thứ không đếm được. There are đi với từ hai thứ trở lên.
+=Câu hỏi đảo lên đầu: Is there, Are there. Phủ định: there isn't, there aren't.
+e:There is a cat on the bed.|Có một con mèo trên giường.
+e:Are there any shops near here?|Gần đây có cửa hàng nào không?
+?There ___ two chairs in the room.|are|is|be|Two chairs là số nhiều.
+?There ___ some milk in the fridge.|is|are|have|Milk không đếm được nên dùng is.
+?___ there a bank near here?|Is|Are|Does|A bank là số ít.
+?There ___ any eggs left.|aren't|isn't|don't|Eggs là số nhiều, phủ định dùng aren't.
+#A1|This, that, my, your
+=This và these chỉ vật ở gần, that và those chỉ vật ở xa. These và those đi với số nhiều.
+=My, your, his, her, our, their đứng trước danh từ. Sở hữu của tên riêng thêm 's.
+e:These are my shoes.|Đây là giày của tôi.
+e:Is that Lan's bag?|Kia là túi của Lan à?
+?___ books are heavy.|These|This|That|Books là số nhiều.
+?She loves ___ job.|her|she|hers|Đứng trước danh từ dùng her.
+?This is my ___ phone.|brother's|brother|brothers|Điện thoại của anh trai: thêm 's.
+?Look at ___ bird over there.|that|these|this|Ở xa, một con: that.
+#A1|Câu hỏi What, Where, When, How
+=Từ để hỏi đứng đầu, sau đó là am, is, are, do, does, did, rồi mới tới chủ ngữ.
+=What hỏi cái gì, where hỏi ở đâu, when hỏi khi nào, who hỏi ai, why hỏi vì sao, how hỏi thế nào.
+e:Where do you live?|Bạn sống ở đâu?
+e:How much is this?|Cái này bao nhiêu tiền?
+?___ do you get up? At six.|When|Where|Who|Trả lời là giờ nên hỏi When.
+?What ___ she do?|does|do|is|She đi với does.
+?___ is that man? My uncle.|Who|What|When|Hỏi về người dùng Who.
+?How ___ people are coming?|many|much|long|People đếm được nên dùng many.
+#A2|Tính từ và trạng từ
+=Tính từ tả danh từ hoặc đứng sau be, look, feel. Trạng từ tả động từ, thường thêm ly.
+=Ngoại lệ hay gặp: good thành well; fast, hard, late giữ nguyên.
+e:She sings beautifully.|Cô ấy hát rất hay.
+e:You look tired.|Trông bạn mệt.
+?He drives very ___.|carefully|careful|care|Tả cách lái xe nên dùng trạng từ.
+?The soup smells ___.|good|well|goodly|Sau smell dùng tính từ.
+?You speak English ___.|well|good|goodly|Tả động từ speak: well.
+?I worked ___ yesterday.|hard|hardly|harder than|Hardly nghĩa là hầu như không.
+#B1|Câu điều kiện loại 3
+=Nói về chuyện đã không xảy ra: If + had + quá khứ phân từ, would have + quá khứ phân từ.
+=Hay dùng để tiếc nuối. Khi nói thường rút gọn: I would've, If I'd known.
+e:If I had known, I would have called.|Nếu biết thì tôi đã gọi.
+e:We would have missed the bus if we had walked.|Nếu đi bộ thì chúng ta đã lỡ xe.
+?If you had asked, I ___ helped.|would have|will have|had|Vế chính dùng would have.
+?If she ___ earlier, she would have caught the train.|had left|left|would leave|Vế if dùng had + phân từ.
+?I would have come if I ___ about it.|had known|knew|have known|Chuyện đã qua: had known.
+#B1|Đoán chuyện với must, might, can't
+=Must be: gần như chắc chắn đúng. Might be hoặc could be: có thể. Can't be: chắc chắn không phải.
+=Đoán chuyện đã qua: must have, might have, can't have + quá khứ phân từ.
+e:You must be hungry.|Chắc bạn đói rồi.
+e:She might have forgotten.|Có thể cô ấy đã quên.
+?He's not answering. He ___ be asleep.|might|can't|should to|Chỉ là khả năng nên dùng might.
+?You just ate three bowls. You ___ be hungry.|can't|must|might|Vừa ăn nhiều nên không thể đói.
+?The ground is wet. It ___ rained.|must have|must|can|Đoán chuyện đã qua: must have.
+#TOEIC|Nhận diện từ loại
+=Part 5 hay cho bốn dạng của cùng một từ. Nhìn chỗ trống đứng ở đâu trước, chưa cần dịch.
+=Sau the, a, my cần danh từ. Trước danh từ cần tính từ. Tả động từ hoặc tính từ cần trạng từ.
+=Đuôi hay gặp: tion, ment, ness là danh từ; ful, ive, able là tính từ; ly là trạng từ.
+e:The manager made a quick decision.|Quản lý đã quyết định nhanh.
+e:She quickly decided to go.|Cô ấy nhanh chóng quyết định đi.
+?We need your ___ before Friday.|approval|approve|approved|Sau your cần danh từ: approval.
+?The software is easy to use and highly ___.|effective|effect|effectively|Sau is và trạng từ highly cần tính từ.
+?Sales have ___ increased since May.|steadily|steady|steadiness|Tả động từ increased cần trạng từ.
+?He gave a very ___ speech.|persuasive|persuade|persuasion|Trước danh từ speech cần tính từ.
+#TOEIC|Hòa hợp chủ ngữ và động từ
+=Tìm chủ ngữ thật: bỏ qua cụm bắt đầu bằng of, with, in đứng giữa chủ ngữ và động từ.
+=Each, every, everyone, the number of đi với động từ số ít. A number of đi với số nhiều.
+e:The list of names is on the desk.|Danh sách tên ở trên bàn.
+e:Everyone has a badge.|Ai cũng có thẻ tên.
+?The boxes in the hallway ___ to the sales team.|belong|belongs|belonging|Chủ ngữ là boxes, số nhiều.
+?Each of the rooms ___ a private bathroom.|has|have|having|Each đi với số ít.
+?The number of visitors ___ risen.|has|have|are|The number of đi với số ít.
+?A number of employees ___ working from home.|are|is|was|A number of đi với số nhiều.
+#TOEIC|Thì và dấu hiệu thời gian
+=Tìm dấu hiệu: yesterday, last, ago dùng quá khứ đơn; since, for, so far dùng hiện tại hoàn thành; next, soon dùng tương lai.
+=By + mốc tương lai dùng will have + phân từ. Sau when, before, until nói tương lai thì dùng hiện tại đơn.
+e:We have hired ten people so far.|Đến nay chúng tôi đã tuyển mười người.
+e:I'll call you when I arrive.|Tôi sẽ gọi khi đến nơi.
+?The store ___ last month.|opened|has opened|opens|Last month: quá khứ đơn.
+?She ___ here since 2020.|has worked|worked|works|Since: hiện tại hoàn thành.
+?Please wait until the manager ___.|returns|will return|returned|Sau until nói tương lai dùng hiện tại đơn.
+?By next June, we ___ the project.|will have finished|finish|have finished|By + mốc tương lai: will have finished.
+#TOEIC|Đại từ trong bài thi
+=Trước động từ dùng he, they. Sau động từ và giới từ dùng him, them. Trước danh từ dùng his, their.
+=Himself, themselves dùng khi người làm và người nhận là một, hoặc để nhấn mạnh tự làm.
+e:The director wrote it herself.|Giám đốc tự viết nó.
+e:Please send them their tickets.|Hãy gửi vé cho họ.
+?Mr. Lee will lead the tour ___.|himself|him|his|Tự ông ấy dẫn: himself.
+?Employees must wear ___ badges.|their|them|they|Trước danh từ badges dùng their.
+?Please give ___ a copy.|her|she|hers|Sau động từ give dùng her.
+?This desk is mine and that one is ___.|yours|your|you|Đứng một mình, không có danh từ: yours.
+#TOEIC|Giới từ hay thi
+=By: chậm nhất vào lúc đó. Until: kéo dài đến lúc đó. Within: trong vòng. During: trong suốt một sự kiện.
+=Cụm cố định nên thuộc: responsible for, interested in, according to, in charge of, on behalf of.
+e:Send it by Friday.|Gửi chậm nhất thứ Sáu.
+e:The shop is open until nine.|Cửa hàng mở đến chín giờ.
+?Please reply ___ 24 hours.|within|by|until|Trong vòng: within.
+?The office will be closed ___ Monday.|until|within|during|Kéo dài đến thứ Hai: until.
+?She is in charge ___ the event.|of|for|with|Cụm cố định in charge of.
+?Phones must be off ___ the show.|during|while|by|During đi với danh từ, while đi với mệnh đề.
+#TOEIC|Bị động trong công việc
+=Chủ ngữ nhận hành động thì dùng be + quá khứ phân từ. Sau chỗ trống không có tân ngữ thường là bị động.
+=Với khuyết thiếu: must be sent, will be delivered. Đang làm: is being repaired.
+e:The order was shipped today.|Đơn hàng đã được gửi hôm nay.
+e:All forms must be signed.|Mọi mẫu đơn phải được ký.
+?The meeting has been ___ until next week.|postponed|postpone|postponing|Has been + phân từ.
+?Lunch will ___ at noon.|be served|serve|serving|Bữa trưa được phục vụ: be served.
+?The elevator is being ___.|repaired|repair|repairing|Đang được sửa: is being repaired.
+?The company ___ a new store in May.|opened|was opened|is opened|Có tân ngữ a new store nên dùng chủ động.
+#TOEIC|Liên từ hay giới từ
+=Although, because, while đi với cả câu có chủ ngữ và động từ. Despite, because of, during đi với danh từ.
+=However, therefore đứng đầu câu mới, sau đó có dấu phẩy, không nối hai câu bằng dấu phẩy.
+e:Because of the rain, we stayed in.|Vì mưa nên chúng tôi ở nhà.
+e:Although it rained, we went out.|Dù mưa, chúng tôi vẫn đi.
+?___ the delay, we arrived on time.|Despite|Although|Because|Sau chỗ trống là danh từ: despite.
+?___ the price is high, many people buy it.|Although|Despite|Because of|Sau chỗ trống là cả câu: although.
+?The game was canceled ___ bad weather.|because of|because|although|Bad weather là danh từ.
+?He was tired. ___, he finished the report.|However|Although|Despite|Đứng đầu câu mới, có dấu phẩy: however.
+#TOEIC|To V và V-ing trong Part 5
+=Theo sau bởi to: decide, plan, agree, offer, expect, hope, refuse. Theo sau bởi ing: enjoy, avoid, consider, finish, suggest.
+=Sau giới từ luôn là ing. Cẩn thận: look forward to, be used to, be committed to có to là giới từ.
+e:They agreed to lower the price.|Họ đồng ý giảm giá.
+e:We are committed to improving service.|Chúng tôi cam kết cải thiện dịch vụ.
+?The company plans ___ two stores.|to open|opening|open|Plan to + động từ.
+?Have you considered ___ jobs?|changing|to change|change|Consider + ing.
+?We look forward to ___ you.|meeting|meet|met|Look forward to + ing.
+?She left without ___ goodbye.|saying|to say|say|Sau giới từ without dùng ing.
+#TOEIC|Tính từ đuôi ing và ed
+=Đuôi ing tả thứ gây ra cảm giác. Đuôi ed tả người có cảm giác đó.
+=Các cụm hay thi: attached file, detailed report, leading company, limited time, experienced staff.
+e:The movie was boring, so I was bored.|Phim chán nên tôi thấy chán.
+e:Please see the attached file.|Mời xem tệp đính kèm.
+?The results were ___.|disappointing|disappointed|disappoint|Kết quả gây thất vọng: đuôi ing.
+?Customers were ___ with the service.|satisfied|satisfying|satisfaction|Người có cảm giác: đuôi ed.
+?This offer is for a ___ time only.|limited|limiting|limit|Cụm cố định limited time.
+?It is a ___ company in this field.|leading|led|lead|Công ty dẫn đầu: leading company.
+#TOEIC|So sánh trong bài thi
+=Thấy than thì tìm dạng more hoặc er. Thấy the và in, of, ever thì tìm dạng nhất.
+=As + tính từ gốc + as. Nhấn mạnh so sánh hơn bằng much, far, even, không dùng very.
+e:This model is far cheaper than that one.|Mẫu này rẻ hơn mẫu kia nhiều.
+e:It is the busiest store in the city.|Đó là cửa hàng đông nhất thành phố.
+?This route is ___ than the old one.|shorter|shortest|short|Có than nên dùng so sánh hơn.
+?It was the ___ meeting of the year.|longest|longer|long|The và of the year: dạng nhất.
+?The new office is ___ larger.|much|very|more|Nhấn mạnh so sánh hơn bằng much.
+?Our prices are as ___ as theirs.|low|lower|lowest|As + tính từ gốc + as.
+#TOEIC|Who, which, whose, where
+=Who chỉ người, which chỉ vật, that dùng cho cả hai. Whose chỉ sở hữu, theo sau là danh từ.
+=Where dùng khi sau nó là một câu đủ chủ ngữ và động từ. Sau dấu phẩy không dùng that.
+e:The man who called is my boss.|Người vừa gọi là sếp tôi.
+e:This is the hotel where we stayed.|Đây là khách sạn chúng tôi đã ở.
+?The woman ___ car was damaged called us.|whose|who|which|Xe của cô ấy: whose + danh từ.
+?We visited a factory ___ makes toys.|which|who|where|Factory là vật và làm chủ ngữ: which.
+?Staff ___ work late get a free meal.|who|which|whose|Staff là người: who.
+?This is the room ___ the interviews take place.|where|which|who|Sau chỗ trống là câu đầy đủ: where.
+#TOEIC|Mệnh lệnh và khuyết thiếu
+=Please + động từ gốc. Must, should, can, may + động từ gốc, không có to, không chia.
+=Must not là cấm. Do not have to là không cần. Be required to nghĩa giống must.
+e:Please turn off your phone.|Vui lòng tắt điện thoại.
+e:You don't have to pay now.|Bạn chưa cần trả tiền bây giờ.
+?Visitors must ___ at the front desk.|sign in|signing in|to sign in|Must + động từ gốc.
+?Please ___ this card with you.|keep|keeping|to keep|Please + động từ gốc.
+?Drivers are required ___ a license.|to carry|carry|carrying|Be required to + động từ.
+?It's optional, so you ___ attend.|don't have to|must not|must|Không bắt buộc: don't have to.
+#TOEIC|Both and, either or, not only but also
+=Các cặp đi với nhau: both and, either or, neither nor, not only but also. Thấy một nửa thì tìm nửa kia.
+=Hai vế sau cặp từ phải cùng loại: cùng danh từ, cùng động từ hoặc cùng tính từ.
+e:You can pay either by card or in cash.|Bạn trả bằng thẻ hoặc tiền mặt đều được.
+e:It is both cheap and strong.|Nó vừa rẻ vừa bền.
+?Neither the manager ___ the staff knew.|nor|or|and|Neither đi với nor.
+?The room is not only clean ___ quiet.|but also|and also|or|Not only đi với but also.
+?We need ___ a designer and a writer.|both|either|neither|Có and nên dùng both.
+?You can either call or ___ us.|email|emailing|to email|Cùng loại với call: động từ gốc.
+#TOEIC|Rút gọn mệnh đề quan hệ
+=Who hoặc which + động từ chủ động rút thành ing. Dạng bị động rút thành quá khứ phân từ.
+=Gặp danh từ + chỗ trống + phần tả thêm, trong khi câu đã có động từ chính, thì nghĩ đến dạng rút gọn.
+e:The man standing there is my uncle.|Người đứng đằng kia là chú tôi.
+e:Items bought online can be returned.|Hàng mua trên mạng đổi trả được.
+?Anyone ___ to join should sign up.|wishing|wishes|wished|Who wishes rút thành wishing.
+?The report ___ yesterday is wrong.|submitted|submitting|submits|Which was submitted rút thành submitted.
+?The bridge ___ the two towns is closed.|connecting|connected|connects|Which connects rút thành connecting.
+?Goods ___ in transit will be replaced.|damaged|damaging|damage|Hàng bị hỏng: damaged.
+#TOEIC|Suggest, require that
+=Sau suggest, recommend, request, require, insist + that, động từ giữ nguyên gốc với mọi chủ ngữ.
+=Tương tự với: it is essential that, it is important that.
+e:We suggest that he arrive early.|Chúng tôi đề nghị anh ấy đến sớm.
+e:It is essential that she be there.|Cô ấy nhất thiết phải có mặt.
+?The manager requested that he ___ the form.|complete|completes|completed|Sau requested that dùng động từ gốc.
+?We recommend that each guest ___ early.|book|books|booking|Động từ gốc, không thêm s.
+?It is essential that the door ___ locked.|be|is|was|Dạng gốc của is là be.
+#TOEIC|Đảo ngữ trong thư tín
+=Should you need nghĩa là if you need. Had we known nghĩa là if we had known. Hay gặp trong thư trang trọng.
+=Attached is, enclosed are: tính từ đứng đầu, động từ chia theo danh từ phía sau.
+e:Should you have any questions, please call us.|Nếu có thắc mắc, xin gọi chúng tôi.
+e:Enclosed is your ticket.|Vé của bạn được gửi kèm.
+?___ you need help, press this button.|Should|Had|Would|If you need rút thành Should you need.
+?___ we known, we would have waited.|Had|Should|If|If we had known đảo thành Had we known.
+?Enclosed ___ two copies of the contract.|are|is|be|Two copies là số nhiều.
+#TOEIC|Each, every, few, little
+=Each, every, another + danh từ số ít. Many, few, several, both + danh từ số nhiều. Much, little + danh từ không đếm được.
+=A few, a little: có một ít. Few, little không có a: gần như không có.
+e:Every seat is taken.|Ghế nào cũng có người.
+e:Few people know this.|Ít người biết điều này.
+?___ applicants had experience, so we kept looking.|Few|Little|Every|Applicants đếm được, nghĩa là gần như không có.
+?We have very ___ time left.|little|few|many|Time không đếm được.
+?___ employee has a locker.|Each|All|Several|Employee số ít nên dùng each.
+?I'd like ___ cup of tea.|another|other|others|Another + danh từ số ít.
+#TOEIC|Phân từ mở đầu câu
+=Hai vế cùng chủ ngữ có thể rút: chủ động dùng ing, bị động dùng quá khứ phân từ, làm xong trước dùng having + phân từ.
+=Chủ ngữ của vế sau phải là người hoặc vật thực hiện phân từ ở đầu câu.
+e:Working quickly, she finished by noon.|Làm nhanh nên trưa cô ấy đã xong.
+e:Founded in 1990, the firm has 500 staff.|Thành lập năm 1990, công ty có 500 nhân viên.
+?___ in 1950, the hotel is still popular.|Built|Building|Builds|Khách sạn được xây: built.
+?___ the report, he went home.|Having finished|Finished|To finishing|Làm xong trước: having finished.
+?___ to save money, they moved offices.|Hoping|Hoped|Hopes|Họ hy vọng, chủ động: hoping.
+#TOEIC|Cặp từ dễ nhầm trong Part 5
+=Rise không có tân ngữ, raise có tân ngữ. Lie là nằm, lay là đặt. Affect là động từ, effect thường là danh từ.
+=Economic là thuộc kinh tế, economical là tiết kiệm. Personal là cá nhân, personnel là nhân sự.
+e:Prices rose last week.|Giá tăng tuần trước.
+e:They raised the price.|Họ đã tăng giá.
+?The company will ___ salaries.|raise|rise|arise|Có tân ngữ salaries: raise.
+?The new rule will ___ all staff.|affect|effect|effective|Cần động từ: affect.
+?This small car is very ___.|economical|economic|economy|Tiết kiệm xăng: economical.
+?Please contact the ___ department.|personnel|personal|person|Phòng nhân sự: personnel.
+#IELTS|Kéo dài câu trả lời
+=Công thức cho Speaking Part 1: trả lời thẳng + lý do + một ví dụ hoặc chi tiết. Hai đến ba câu là đủ.
+=Từ nối tự nhiên khi nói: because, so, for example, especially, although, which is why.
+e:I love cooking because it helps me relax.|Tôi thích nấu ăn vì nó giúp tôi thư giãn.
+e:I work late, which is why I rarely watch TV.|Tôi làm muộn, vì vậy hiếm khi xem TV.
+?I prefer mornings ___ the air is fresh.|because|so|although|Đưa lý do: because.
+?I live near work, ___ I usually walk.|so|because|despite|Đưa kết quả: so.
+?I like most sports, ___ swimming.|especially|which is why|although|Nêu thứ thích nhất: especially.
+#IELTS|Câu phức với although, while, if
+=Bài viết điểm 6 trở lên cần trộn câu đơn với câu phức. Mệnh đề phụ đứng đầu thì có dấu phẩy ngăn cách.
+=Đã dùng although thì không thêm but. Đã dùng because thì không thêm so.
+e:While some people like cities, others prefer the countryside.|Trong khi có người thích phố, người khác thích quê.
+e:Although it is expensive, it saves time.|Dù đắt, nó tiết kiệm thời gian.
+?___ cars are convenient, they cause pollution.|Although|Despite|But|Sau chỗ trống là cả câu: although.
+?Although the plan is risky, ___ could work.|it|but it|so it|Đã có although thì bỏ but.
+?If governments ___ nothing, the problem will grow.|do|will do|would do|Vế if nói tương lai dùng hiện tại đơn.
+#IELTS|Mạo từ trong bài viết
+=Nói chung chung thì bỏ the và dùng số nhiều hoặc danh từ không đếm được: Children need love.
+=Dùng the khi đã xác định: the government, the environment, the internet, the number of, the same.
+e:Technology has changed education.|Công nghệ đã thay đổi giáo dục.
+e:The technology used here is old.|Công nghệ dùng ở đây đã cũ.
+?___ are expensive to raise.|Children|The children|Child|Nói chung về trẻ em: không cần the.
+?We must protect ___ environment.|the|an|a|Cụm cố định the environment.
+?___ number of tourists rose.|The|A|An|The number of: con số.
+?She is ___ honest leader.|an|a|the only of|Honest bắt đầu bằng nguyên âm khi đọc.
+#IELTS|Thì khi tả biểu đồ
+=Số liệu của năm đã qua: quá khứ đơn. Từ quá khứ đến nay: hiện tại hoàn thành. Dự báo: is predicted to, will.
+=Biểu đồ không ghi năm: hiện tại đơn. Hai kiểu câu: Sales rose sharply, hoặc There was a sharp rise in sales.
+e:The number rose from 20 to 50.|Con số tăng từ 20 lên 50.
+e:Sales are predicted to fall by 2030.|Doanh số được dự báo giảm đến năm 2030.
+?In 2010, car use ___ sharply.|increased|increases|has increased|Năm đã qua: quá khứ đơn.
+?There was a ___ increase in exports.|steady|steadily|steadiness|Trước danh từ increase cần tính từ.
+?The figure fell ___ 40 to 25.|from|between|of|Từ 40 xuống 25: from to.
+?The population is predicted ___ by 2050.|to double|doubling|doubled|Is predicted to + động từ.
+#IELTS|Danh từ hóa
+=Đổi động từ thành danh từ giúp câu viết trang trọng và gọn: people use more energy thành the growing use of energy.
+=Cặp hay dùng: grow, growth; reduce, reduction; develop, development; pollute, pollution; lose, loss.
+e:The reduction in traffic surprised everyone.|Lượng xe giảm khiến ai cũng bất ngờ.
+e:The loss of jobs is a concern.|Việc mất việc làm là điều đáng lo.
+?The ___ of cities has caused problems.|growth|grow|growing up|Sau the cần danh từ: growth.
+?There has been a ___ in crime.|reduction|reduce|reduced|Sau a cần danh từ.
+?The ___ of new roads takes years.|construction|construct|constructive|Sau the, trước of cần danh từ.
+#IELTS|Nói có chừng mực
+=Giám khảo thích ý kiến cân nhắc. Tránh all, always, never nếu không chắc.
+=Dùng may, might, can, tend to, is likely to, in many cases, some people argue that.
+e:Exercise may reduce stress.|Tập luyện có thể giảm căng thẳng.
+e:Young people tend to use phones more.|Người trẻ có xu hướng dùng điện thoại nhiều hơn.
+?Older people tend ___ up early.|to wake|wake|waking|Tend to + động từ.
+?Prices are likely ___.|to rise|rising|rise|Be likely to + động từ.
+?Which sentence is more careful?|Ads can influence children.|Ads always control children.|All ads are evil.|Can chừng mực hơn always và all.
+#IELTS|It is said that, it is believed that
+=Khi nêu ý kiến chung mà không nói rõ của ai: It is often argued that, It is widely believed that.
+=Cách khác: People are thought to, The plan is expected to.
+e:It is widely believed that sleep helps memory.|Nhiều người tin rằng ngủ giúp trí nhớ.
+e:The project is expected to create jobs.|Dự án được kỳ vọng tạo việc làm.
+?It is often ___ that money brings happiness.|argued|argue|arguing|It is + phân từ + that.
+?The new line is expected ___ in May.|to open|opening|open|Is expected to + động từ.
+?It is ___ believed that fish is healthy.|widely|wide|width|Tả believed cần trạng từ.
+#IELTS|So sánh số liệu trong Task 1
+=Khung hữu ích: twice as many as, three times higher than, the same as, compared with, while, whereas.
+=So sánh hai thứ cùng loại: The figure for Japan was higher than that for Korea.
+e:Women read twice as many books as men.|Phụ nữ đọc số sách gấp đôi nam giới.
+e:The figure for tea was lower than that for coffee.|Số liệu của trà thấp hơn cà phê.
+?Germany used three ___ as much oil as Spain.|times|time|more|Three times as much as.
+?The price was higher than ___ of 2010.|that|this|it|That thay cho the price.
+?Rice sales rose, ___ wheat sales fell.|while|despite|during|Đối lập hai câu: while.
+#IELTS|Điều kiện hỗn hợp
+=Quá khứ khác đi thì hiện tại khác: If + had + phân từ, would + động từ gốc.
+=Hiện tại khác đi thì quá khứ khác: If + quá khứ đơn, would have + phân từ.
+e:If I had studied law, I would be a lawyer now.|Nếu học luật thì giờ tôi là luật sư.
+e:If I were braver, I would have spoken.|Nếu dạn hơn thì tôi đã lên tiếng.
+?If they had invested earlier, the city ___ cleaner today.|would be|would have been|will be|Kết quả ở hiện tại: would be.
+?If she ___ more careful, she wouldn't have made that mistake.|were|is|has been|Tính cách hiện tại, dùng were.
+?If we had left earlier, we ___ there now.|would be|will be|were|Kết quả bây giờ: would be.
+#IELTS|Bị động khi tả quy trình
+=Task 1 quy trình dùng bị động hiện tại đơn: is picked, are washed, is then heated.
+=Nối bước: first, next, after that, once this is done, finally. Tránh lặp then quá nhiều.
+e:The beans are roasted for ten minutes.|Hạt được rang trong mười phút.
+e:Once dried, the leaves are packed.|Sau khi khô, lá được đóng gói.
+?The bottles ___ with hot water.|are washed|wash|washing|Chai được rửa: are washed.
+?Next, the mixture is ___ slowly.|heated|heat|heating|Is + phân từ.
+?___ this is done, the product is cooled.|Once|During|Despite|Sau khi xong bước này: once.
+#IELTS|Câu nhấn mạnh với It is, What
+=It is + phần muốn nhấn + that: It is parents who shape children. What + mệnh đề + is: What we need is time.
+=Dùng một hoặc hai lần trong bài là đủ, dùng nhiều sẽ gượng.
+e:What worries me is the noise.|Điều làm tôi lo là tiếng ồn.
+e:It was in 2005 that prices peaked.|Chính năm 2005 giá đạt đỉnh.
+?___ people need is clean water.|What|That|Which|What + mệnh đề + is.
+?It is teachers ___ make the difference.|who|which|what|Nhấn người: who hoặc that.
+?It was in Paris ___ they met.|that|which|what|It was ... that.
+#IELTS|Đảo ngữ nhấn mạnh
+=Not only, rarely, never, only when đứng đầu câu thì trợ động từ đứng trước chủ ngữ.
+=Không có trợ động từ thì thêm do, does, did.
+e:Rarely do we see such courage.|Hiếm khi ta thấy lòng can đảm như vậy.
+e:Not only is it cheap, but it is also safe.|Nó không chỉ rẻ mà còn an toàn.
+?Never ___ I seen such a crowd.|have|did|am|I have seen đảo thành have I seen.
+?Not only ___ it save money, but it also saves time.|does|is|has|Động từ thường save cần does.
+?Only when prices rise ___ people save energy.|do|are|have|Đảo ở mệnh đề chính: do people save.
+#IELTS|Cấu trúc song hành
+=Các mục trong một danh sách phải cùng dạng: reading, writing and speaking, không trộn to speak.
+=Kiểm lại sau and, or, than, as và hai chấm.
+e:The job requires patience, skill and courage.|Việc này cần kiên nhẫn, kỹ năng và can đảm.
+e:Walking is healthier than driving.|Đi bộ tốt cho sức khỏe hơn lái xe.
+?She enjoys hiking, swimming and ___.|cycling|to cycle|cycle|Cùng dạng ing.
+?The city should build parks and ___ taxes.|reduce|reducing|reduces|Cùng động từ gốc với build.
+?Learning online is cheaper than ___ to class.|going|to go|go|Cùng dạng ing với learning.
+#IELTS|Dấu câu và câu dính nhau
+=Không nối hai câu đầy đủ chỉ bằng dấu phẩy. Dùng dấu chấm, hoặc thêm and, but, so, because.
+=However đứng đầu câu mới và có dấu phẩy phía sau. Its là của nó, it's là it is.
+e:Cars are fast. However, they pollute the air.|Ô tô nhanh. Tuy nhiên chúng gây ô nhiễm.
+e:The city changed its bus routes.|Thành phố đổi các tuyến buýt của mình.
+?Which one is correct?|It was late, so we left.|It was late, we left.|It was late we left.|Hai câu đầy đủ cần từ nối.
+?The company changed ___ name.|its|it's|its'|Của công ty: its.
+?Trains are cheap. ___, they are slow.|However|Although|But that|Đầu câu mới, có dấu phẩy: however.
 `;
 
 // PHÁT ÂM cho người Việt. "=" hướng dẫn, "p:" cặp từ dễ nhầm, "s:" câu luyện nói|dịch.
@@ -446,6 +835,14 @@ s:Are you coming with us?|Bạn có đi với chúng tôi không?
 s:Where did you put it?|Bạn để nó ở đâu?
 s:Really? That's amazing!|Thật á? Tuyệt quá!
 s:I said Tuesday, not Thursday.|Tôi nói thứ Ba, không phải thứ Năm.
+#B1|Nuốt âm khi nói nhanh
+=Khi nói nhanh, người bản xứ nối và lược âm: want to thành wanna, going to thành gonna, did you nghe như didja, let me nghe như lemme. Nghe quen để hiểu, không bắt buộc phải nói như vậy.
+=Âm t giữa hai nguyên âm trong giọng Mỹ nghe gần như d: water, better, city.
+s:What are you going to do?|Bạn định làm gì?
+s:Did you eat yet?|Bạn ăn chưa?
+s:Let me think about it.|Để tôi nghĩ đã.
+s:Could you get me some water?|Lấy giúp tôi ít nước được không?
+s:I should have told you.|Đáng lẽ tôi nên nói với bạn.
 `;
 
 // BÀI ĐỌC có sẵn (tự viết). Bài mới do gia sư AI lấy từ tin trên mạng được lưu riêng.
@@ -475,10 +872,17 @@ const PLACEMENT = [
   ['B1', 'If I ___ you, I would apologize.', 'were', 'am', 'will be'], ['B1', 'The package ___ yesterday.', 'was delivered', 'delivered', 'has deliver'],
   ['B1', 'I look forward to ___ from you.', 'hearing', 'hear', 'heard'], ['B1', 'We ran ___ milk.', 'out of', 'off', 'over'],
   ['B1', '___ it was raining, we went out.', 'Although', 'Because of', 'Unless'],
+  ['B2', 'By next May, she ___ here for ten years.', 'will have worked', 'will work', 'has worked'], ['B2', 'The report ___ yesterday contains an error.', 'submitted', 'submitting', 'was submitted'],
+  ['B2', 'If we had left earlier, we ___ the train.', 'would have caught', 'would catch', 'had caught'], ['B2', 'The benefits of the plan ___ the costs.', 'outweigh', 'overcome', 'overlook'],
+  ['B2', 'Rarely ___ such a clear answer.', 'do we get', 'we get', 'we do get'],
 ];
 
 // NGUỒN HỌC TRÊN MẠNG (mở ở trình duyệt)
 const LINKS = [
+  ['ETS: đề mẫu TOEIC', 'https://www.ets.org/toeic/test-takers/listening-reading/prepare/sample-test.html', 'TOEIC', 'Đề mẫu miễn phí của chính đơn vị ra đề.'],
+  ['British Council: IELTS', 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests', 'IELTS', 'Đề luyện miễn phí đủ 4 kỹ năng, có đáp án.'],
+  ['IDP IELTS', 'https://ielts.idp.com/prepare', 'IELTS', 'Đề luyện, video và mẹo từ đơn vị tổ chức thi.'],
+  ['IELTS Simon', 'https://www.ielts-simon.com/', 'IELTS', 'Bài mẫu và mẹo ngắn của một cựu giám khảo.'],
   ['BBC Learning English', 'https://www.bbc.co.uk/learningenglish/', 'Nghe và đọc', 'Video, podcast, bài học theo tin tức, giọng Anh.'],
   ['British Council LearnEnglish', 'https://learnenglish.britishcouncil.org/', 'Đủ kỹ năng', 'Bài nghe, đọc, ngữ pháp chia theo A1 đến C1.'],
   ['News in Levels', 'https://www.newsinlevels.com/', 'Đọc', 'Mỗi tin viết lại ở 3 mức độ dễ, vừa, khó.'],

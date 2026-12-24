@@ -2,7 +2,7 @@
   --bg:light-dark(#ffffff,#0e1122);--panel:light-dark(#f3f4f9,#191d35);--ink:light-dark(#12142b,#eef0fb);--mute:light-dark(#5a5e78,#a7acc9);--line:light-dark(#d6d9e6,#333959);
   --blue:light-dark(#0019a8,#8fa2ff);--field:light-dark(#0019a8,#141d63);--on:light-dark(#ffffff,#0e1122);
   --ok:light-dark(#0b7a3b,#5fd694);--okbg:light-dark(#ddf3e5,#123524);--no:light-dark(#c3161c,#ff8b87);--nobg:light-dark(#fde4e2,#431a1e);
-  --v:light-dark(#dc241f,#ff6a63);--t:light-dark(#0019a8,#8fa2ff);--g:light-dark(#007d32,#4fcb7f);--s:light-dark(#0086c0,#4bbff0);--n:light-dark(#d06200,#ffa14a);--r:light-dark(#9b0056,#f07ab8);--sun:#ffd329}
+  --v:light-dark(#dc241f,#ff6a63);--t:light-dark(#0019a8,#8fa2ff);--g:light-dark(#007d32,#4fcb7f);--s:light-dark(#0086c0,#4bbff0);--n:light-dark(#d06200,#ffa14a);--r:light-dark(#9b0056,#f07ab8);--e:light-dark(#6b3fc4,#b79bff);--sun:#ffd329}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *,::before,::after{box-sizing:border-box;min-width:0}
 html{height:100%}
@@ -248,3 +248,9 @@ mark{background:color-mix(in srgb,var(--sun) 60%,var(--bg));color:inherit;border
 @keyframes hum{50%{transform:translateY(-2%)}}@keyframes right{50%{transform:translateX(14%)}}@keyframes fall{from{transform:translateY(-90%);opacity:0}}@keyframes rises{from{transform:translateY(70%);opacity:0}}
 @keyframes grow{0%,100%{transform:scale(.8)}50%{transform:scale(1.18)}}@keyframes growup{from{transform:scaleY(0)}}@keyframes nod{50%{transform:rotate(2deg) translateY(1px)}}@keyframes tilt{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-4deg)}}@keyframes doze{0%,100%{transform:rotate(3deg)}60%{transform:rotate(9deg) translateY(4px)}}
 @keyframes wv{from{transform:rotate(-7deg)}to{transform:rotate(13deg)}}@keyframes cheer{to{transform:translateY(-5px)}}@keyframes hop2{to{transform:translateY(-5px)}}@keyframes lift{50%{transform:translateY(-4px)}}@keyframes cry{from{transform:none;opacity:1}to{transform:translateY(16px);opacity:0}}@keyframes enterL{from{transform:translateX(-40px);opacity:0}}
+/* luyện đề và chặng */
+.doc{background:var(--panel);border-radius:16px;padding:12px 16px}.doc summary,.chang summary{cursor:pointer;font-weight:800;min-height:32px}.doc[open] summary{margin-bottom:10px}.doc .read{font-size:18px;line-height:1.6;gap:10px}
+#stage .doc[open] .read{max-height:42vh;overflow-y:auto}.doc .play{margin-bottom:12px;background:var(--bg)}
+.bang{overflow-x:auto}.bang table{border-collapse:collapse;width:100%}.bang th,.bang td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:16px}.bang th{background:var(--panel)}
+.tranh{display:grid;justify-items:center}.xem{margin:0;padding-left:26px;display:grid;gap:10px;font-size:18px}
+.chang summary h2{display:inline}.chang summary .mute{display:block;margin-left:18px}

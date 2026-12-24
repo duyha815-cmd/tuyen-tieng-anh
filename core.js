@@ -8,12 +8,12 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 function sections(text) {
   const out = [];
   for (const l of text.trim().split('\n')) {
-    if (l[0] === '#') { const [level, title] = l.slice(1).split('|'); out.push({ level, title, rows: [] }); }
+    if (l[0] === '#') { const [level, title, part] = l.slice(1).split('|'); out.push({ level, title, part, rows: [] }); }
     else if (l.trim()) out.at(-1).rows.push(l);
   }
   return out;
 }
-const VOCAB = sections(VOCAB_TEXT).map(s => ({ ...s, id: 'v:' + s.title, words: s.rows.map(r => { const [w, m, ex, exv] = r.split('|'); return { w, m, ex, exv, lv: s.level }; }) }));
+const VOCAB = sections(VOCAB_TEXT).map(s => ({ ...s, id: 'v:' + s.title, words: s.rows.map(r => { const [w, m, ex, exv, art] = r.split('|'); return { w, m, ex, exv, art, lv: s.level }; }) }));
 const TALK = sections(TALK_TEXT).map(s => {
   const cut = r => { const [en, vi] = r.split('|'); return { en, vi }; };
   return { ...s, id: 't:' + s.title, lines: s.rows.filter(r => r[1] === ':').map(r => ({ who: r[0], ...cut(r.slice(2)) })), keys: s.rows.filter(r => r[0] === '+').map(r => cut(r.slice(1))) };
@@ -27,17 +27,42 @@ const SOUND = sections(SOUND_TEXT).map(s => ({ ...s, id: 's:' + s.title,
   pairs: s.rows.filter(r => r.startsWith('p:')).flatMap(r => r.slice(2).split('|').map(p => p.split('/'))),
   says: s.rows.filter(r => r.startsWith('s:')).map(r => { const [en, vi] = r.slice(2).split('|'); return { en, vi }; }) }));
 
-// ---- Lộ trình 52 tuần ---- week: {n, lv, part, t: chủ đề, goal, ids: bài nền}
+// Bài luyện đề: mỗi câu hỏi mang theo nguồn (ctx) là đoạn nghe, đoạn đọc hoặc bảng đứng ngay trước nó.
+const EXAM = sections(EXAM_TEXT).map(s => {
+  const items = []; let ctx = null, fresh = false;
+  const src = () => { if (!ctx || !fresh) ctx = { lines: [], body: '', table: [] }; fresh = true; return ctx; };
+  for (const r of s.rows) {
+    const k = r.slice(0, 2), p = r.slice(k[0] === '?' ? 1 : 2).split('|');
+    if (r[0] === '=') continue;
+    if (r === '-') ctx = null;
+    else if (/^[ABM]:/.test(k)) src().lines.push({ who: k[0], en: p[0], vi: p[1] });
+    else if (k === 'p:') src().body += p.join('|') + '\n';
+    else if (k === 'D:') src().table.push(p[0].split(';'));
+    else {
+      if (k === 'I:' || k === 'Q:') ctx = null, items.push({ k: 'nghe', [k === 'I:' ? 'pics' : 'audio']: p[0], q: k === 'I:' ? 'Tả tranh' : p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1) });
+      else if (k[0] === '?') items.push({ k: 'mc', ctx, q: p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1), tag: s.part });
+      else if (k === 'T:') items.push({ k: 'type', ctx, q: p[0], right: p[1], why: p[2], tag: 'Điền một từ hoặc một số' });
+      else if (k === 'S:') ctx = null, items.push({ k: 'mau', q: p[0], model: p[1], vi: p[2] });
+      else if (k === 'K:') ctx = null, items.push({ k: 'viet', cue: true, q: p[0], points: p.slice(1, -1), model: p.at(-1) });
+      else if (k === 'W:') items.push({ k: 'viet', ctx, q: p[0], points: p.slice(1, -2), model: p.at(-2), min: +p.at(-1) });
+      else throw Error('LỖI core, dòng lạ trong course-thi: ' + r);
+      fresh = false;
+    }
+  }
+  return { ...s, id: 'e:' + s.title, rules: s.rows.filter(r => r[0] === '=').map(r => r.slice(1)), items };
+});
+
+// ---- Lộ trình 104 tuần ---- week: {n, lv, part, t: chủ đề, goal, ids: bài nền}
 const PARTS = [], WEEKS = [];
 for (const l of ROADMAP_TEXT.trim().split('\n')) {
   const p = l.split('|');
   if (l[0] === '#') PARTS.push({ lv: p[0].slice(1), t: p[1], need: +p[2], goal: p[3], weeks: [] });
   else { const w = { n: WEEKS.length + 1, lv: PARTS.at(-1).lv, part: PARTS.at(-1), t: p[0], goal: p[1], ids: p[2] ? p[2].split(';') : [] }; WEEKS.push(w); w.part.weeks.push(w); }
 }
-const LESSON = new Map([...VOCAB, ...TALK, ...GRAMMAR, ...SOUND].map(t => [t.id, t]));
+const LESSON = new Map([...VOCAB, ...TALK, ...GRAMMAR, ...SOUND, ...EXAM].map(t => [t.id, t]));
 // Tuần tính từ thứ Hai; bắt đầu từ thứ Năm trở đi thì tuần 1 kéo sang hết tuần sau (giống week trong bai-moi.py).
 const monday = k => shift(k, -((new Date(k + 'T12:00').getDay() + 6) % 7));
-const weekOf = (k, begin) => Math.min(52, Math.max(1, Math.round((new Date(monday(k) + 'T12:00') - new Date(monday(shift(begin, 4)) + 'T12:00')) / DAY / 7) + 1));
+const weekOf = (k, begin) => Math.min(WEEKS.length, Math.max(1, Math.round((new Date(monday(k) + 'T12:00') - new Date(monday(shift(begin, 4)) + 'T12:00')) / DAY / 7) + 1));
 
 // ---- Ôn lặp lại ngắt quãng ---- g: 0 quên, 1 khó, 2 nhớ
 function nextCard(c, g, now) {
@@ -114,9 +139,10 @@ function parseTalk(text) {
   ok(m.cards.a.b === 2 && !m.cards.z && m.days.d === 3 && m.mine.length === 1 && m.mine[0].w === 'y' && m.goal === 80, 'merge');
   ok(weekOf('2026-12-24', '2026-12-24') === 1 && weekOf('2027-01-03', '2026-12-24') === 1 && weekOf('2027-01-04', '2026-12-24') === 2 && weekOf('2026-12-28', '2026-12-21') === 2, 'weekOf');
   ok(merge({ begin: '2027-01-05' }, { begin: '2026-12-24' }).begin === '2026-12-24' && merge({ begin: '2026-12-01', from: 14, set: 5 }, { begin: '2026-11-01' }).from === 14 && merge({ begin: '2027-01-05' }, { set: 3 }).begin === '2027-01-05', 'merge lộ trình');
-  const ids = WEEKS.flatMap(w => w.ids); ok(WEEKS.length === 52 && ids.length === LESSON.size && new Set(ids).size === ids.length && ids.every(i => LESSON.has(i)), 'lộ trình thiếu hoặc trùng bài: ' + [...LESSON.keys()].filter(i => !ids.includes(i)).concat(ids.filter(i => !LESSON.has(i))));
+  const ids = WEEKS.flatMap(w => w.ids); ok(WEEKS.length === 104 && PARTS.every(p => p.weeks.length === 13) && ids.length === LESSON.size && new Set(ids).size === ids.length && ids.every(i => LESSON.has(i)), 'lộ trình thiếu hoặc trùng bài: ' + [...LESSON.keys()].filter(i => !ids.includes(i)).concat(ids.filter(i => !LESSON.has(i))));
   const t = parseTalk('FIX: I went home.\nWHY: quá khứ\nEN: Nice!\nWhat next?\nVI: Hay!\nHINT: a | b');
   ok(t.fix === 'I went home.' && t.en === 'Nice! What next?' && t.hints.length === 2, 'parseTalk');
   ok(stems('studies').includes('study') && stems('stopped').includes('stop') && stems('making').includes('make'), 'stems');
   ok(VOCAB.every(s => s.words.length === 10 && s.words.every(w => w.exv)) && GRAMMAR.every(s => s.qs.length > 2 && s.qs.every(q => q.wrong.length === 2 && q.why)) && TALK.every(s => s.lines.length === 6 && s.lines.every(l => l.vi)) && SOUND.every(s => s.pairs.every(p => p.length === 2)), 'giáo trình thiếu cột');
+  const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (i.k === 'type' ? i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length))), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
 }

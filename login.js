@@ -56,7 +56,7 @@
     window.WEB = { uid, name: String(session.user.user_metadata?.name || ''), logout: async () => { await sb.auth.signOut(); location.reload(); } };
     window.claude = { use: async n => caps[n] ?? null };
     id('login').remove(); id('nav').hidden = id('main').hidden = false;
-    try { for (const f of ['course-vocab.js', 'course-skills.js', 'roadmap.js', 'core.js', 'app.js']) await load(f); }
+    try { for (const f of ['course-vocab.js', 'course-skills.js', 'roadmap.js', 'core.js', 'fx.js', 'app.js']) await load(f); }
     catch { id('main').textContent = 'Chưa tải được app. Kiểm tra mạng rồi mở lại.'; }
   }
   if (!window.supabase) { msg('Không tải được phần đăng nhập. Kiểm tra mạng rồi mở lại.'); id('auth-go').disabled = true; }

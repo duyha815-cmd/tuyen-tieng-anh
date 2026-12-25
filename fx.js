@@ -25,7 +25,7 @@ function confetti(n = 46) {
 }
 
 // ===== Tàu Tí ===== mood: '' | happy | sad
-const tau = (mood = '') => svg(`<svg class="tau ${mood}" viewBox="0 0 120 128" aria-hidden="true"><ellipse cx="60" cy="121" rx="38" ry="6" fill="#0002"/><g class="bd">
+const tau = (mood = '') => window.SKIN ? SKIN.tau(mood) : svg(`<svg class="tau ${mood}" viewBox="0 0 120 128" aria-hidden="true"><ellipse cx="60" cy="121" rx="38" ry="6" fill="#0002"/><g class="bd">
 <path d="M46 14l-8-10M74 14l8-10" stroke="#3a3f63" stroke-width="4" stroke-linecap="round"/>
 <path d="M18 46C18 24 34 11 60 11s42 13 42 35v50q0 16-16 16H34q-16 0-16-16z" fill="#ffd329"/><path d="M84 15c12 6 18 16 18 31v50q0 16-16 16H74q14-4 14-18V46c0-14-2-24-4-31z" fill="#f0b400"/>
 <path d="M18 82h84v12H18z" fill="#dc241f"/><path d="M27 46c0-14 11-22 33-22s33 8 33 22v14q0 10-10 10H37q-10 0-10-10z" fill="#141a46"/><path d="M35 36q9-8 22-8l-15 34h-5q-5 0-5-5V44q0-5 3-8z" fill="#fff" opacity=".1"/>
@@ -49,7 +49,7 @@ const CITY = (() => {
   return `<svg class="city" viewBox="0 0 1140 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="sun" cx="930" cy="58" r="28"/><g class="cl">${cloud(130, 50)}${cloud(620, 38)}${cloud(1010, 84)}</g><g class="far">${far}${tower}</g>${tree}${near}</svg>`;
 })();
 const partOf = () => { const x = new Date().getHours(); return x >= 5 && x < 15 ? 'sang' : x >= 15 && x < 18 ? 'chieu' : 'toi'; };
-const scene = (p, sign) => { const d = h('div.scene', { css: `--p:${Math.min(1, Math.max(0, p))}` }); d.append(svg(CITY), h('div.via'), h('div.stop', 0, sign || ''), svg(TRAIN)); return d; };
+const scene = (p, sign) => { if (window.SKIN) return SKIN.scene(); const d = h('div.scene', { css: `--p:${Math.min(1, Math.max(0, p))}` }); d.append(svg(CITY), h('div.via'), h('div.stop', 0, sign || ''), svg(TRAIN)); return d; };
 
 // ===== Hình minh họa cho từ =====
 const QUIZ = new Set('name;live;job;hobby;language;country;parents;brother;sister;husband;wife;friend;grandmother;early;breakfast;rice;chicken;beef;vegetable;fruit;hungry;thirsty;sweet;spicy;room;kitchen;bathroom;bed;door;window;key;fridge;give;wait;buy;pay;call;sleep;big;small;expensive;tired;hot;cold;rain;sunny;cloudy;wind;umbrella;bus;train;motorbike;drive;walk;ticket;airport;traffic;shirt;shoes;color;price;store;head;hand;eye;sick;doctor;medicine;fever;excited;nervous;bored;angry;surprised;proud;lonely;relaxed;shy;funny;lazy;menu;bill;salty;snack;takeaway;left;right;straight;bridge;quiet;luggage;passport;beach;movie;band;novel;gym;match;win;run;strong;screen;battery;charge;password;download;upload;search;link;comment;boss;meeting;report;deadline;file;print;salary;day off;delivery;cart;package;customer;apologize;damaged;reply;receipt;cash;save;wake up;turn on;learn;forget;interview;promotion;schedule;agree;disagree;warehouse;profit;target;launch;decrease;increase;break up;crush;date;promise;news;government;law;accident;environment;recycle;climate;flood;nature;energy;wildlife;stress;take a break;calm down;balance;grateful;a piece of cake;hit the sack;awesome;do the dishes;take a photo;coffee;water;dog;cat;book;phone;car;egg;milk;tea;bread;fish;school;music;family;baby;child;man;woman;money;night;year;clock;hello;happy;sad;eat;drink;cook;read;listen;play;swim;fly;dance;sing;teacher;student;police;farmer;hospital;bank;hotel;restaurant;park;city;road;river;sea;mountain;tree;flower;sun;moon;star;sky;snow;fire;bird;horse;cow;pig;duck;bear;lion;monkey;elephant;mouse;snake;apple;banana;orange;grape;lemon;strawberry;tomato;potato;carrot;onion;cheese;butter;cake;pizza;sandwich;salad;ice cream;chocolate;cup;bottle;knife;spoon;chair;lamp;mirror;box;bag;hat;dress;coat;glasses;ring;pen;pencil;paper;letter;email;computer;camera;radio;television show;game;basketball;tennis;guitar;piano;gift;party;birthday;king;queen;ship;boat;plane;airplane;bicycle;bike;taxi;truck;world;map;flag;ear;nose;mouth;tooth;leg;foot;arm;heart;brain;hair;idea;answer;number;black;white;red;blue;green;yellow;brown;purple'.split(';')); // từ có hình đủ rõ để đố
@@ -57,7 +57,7 @@ const pic = w => { const p = QUIZ.has(w.toLowerCase()) && ART.get(w.toLowerCase(
 
 // Nhân vật nói câu hỏi trong bong bóng; judge() đổi nét mặt theo kết quả
 const ask1 = (key, ...kids) => { const n = hash(String(key)), p = person(['happy.point', 'think.think', 'happy.hold', 'happy.wave'][n % 4], n >>> 3); p.dataset.who = n >>> 3; return h('div.ask', 0, p, h('div.bub', 0, kids)); };
-const react = ok => { const p = document.querySelector('.ask>.per'); p?.replaceWith(person(ok ? 'laugh.up' : 'sad.down', +p.dataset.who)); };
+const react = ok => { const p = document.querySelector('.ask>.per'); p?.replaceWith(person(ok ? 'laugh.up' : 'sad.down', +p.dataset.who)); window.SKIN?.react(ok); };
 
 // ===== Dạng bài mới =====
 const blankOf = w => { const m = w.ex && new RegExp('(^|[^A-Za-z])(' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i').exec(w.ex); if (!m) return null; const at = m.index + m[1].length; return [w.ex.slice(0, at), m[2], w.ex.slice(at + m[2].length)]; };

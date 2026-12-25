@@ -125,7 +125,7 @@ let enter = null, keys = [];
 function step() {
   micBtns.clear(); enter = null; keys = []; onWords = null; run.key = null;
   $('pbar').style.width = 100 * run.done / run.total + '%';
-  const it = run.queue.shift(); if (!it) return finish();
+  const it = run.queue.shift(); window.SKIN?.step(it); if (!it) return finish();
   run.cur = it; KIND[it.k](it);
 }
 function cont(label = 'Tiếp tục', cls = '', left = '') { const go = () => { run.done++; step(); }; foot(cls, left, btn(label, go, '.main')); enter = go; }
@@ -223,7 +223,7 @@ function finish() {
   xp(gain); if (r.id) S.done[r.id] = Math.max(S.done[r.id] || 0, pct, 1); if (r.step) daily().ok[r.step] = 1;
   const extra = r.end?.(pct); save(); $('pbar').style.width = '100%';
   const ring = h('div.ring', { css: `--pct:${pct}` }, h('b', 0, r.asked ? pct + '%' : 'Xong')), sc = scene(0, 'Đích');
-  stage(h('div.scene-box.' + partOf(), 0, sc), h('div.end', 0, ring, h('div', 0, h('h2', 0, r.title), h('p', 0, pct >= 80 ? 'Tàu về ga đúng giờ!' : 'Về tới ga rồi. Học lại một lượt nữa là chắc.'))),
+  stage(h('div.scene-box.' + partOf(), 0, sc), h('div.end', 0, ring, h('div', 0, h('h2', 0, r.title), h('p', 0, window.SKIN ? pct >= 80 ? 'Cả hội đều phục!' : 'Xong rồi. Học lại một lượt nữa là chắc.' : pct >= 80 ? 'Tàu về ga đúng giờ!' : 'Về tới ga rồi. Học lại một lượt nữa là chắc.'))),
     h('div.nums', 0, h('div', 0, h('b', 0, `${r.right}/${r.asked}`), 'câu đúng'), h('div', 0, h('b', 0, '+' + gain), 'điểm'), h('div', 0, h('b', 0, streak(S.days, today())), 'ngày liền')), r.line === 'e' && h('p', 0, `Làm trong ${Math.max(1, Math.round((Date.now() - r.t0) / 6e4))} phút.`), r.best > 2 && h('p', 0, `Dài nhất ${r.best} câu đúng liên tiếp.`), extra && h('p', 0, extra),
     r.bad.length > 0 && h('div', 0, h('h3', 0, 'Chỗ cần xem lại'), [...new Set(r.bad.map(b => b.why ? `${b.q || b.audio}  →  ${b.right}` : b.right))].map(t => h('div.err', 0, t))));
   foot('', '', btn('Xong', closePlayer, '.main')); enter = closePlayer; $('combo').textContent = ''; snd('end'); requestAnimationFrame(() => requestAnimationFrame(() => sc.style.setProperty('--p', 1))); if (pct >= 80) confetti();
@@ -367,6 +367,7 @@ function plan() {
 }
 
 V['hom-nay'] = () => {
+  if (window.SKIN) return SKIN.home();
   const n = S.days[today()] || 0, hr = new Date().getHours(), ps = plan(), left = ps.filter(p => !p.done), w = nowWeek(), wn = w.ids.filter(coreDone).length;
   return [
     h('section.hero.' + partOf(), 0, h('div.band.head', 0,
@@ -451,7 +452,7 @@ V['on-tap'] = () => {
   const grade = async g => { if (gone) return; gone = true; snd(g ? 'ok' : 'pop'); const c = document.querySelector('.flash'), x = [-1, 0, 1][g]; await mv(c, [{ transform: c.style.transform || 'none', opacity: 1 }, { transform: `translate(${x * 110}%,${x ? 0 : -60}%) rotate(${x * 14}deg)`, opacity: 0 }], 230, { easing: 'ease-in' }); if (view !== 'on-tap' || !rq?.length) return; const k = rq.shift(); S.cards[k] = nextCard(S.cards[k], g, Date.now()); if (!g) rq.splice(Math.min(6, rq.length), 0, k); xp(1); if (!rq.length) daily().ok.review = 1; open = false; save(); route(); };
   const nx = g => { const d = (nextCard(S.cards[rq[0]], g, 0).d / DAY); return d ? (d < 1 ? 'nửa ngày' : Math.round(d) + ' ngày') : 'gặp lại ngay'; };
   if (!open && spoken !== w.w && navigator.userActivation?.hasBeenActive) setTimeout(() => say(spoken = w.w), 0);
-  return [h('section.band.head', 0, h('div.stack', 0, tabs2('on-tap'), h('div.row', 0, h('h1.grow', 0, 'Ôn thẻ'), h('span.mute', 0, `còn ${n} thẻ`)),
+  return [h('section.band.head', 0, h('div.stack', 0, tabs2('on-tap'), h('div.row', 0, h('h1.grow', 0, 'Ôn thẻ'), h('span.mute', 0, `còn ${n} thẻ`), window.SKIN?.card(open)),
     h('button.flash' + (open ? '.open' : ''), { type: 'button', onclick: async e => { if (open || gone) return; gone = true; snd('pop'); await mv(e.currentTarget, [{ transform: 'none' }, { transform: 'perspective(900px) rotateY(90deg)' }], 140, { easing: 'ease-in' }); if (view === 'on-tap') { open = true; route(); } }, ...(open ? swipe(grade) : {}) }, open && pict(w), front, open ? [h('span.q', 0, w.m), w.ex && h('span', 0, w.ex), w.ex && h('span.mute', 0, w.exv)] : h('span.mute', 0, 'Nhớ nghĩa trong đầu rồi chạm để lật')),
     open ? h('div.three', 0, btnG('Quên', nx(0), () => grade(0)), btnG('Khó', nx(1), () => grade(1)), btnG('Nhớ', nx(2), () => grade(2))) : '', h('div.row', 0, playBtn(w.w), w.ex && open && playBtn(w.ex, 'Nghe câu'), h('span.mute', 0, 'Phím cách để lật, 1 2 3 để chấm. Điện thoại: vuốt phải là nhớ, vuốt trái là quên.'))))];
 };
@@ -575,7 +576,7 @@ V['gia-su'] = () => {
       try { essay = await ai.json(`${WHO()}\nChấm bài viết tiếng Anh dưới đây. Chỉ trả về JSON {"score":số 0-10,"praise":"khen và nhận xét chung, tiếng Việt, 2 câu","corrected":"bài đã sửa lỗi, giữ ý","fixes":[{"wrong":"đoạn sai","right":"sửa lại","why":"giải thích tiếng Việt ngắn"}],"better":"bản tự nhiên như người bản xứ"}\n\nBÀI VIẾT:\n${ta.value.slice(0, 4000)}`); show(essay); xp(10); save(); } catch (e) { toast(errText(e)); } finally { b.disabled = false; b.textContent = 'Chấm và sửa'; } }, '.main');
     body = [ta, h('div', 0, b), out];
   }
-  return [h('section.band.head', 0, h('h1', 0, 'Gia sư AI'), tabs, h('div.stack', { css: 'margin-top:16px' }, body))];
+  return [h('section.band.head', 0, h('div.row', 0, h('h1.grow', 0, 'Gia sư AI'), window.SKIN?.tutor()), tabs, h('div.stack', { css: 'margin-top:16px' }, body))];
 };
 
 // Bài đọc lấy từ tin trên mạng và bài từ vựng theo ý mình

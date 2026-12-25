@@ -85,8 +85,37 @@ const diem = v => (/natural|premium/i.test(v.name) ? 50 : /enhanced|siri/i.test(
 const dsGiong = (vung = giong().vung) => (window.speechSynthesis?.getVoices() || []).filter(v => new RegExp('^en[-_]' + (vung === 'UK' ? 'GB' : 'US'), 'i').test(v.lang) && !LA.test(v.name)).sort((a, b) => diem(b) - diem(a));
 const docGia = (vai, noi) => { let ds = dsGiong(); if (!ds.length) ds = dsGiong(giong().vung === 'UK' ? 'US' : 'UK'); if (noi) ds = ds.filter(v => v.localService); const chinh = ds.find(v => v.name === giong().ten) || ds[0]; return vai === 'B' ? ds.find(v => v !== chinh && diem(v) >= diem(chinh) - 5) || chinh : chinh; };
 window.speechSynthesis?.getVoices(); // gọi sớm để máy nạp danh sách giọng
+// Giọng có cảm xúc, tạo sẵn bằng Gemini (nguon-du-lieu/giong-gemini). Câu nào chưa có thì dùng giọng máy như cũ.
+let GHI = {}, luotLoa = 0; const LOA = new Audio(), khoGiong = new Map();
+const chuanCau = t => String(t).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9']+/g, ' ').trim();
+const coGhi = t => giong().gem !== false && Object.hasOwn(GHI, chuanCau(t)) ? GHI[chuanCau(t)] : null;
+const im = () => { luotLoa++; LOA.pause(); luotDoc++; window.speechSynthesis?.cancel(); cap.tts?.stop?.()?.catch?.(() => {}); };
+function moGiong(f) { // tải một file rồi giữ lại dạng sóng để cắt đúng từng câu
+  if (!khoGiong.has(f)) khoGiong.set(f, fetch(`giong-${f}.mp3`).then(x => { if (!x.ok) throw 0; return x.arrayBuffer(); }).then(b => new OfflineAudioContext(1, 1, 24000).decodeAudioData(b)).then(b => b.getChannelData(0)).catch(e => { khoGiong.delete(f); throw e; }));
+  if (khoGiong.size > 14) khoGiong.delete(khoGiong.keys().next().value); // giữ ít file trong máy cho nhẹ điện thoại
+  return khoGiong.get(f);
+}
+function catCau(song, a, b) {
+  const x = song.subarray(a * 24000 | 0, b * 24000 | 0), v = new DataView(new ArrayBuffer(44 + x.length * 2)), chu = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt()));
+  chu(0, 'RIFF'); v.setUint32(4, 36 + x.length * 2, true); chu(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 24000, true); v.setUint32(28, 48000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); chu(36, 'data'); v.setUint32(40, x.length * 2, true);
+  for (let i = 0; i < x.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+  return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+}
+async function phatGhi(cau, khac) { // phát lần lượt; lỗi thì đọc phần còn lại bằng giọng máy
+  im(); const luot = luotLoa; let i = 0;
+  try {
+    for (; i < cau.length; i++) {
+      const [f, a, b] = coGhi(cau[i]), url = catCau(await moGiong(f), a, b); if (luot !== luotLoa) return URL.revokeObjectURL(url);
+      LOA.src = url; LOA.preservesPitch = true; LOA.playbackRate = tocDo() / .9; LOA.volume = Math.min(1, amLuong('giong') / 10);
+      await LOA.play(); await new Promise(r => { LOA.onended = LOA.onpause = LOA.onerror = r; }); URL.revokeObjectURL(url); if (luot !== luotLoa) return;
+      if (i < cau.length - 1) await new Promise(r => setTimeout(r, 320)); if (luot !== luotLoa) return;
+    }
+  } catch { if (luot === luotLoa) khac(i); }
+}
+addEventListener('pointerdown', () => { if (!LOA.src) { LOA.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAwF0AAIC7AAACABAAZGF0YQAAAAA='; LOA.play().catch(() => {}); } }, { once: true }); // iPhone chỉ cho loa tự phát sau lần chạm đầu
+fetch('giong.json').then(x => x.ok ? x.json() : {}).then(x => { GHI = x; }).catch(() => {});
 function say(text, opt = {}) {
-  if (!text) return; const t = docChuan(text), rate = opt.rate || tocDo();
+  if (!text) return; if (coGhi(text) && !opt.may) return phatGhi([text], () => say(text, { ...opt, may: true })); im(); const t = docChuan(text), rate = opt.rate || tocDo();
   if (cap.tts) { cap.tts.speak(t, { voice: vaiDoc(opt.voice === 'airy' ? 'B' : 'A'), rate, language: 'en' }).catch(e => { if (['unavailable', 'upstream_error'].includes(e?.code)) browserSay([{ who: 'A', en: t }], rate); else if (e?.code === 'rate_limited') toast('Đọc nhiều quá rồi, đợi một chút nhé.'); }); return; }
   browserSay([{ who: opt.voice === 'airy' ? 'B' : 'A', en: t }], rate);
 }
@@ -104,13 +133,13 @@ async function browserSay(ls, rate) { // tách từng câu vì Chrome tự ngắ
 }
 const playBtn = (t, label = 'Nghe', big) => h('button.play' + (big ? '.big' : ''), { type: 'button', onclick: e => { const b = e.currentTarget; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), Math.min(9000, 500 + t.length * 65)); say(t); }, 'aria-label': 'Nghe: ' + label }, icon(P_PLAY), big ? '' : label);
 const vaiDoc = w => w === 'B' ? (giong().tts === 'airy' ? 'buttery' : 'airy') : w === 'M' ? 'glassy' : giong().tts;
-const sayLines = ls => cap.tts ? cap.tts.speak(ls.map(l => ({ text: docChuan(l.en), voice: vaiDoc(l.who), gapBeforeMs: 350 })), { language: 'en', rate: tocDo() }).catch(() => {}) : browserSay(ls.map(l => ({ who: l.who, en: docChuan(l.en) })), tocDo());
+const sayLines = (ls, may) => !may && ls.length && ls.every(l => coGhi(l.en)) ? phatGhi(ls.map(l => l.en), i => sayLines(ls.slice(i), true)) : (im(), cap.tts ? cap.tts.speak(ls.map(l => ({ text: docChuan(l.en), voice: vaiDoc(l.who), gapBeforeMs: 350 })), { language: 'en', rate: tocDo() }).catch(() => {}) : browserSay(ls.map(l => ({ who: l.who, en: docChuan(l.en) })), tocDo()));
 let onWords = null, micBtns = new Set();
 function mic(target, label = 'Bấm để nói', lang = 'en') { // nút mic, target(text, settled)
   const b = h('button.mic', { type: 'button' }, label); b.label = label; micBtns.add(b);
   b.onclick = () => {
     if (cap.dict.active()) { cap.dict.stop().catch(() => {}); return; }
-    cap.tts?.stop().catch(() => {}); window.speechSynthesis?.cancel();
+    im();
     let got = ''; onWords = (t, fin) => { if (fin) got += t; target((fin ? got : got + ' ' + t).trim(), fin); };
     cap.dict.start({ language: lang }).catch(e => toast(e?.code === 'not_granted' ? 'Micro đang bị chặn. Mở phần Quyền của app để bật lại.' : 'Chưa bật được micro, bấm lại nhé.'));
   };
@@ -123,6 +152,7 @@ let run = null;
 function play(o) { // o: {id, title, line, items, step, end}
   run = { ...o, queue: [...o.items], total: o.items.length, done: 0, right: 0, asked: 0, t0: Date.now(), combo: 0, best: 0, bad: [] };
   $('sheet').hidden = true; $('player').hidden = false; document.body.style.overflow = 'hidden';
+  for (const x of [...new Set(JSON.stringify(o.items).match(/"(?:en|right|full|audio|after|w|ex|model)":"(?:[^"\\]|\\.)*"/g)?.map(t => coGhi(JSON.parse(t.slice(t.indexOf(':') + 1)))?.[0]) || [])].filter(Boolean).slice(0, 8)) moGiong(x).catch(() => {}); // tải sẵn giọng của bài
   $('player').style.setProperty('--c', `var(${L[o.line]?.[1] || '--blue'})`);
   $('player').replaceChildren(
     h('header', 0, h('button.x', { type: 'button', onclick: closePlayer, 'aria-label': 'Thoát bài học' }, '×'), h('div.track', 0, h('i', { id: 'pbar', css: 'width:0' }, tau())), h('b', { id: 'combo' }), h('label.mute', 0, h('input', { type: 'checkbox', checked: slow, onchange: e => slow = e.target.checked, css: 'width:auto;min-height:0;margin-right:6px', id: 'slow' }), 'Đọc chậm')),
@@ -130,7 +160,7 @@ function play(o) { // o: {id, title, line, items, step, end}
   step();
 }
 function closePlayer() {
-  cap.dict?.active() && cap.dict.stop().catch(() => {}); cap.tts?.stop().catch(() => {}); window.speechSynthesis?.cancel();
+  cap.dict?.active() && cap.dict.stop().catch(() => {}); im();
   $('player').hidden = true; document.body.style.overflow = ''; run = null; onWords = null; route();
 }
 const stage = (...k) => { const d = h('div', 0, ...k); $('stage').replaceChildren(d); $('stage').scrollTop = 0; };
@@ -407,11 +437,14 @@ V.toi = () => {
 };
 const GIOI = [['anh', 'Nam'], ['chị', 'Nữ'], ['bạn', 'Khác']]; // lưu luôn cách xưng hô đi theo giới tính
 const doi = (k, v) => { S[k] = v; S.set = Date.now(); save(); route(); };
-const CAU_THU = 'Hello! I live in a small apartment. Nice to meet you.', doiGiong = o => { keep('tuyen-giong', { ...giong(), ...o }); route(); setTimeout(() => say(CAU_THU), 60); };
-const chonGiong = () => { const g = giong(), ds = dsGiong(); return h('div.row', 0,
-  !cap.tts && h('label.grow', 0, 'Kiểu giọng', pickBox('g-vung', [['US', 'Anh Mỹ'], ['UK', 'Anh Anh']], g.vung, v => doiGiong({ vung: v, ten: '' }))),
-  h('label.grow', 0, 'Giọng đọc', cap.tts ? pickBox('g-tts', [['buttery', 'Giọng 1'], ['airy', 'Giọng 2'], ['glassy', 'Giọng 3'], ['rounded', 'Giọng 4']], g.tts, v => doiGiong({ tts: v })) : pickBox('g-ten', ds.length ? ds.map((v, i) => [v.name, v.name.replace(/Microsoft |\s*-\s*English.*|\(.*?\)/g, '').trim() + (i ? '' : ', chuẩn nhất')]) : [['', 'Máy chưa có giọng này']], docGia('A')?.name || '', v => doiGiong({ ten: v }))),
-  h('label.grow', 0, 'Tốc độ', pickBox('g-toc', [[.75, 'Chậm'], [.9, 'Vừa, rõ từng từ'], [1, 'Tự nhiên']], g.toc, v => doiGiong({ toc: +v })))); };
+const CAU_THU = "Hi, I'm Alex. Are you new here?", doiGiong = (o, may) => { keep('tuyen-giong', { ...giong(), ...o }); route(); setTimeout(() => say(CAU_THU, { may }), 60); }; // may: nghe thử đúng giọng máy vừa đổi
+const chonGiong = () => { const g = giong(), ds = dsGiong(), gem = g.gem !== false, may = cap.tts ? 'Giọng Claude' : 'Giọng của máy'; return h('div.stack', 0,
+  h('div', 0, h('p', 0, 'Giọng đọc tiếng Anh'), h('div.seg', { role: 'group', 'aria-label': 'Giọng đọc tiếng Anh' }, [[true, 'Gemini, có cảm xúc'], [false, may]].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(gem === k), onclick: () => doiGiong({ gem: k }) }, t)))),
+  gem && h('p.mute', 0, `Đã có ${Object.keys(GHI).length.toLocaleString('vi')} câu và từ đọc bằng giọng Gemini, hai giọng nam và nữ. Phần chưa có thì dùng ${may.toLowerCase()} chọn bên dưới.`),
+  h('div.row', 0,
+    !cap.tts && h('label.grow', 0, 'Kiểu giọng máy', pickBox('g-vung', [['US', 'Anh Mỹ'], ['UK', 'Anh Anh']], g.vung, v => doiGiong({ vung: v, ten: '' }, true))),
+    h('label.grow', 0, may, cap.tts ? pickBox('g-tts', [['buttery', 'Giọng 1'], ['airy', 'Giọng 2'], ['glassy', 'Giọng 3'], ['rounded', 'Giọng 4']], g.tts, v => doiGiong({ tts: v }, true)) : pickBox('g-ten', ds.length ? ds.map((v, i) => [v.name, v.name.replace(/Microsoft |\s*-\s*English.*|\(.*?\)/g, '').trim() + (i ? '' : ', chuẩn nhất')]) : [['', 'Máy chưa có giọng này']], docGia('A')?.name || '', v => doiGiong({ ten: v }, true))),
+    h('label.grow', 0, 'Tốc độ', pickBox('g-toc', [[.75, 'Chậm'], [.9, 'Vừa, rõ từng từ'], [1, 'Tự nhiên']], g.toc, v => doiGiong({ toc: +v }))))); };
 const vach = (k, nhan, chu) => { // âm lượng theo từng vạch, 0 đến 10
   const v = amLuong(k), dat = n => { keep('tuyen-am-luong', { ...load('tuyen-am-luong', {}), [k]: n }); if (n && !soundOn()) keep('tuyen-am-thanh', true); route(); document.querySelector(`[data-am="${k}"]`)?.focus(); k === 'giong' ? say(CAU_THU) : snd('ok'); };
   return h('div.am', 0, h('span', 0, nhan), h('button.btn.sm', { type: 'button', 'aria-label': 'Giảm ' + nhan, disabled: !v, onclick: () => dat(v - 1) }, '−'),
@@ -427,7 +460,7 @@ V['cai-dat'] = () => [
       WEB?.doiMk && h('form.row', { onsubmit: async e => { e.preventDefault(); const i = $('mk'); try { const { error } = await WEB.doiMk(i.value); if (error) throw error; i.value = ''; toast('Đã đổi mật khẩu.'); } catch { toast('Chưa đổi được. Thử mật khẩu khác, hoặc đăng nhập lại rồi đổi.'); } } }, h('label.grow', 0, 'Mật khẩu mới', h('input', { id: 'mk', type: 'password', minlength: 8, required: true, autocomplete: 'new-password' })), h('button.btn', { type: 'submit' }, 'Đổi mật khẩu')),
       h('div.row', 0, h('p.mute.grow', 0, syncText), WEB && btn('Đăng xuất', WEB.logout, '.sm'))))),
   h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),
-    h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), chonGiong(), h('div', 0, playBtn(CAU_THU, 'Nghe thử')), vach('giong', 'Âm lượng giọng đọc', cap.tts && 'Trong app Claude, giọng đọc theo âm lượng của máy. Vạch này dùng khi máy tự đọc.'),
+    h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), chonGiong(), h('div', 0, playBtn(CAU_THU, 'Nghe thử')), vach('giong', 'Âm lượng giọng đọc', cap.tts && 'Vạch này chỉnh giọng Gemini. Giọng Claude thì theo âm lượng của máy.'),
       h('label', 0, h('input', { type: 'checkbox', id: 'fx', checked: soundOn(), css: 'width:auto;min-height:0;margin-right:8px', onchange: e => { keep('tuyen-am-thanh', e.target.checked); snd('ok'); route(); } }), 'Bật âm thanh hiệu ứng')))),
   h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Việc học'),
     h('div.week.stack', { css: 'margin:0' }, h('div.row', 0, h('label.grow', 0, 'Mục tiêu mỗi ngày', pickBox('goal', [[30, 'Nhẹ, 30 điểm'], [50, 'Vừa, 50 điểm'], [80, 'Chăm, 80 điểm'], [120, 'Dồn lực, 120 điểm']], S.goal, v => doi('goal', +v))),

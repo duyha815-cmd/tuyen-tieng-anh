@@ -2,6 +2,7 @@
 // "=" mẹo; "I:" tranh|đúng|sai|sai|vì sao; "Q:" câu nghe|đúng|sai|sai|vì sao; "A:" "B:" "M:" lời nghe|dịch; "p:" đoạn đọc; "D:" hàng bảng, ngăn cột bằng ";"
 // "?" câu hỏi|đúng|sai|sai|vì sao; "T:" câu có ___|đáp án|vì sao (hai loại này hỏi về đoạn nghe, đọc ngay trước nó; dòng "-" để tách ra)
 // "S:" câu hỏi nói|câu mẫu|dịch; "K:" thẻ nói|ý|ý...|bài mẫu; "W:" đề viết|ý|ý...|bài mẫu|số từ tối thiểu.
+// "F:" sơ đồ, các bước ngăn bằng ";"; "L:" hộp lựa chọn chung (đặt sau đoạn nghe, đọc), "N:" câu nối|lựa chọn đúng|vì sao; "2:" câu|đúng|đúng|sai|sai|sai|vì sao; "Y:" câu hỏi ngắn|đáp án/đáp án khác|vì sao.
 const EXAM_TEXT = `
 #TOEIC|Làm quen đề TOEIC và Part 1|Part 1
 =Đề Nghe và Đọc có 200 câu trong khoảng 2 tiếng: Nghe 100 câu (Part 1 đến 4), Đọc 100 câu (Part 5 đến 7). Mỗi phần tối đa 495 điểm, tổng 990.
@@ -366,6 +367,29 @@ T:Bamboo is not a tree but a type of ___|grass|Actually a kind of grass.
 T:Its roots protect hills by holding the ___ in place|soil|Holds soil in place.
 T:Builders use it instead of ___|steel|Instead of steel.
 T:Before use, the poles are dried and treated with ___|salt|Treated with salt.
+#IELTS|Listening: nối thông tin|Listening
+=Dạng nối: một hộp lựa chọn dùng chung cho nhiều câu. Thường có thừa lựa chọn, có đề cho dùng lại một lựa chọn.
+=Trước khi nghe, đọc hộp lựa chọn và nghĩ sẵn cách nói khác. Ví dụ "few places left" có thể thành "ten of twelve have signed up".
+=Câu hỏi đi theo thứ tự đoạn nghe, còn hộp lựa chọn thì không.
+A:I can't decide which club to join. Have you looked at the photography club?|Mình chưa biết vào câu lạc bộ nào. Bạn xem câu lạc bộ nhiếp ảnh chưa?
+B:Yes. I've never held a proper camera, but they said that's fine. They teach everything from the beginning.|Rồi. Mình chưa cầm máy ảnh xịn bao giờ, nhưng họ bảo không sao. Họ dạy mọi thứ từ đầu.
+A:Good. And the debate society? It used to be on Mondays, didn't it?|Tốt. Còn câu lạc bộ tranh biện? Trước là thứ Hai đúng không?
+B:It did. They've moved it to Thursdays, so we can go after our seminar.|Đúng. Họ chuyển sang thứ Năm rồi, nên mình đi được sau buổi thảo luận.
+A:What about cooking? My sister loved it.|Còn nấu ăn thì sao? Chị mình thích lắm.
+B:You'd better hurry. The kitchen only holds twelve people, and ten have already signed up.|Nhanh lên nhé. Bếp chỉ chứa mười hai người, mà mười người đăng ký rồi.
+A:And the film club? I heard it costs twenty pounds a year.|Còn câu lạc bộ phim? Nghe nói hai mươi bảng một năm.
+B:That's for older members. First years don't pay anything until next September.|Đó là với thành viên cũ. Sinh viên năm nhất không phải trả gì cho tới tháng Chín năm sau.
+L:It suits complete beginners.|It has changed its meeting day.|It has few places left.|It is free for new students.|It gives members a certificate.|It meets online.
+N:Photography club|It suits complete beginners.|They teach everything from the beginning.
+N:Debate society|It has changed its meeting day.|Chuyển từ thứ Hai sang thứ Năm.
+N:Cooking club|It has few places left.|Mười hai chỗ, mười người đã đăng ký.
+N:Film club|It is free for new students.|First years don't pay anything. Hai mươi bảng là bẫy.
+M:Good morning, everyone, and thank you for helping at the community centre. Let me tell you about the rooms. The main hall is open as usual, but the tables must stay where they are, because the floor has just been polished. The library corner is closed this week while we put in new shelves. The art room has a new lock, so please ask for a key at the front desk. The kitchen is the only place where you may eat or drink. And the garden is lovely, but children must have an adult with them at all times.|Chào buổi sáng mọi người, cảm ơn đã đến giúp trung tâm cộng đồng. Để tôi nói về các phòng. Sảnh chính mở như thường, nhưng bàn phải để nguyên chỗ vì sàn vừa được đánh bóng. Góc thư viện đóng cửa tuần này để lắp kệ mới. Phòng vẽ có khóa mới, nên hãy hỏi chìa ở quầy lễ tân. Bếp là nơi duy nhất được ăn uống. Còn khu vườn rất đẹp, nhưng trẻ em phải luôn có người lớn đi cùng.
+L:Do not move the furniture.|It cannot be used this week.|Get a key first.|Food is allowed here.|Children must not be alone.|Book one day before.
+N:Main hall|Do not move the furniture.|The tables must stay where they are.
+N:Library corner|It cannot be used this week.|Đóng cửa tuần này để lắp kệ.
+N:Art room|Get a key first.|Ask for a key at the front desk.
+N:Garden|Children must not be alone.|Trẻ em phải có người lớn đi cùng.
 #IELTS|Writing Task 1: so sánh các nhóm|Writing Task 1
 =Biểu đồ cột và bảng không có thời gian: nhóm số liệu theo cao, vừa, thấp. Không liệt kê từng số một.
 =Câu mẫu: X was the most popular, at 40 percent, followed by Y. The figure for X was twice that for Y.
@@ -383,6 +407,24 @@ W:The table shows how many hours a week men and women spend on four leisure acti
 ?Which phrase introduces the other side well?|On the other hand, some people argue that|In conclusion, I think that|For example, my friend|On the other hand mở quan điểm trái lại.
 ?What is missing if you only write about one view?|Half of the task|Some spelling|The title|Đề yêu cầu bàn cả hai, thiếu một bên sẽ mất điểm.
 W:Some people prefer to work for a large company, while others would rather work for a small one. Discuss both views and give your opinion.|Mở bài: hai quan điểm, nghiêng về công ty nhỏ|Thân 1: công ty lớn có lương, đào tạo, ổn định|Thân 2: công ty nhỏ học được nhiều, thấy rõ đóng góp|Kết bài: chọn công ty nhỏ khi mới đi làm|People have different ideas about the best place to build a career. While large companies offer security, I believe that small ones give employees more chances to grow. It is easy to understand why many people choose large companies. These organisations usually pay higher salaries and provide benefits such as health insurance and regular training. They are also less likely to close suddenly, which matters to workers with families. In addition, a famous name on a resume can open doors in the future. For someone who has a mortgage or young children, this kind of stability can be more important than exciting work. On the other hand, small companies have advantages that are often forgotten. Because there are fewer employees, each person has to do several kinds of work. A new member of a small team might talk to customers in the morning and design an advertisement in the afternoon. As a result, people learn quickly and discover what they are good at. They can also see the direct effect of their work, which makes the job more satisfying. In a large company, by contrast, a young employee may repeat the same small task for years. Of course, a small business carries more risk, but the skills learned there are easy to take to another employer. In conclusion, large companies are a sensible choice for those who value stability. However, I would recommend a small company, especially at the start of a career, since the experience gained there is wider and more useful.|250
+#IELTS|Reading: trả lời ngắn và nối ý kiến|Reading
+=Trả lời ngắn: chép nguyên từ trong bài, đúng giới hạn số từ. Viết thừa một từ là mất điểm.
+=Gạch chân từ để hỏi: who cần người, how long cần thời gian. Tìm chỗ đó trong bài, không đọc lại từ đầu.
+=Nối ý kiến với người: tìm hết các chỗ có tên người đó trước, rồi đọc quanh tên. Ý trong câu hỏi luôn được viết lại bằng từ khác.
+p:In a former shop in the north of the city, people queue on Saturday mornings to borrow objects rather than books. The shelves hold drills, tents, sewing machines and even a chocolate fountain. Members pay a small yearly fee and may keep most items for seven days. The idea is simple. Many tools are used for only a few minutes a year, yet almost every home has a cupboard full of them.
+p:Maria Lopez, who opened the library, says that saving money was never her main aim. She wanted neighbours to meet. "People come in for a ladder and leave with a friend," she explains. Every evening, volunteers repair broken items at a long table, and anyone may sit down and learn.
+p:Not everyone is convinced. Economist Daniel Hart points out that such libraries depend on unpaid work and cheap rent. Without them, he argues, most would close within a year. He would like local councils to pay part of the costs.
+p:Researcher Aisha Khan takes another view. Her team followed a group of members for a year and found that they bought fewer new tools than before. However, she warns that the benefit to the environment disappears if people drive long distances to collect an item. In her opinion, several small libraries are better than one large one.
+Y:How long can members keep most items?|seven days|May keep most items for seven days.
+Y:Who repairs the broken items?|volunteers|Volunteers repair broken items.
+Y:Besides unpaid work, what do these libraries depend on?|cheap rent|Depend on unpaid work and cheap rent.
+Y:What did members buy less of than before?|new tools/tools|They bought fewer new tools than before.
+L:Maria Lopez|Daniel Hart|Aisha Khan
+N:Public money should support these libraries.|Daniel Hart|Local councils to pay part of the costs.
+N:The main purpose is to bring people together.|Maria Lopez|She wanted neighbours to meet.
+N:Travelling far to borrow something removes the advantage.|Aisha Khan|The benefit disappears if people drive long distances.
+N:These libraries could not survive if they had to pay their workers.|Daniel Hart|Sống nhờ unpaid work, thiếu nó thì đóng cửa trong một năm.
+N:It is better to have many small places than one big one.|Aisha Khan|Several small libraries are better than one large one.
 #IELTS|Đề mini IELTS số 1|Đề mini
 =Một lượt ngắn đủ 4 kỹ năng ở mức 5.0 đến 5.5. Làm liền mạch trong khoảng 40 phút, bật Đọc chậm nếu cần.
 A:Hello, I'm calling about the room you advertised.|Xin chào, tôi gọi về phòng anh chị đăng cho thuê.
@@ -466,6 +508,25 @@ S:Do you think success depends more on talent or effort?|It depends on the field
 S:How has technology changed the way families communicate?|In one sense we are closer, since we can call each other at any time. On the other hand, people at the same table often look at their screens instead of talking.|Một mặt ta gần nhau hơn vì gọi lúc nào cũng được. Mặt khác, người ngồi cùng bàn lại hay nhìn màn hình thay vì trò chuyện.
 S:Should governments spend money on the arts?|To some extent, yes. Hospitals and schools must come first, but a society without music or museums would be much poorer in other ways.|Ở mức nào đó là có. Bệnh viện và trường học phải ưu tiên, nhưng xã hội thiếu âm nhạc hay bảo tàng sẽ nghèo nàn theo cách khác.
 ?Which answer sounds most like band 7?|It depends on the situation, but generally speaking, people value security.|I like money. My friend likes money.|Yes, very good, very nice.|Có cân nhắc, có khái quát, dùng cụm tự nhiên.
+#IELTS|Listening: chọn hai đáp án|Listening
+=Đề ghi Choose TWO letters. Phải chọn đúng hai, mỗi đáp án đúng được một điểm.
+=Lựa chọn sai thường vẫn được nhắc tới, nhưng bị phủ nhận ngay sau đó. Nghe hết câu, để ý but, actually, only, though.
+=Hai đáp án có thể nằm cách xa nhau trong đoạn nghe. Chọn được một câu thì vẫn nghe tiếp.
+A:How did your work placement at the hotel go?|Đợt thực tập ở khách sạn thế nào?
+B:Really well, though it wasn't what I expected. I thought I'd be at the front desk all day.|Rất tốt, dù không như mình nghĩ. Mình tưởng sẽ đứng quầy lễ tân cả ngày.
+A:Weren't you?|Không phải à?
+B:Only in the first week. After that I helped to plan small events, and that was the best part.|Chỉ tuần đầu thôi. Sau đó mình giúp lên kế hoạch các sự kiện nhỏ, và đó là phần hay nhất.
+A:Did you get paid?|Có được trả lương không?
+B:No, just a free lunch. But the manager gave me feedback every Friday, and I really valued that.|Không, chỉ được ăn trưa miễn phí. Nhưng quản lý góp ý cho mình mỗi thứ Sáu, mình rất quý điều đó.
+A:I've heard the hours are terrible.|Nghe nói giờ làm kinh khủng lắm.
+B:They were fine, actually. The real problem was the journey. Two buses each way!|Thật ra ổn mà. Vấn đề là đường đi. Mỗi lượt hai chuyến xe buýt!
+A:Would you do it again?|Bạn có làm lại không?
+B:Yes, at the same hotel. But I'd rent a room nearby, and I'd learn some Spanish first, because half the guests spoke it.|Có, vẫn khách sạn đó. Nhưng mình sẽ thuê phòng gần đấy, và học chút tiếng Tây Ban Nha trước, vì một nửa khách nói tiếng đó.
+2:Which TWO things did the student like about the placement?|Planning events|Getting regular feedback|The salary|Working at the front desk|The journey to work|The best part là lên kế hoạch sự kiện, và rất quý lời góp ý mỗi thứ Sáu.
+2:Which TWO things would the student do differently next time?|Live closer to the hotel|Learn a language first|Choose another hotel|Ask for shorter hours|Take the bus|Thuê phòng gần đó và học tiếng Tây Ban Nha trước.
+M:Welcome to Hill Farm. You can walk around on your own, but don't miss the milking at eleven, because it only happens once a day. Our shop sells fresh cheese and bread. Please don't give the bread to the animals, though, as it makes them ill. You'll get a small bag of the right food at the gate, and there's no charge for that. If it rains, don't worry, most of the animals are indoors. The one thing you really need is a pair of strong shoes, as the paths are muddy all year. Dogs are welcome in the café, but please keep them away from the sheep.|Chào mừng đến nông trại Hill. Bạn có thể tự đi tham quan, nhưng đừng bỏ lỡ giờ vắt sữa lúc mười một giờ, vì mỗi ngày chỉ có một lần. Cửa hàng bán phô mai và bánh mì tươi. Nhưng đừng cho vật nuôi ăn bánh mì vì chúng sẽ bị bệnh. Bạn sẽ nhận một túi nhỏ thức ăn phù hợp ở cổng, không mất tiền. Nếu mưa cũng đừng lo, phần lớn vật nuôi ở trong nhà. Thứ thật sự cần là một đôi giày chắc, vì đường lầy quanh năm. Chó được vào quán cà phê, nhưng xin giữ chúng xa đàn cừu.
+2:Which TWO things does the speaker advise visitors to do?|Watch the milking|Wear strong shoes|Bring an umbrella|Give bread to the animals|Join a guided tour|Don't miss the milking, và cần giày chắc.
+2:Which TWO statements about Hill Farm are true?|Animal food is free.|Dogs must stay away from the sheep.|Milking happens twice a day.|Most animals live outdoors.|The café does not allow dogs.|There's no charge for that, và chó phải ở xa đàn cừu.
 #IELTS|Listening Part 4: bài giảng|Listening
 =Part 4 là một bài giảng, không có quãng nghỉ giữa chừng. Dùng đề bài làm bản đồ: tiêu đề mục nào thì nghe tới đó.
 =Dấu hiệu chuyển ý: Let's turn to, The second reason, Finally. Đáp án thường là danh từ được nhấn mạnh.
@@ -486,6 +547,36 @@ D:Roads;One small road;Wider road and a cycle path
 ?Which overview is best?|Overall, the village has become much larger and more modern.|The hotel is behind the beach.|The village was better in the past.|Nêu thay đổi lớn, không khen chê.
 ?Which sentence is correct?|The farmland was replaced by housing.|The farmland replaced housing.|The housing was replaced by farmland.|Ruộng bị thay bằng nhà ở.
 W:The table describes a coastal village in 1990 and now. Summarise the main changes.|Mở bài: viết lại đề|Tổng quan: lớn hơn, hiện đại hơn, bãi biển còn nguyên|Chi tiết 1: phía bắc và trung tâm|Chi tiết 2: phía nam và đường sá|The table outlines how a village by the sea has developed since 1990. Overall, the village has become considerably larger and more modern, although the beach itself has been preserved. The most dramatic change has taken place in the north. In 1990 this area consisted of farmland, but the fields have since been replaced by housing, and a school has been built for the children of the new residents. In the centre, the small village shop has disappeared, and a supermarket with its own car park now stands in its place. The south has changed less. The beach remains as it was, but a hotel has been constructed behind it, presumably on land that was empty before. Visitors can therefore stay in the village overnight, which was not possible in the past. Finally, transport has improved. The village used to have only one narrow road. This has been widened, and a cycle path has been added alongside it.|150
+#IELTS|Listening: điền sơ đồ các bước|Listening
+=Flow-chart là các bước nối bằng mũi tên. Chỗ trống luôn theo đúng thứ tự đoạn nghe, nên lỡ một câu thì bỏ qua và nghe tiếp câu sau.
+=Bắt từ chỉ bước: first, then, the next morning, after that, finally.
+=Đọc kỹ giới hạn số từ và viết đúng chính tả. Trước khi nghe, đoán chỗ trống cần danh từ, trạng từ hay con số.
+A:Let's go over how we'll make the recycled paper for our project.|Mình xem lại cách làm giấy tái chế cho dự án nhé.
+B:First we collect old newspapers and tear them into small pieces.|Đầu tiên gom báo cũ rồi xé thành mảnh nhỏ.
+A:Not magazines?|Không dùng tạp chí à?
+B:No, shiny paper doesn't break down well. Then we leave the pieces in warm water overnight.|Không, giấy bóng khó tan. Rồi ngâm các mảnh trong nước ấm qua đêm.
+A:Overnight? The book says two hours.|Qua đêm á? Sách ghi hai tiếng.
+B:I tried that, and it wasn't long enough. The next morning we mix everything until it looks like soup.|Mình thử rồi, không đủ lâu. Sáng hôm sau trộn đều đến khi trông như súp.
+A:And then we pour it onto a screen.|Rồi đổ lên tấm lưới.
+B:Yes, and press it with a sponge to remove the water.|Ừ, rồi ấn bằng miếng bọt biển cho ra nước.
+A:Do we dry it in the oven?|Có sấy bằng lò không?
+B:No, that turns it yellow. Just hang it near a window for two days.|Không, thế nó ố vàng. Chỉ cần treo gần cửa sổ hai ngày.
+A:Fine. And finally we write the date on each sheet, so we can compare them.|Được. Cuối cùng ghi ngày lên từng tờ để so sánh.
+F:Collect old (1) ___ and tear them up;Leave the pieces in warm water (2) ___;Mix until it looks like (3) ___;Pour onto a screen, press with a (4) ___;Hang near a (5) ___ for two days;Write the (6) ___ on each sheet
+T:Collect old ___ and tear them up|newspapers|Magazines bị loại vì giấy bóng khó tan.
+T:Leave the pieces in warm water ___|overnight|Two hours là cách trong sách, nhưng không đủ lâu.
+T:Mix until it looks like ___|soup|Until it looks like soup.
+T:Pour onto a screen, press with a ___|sponge|Press it with a sponge.
+T:Hang near a ___ for two days|window|Oven bị loại vì làm giấy ố vàng.
+T:Write the ___ on each sheet|date|Ghi ngày để so sánh.
+M:When someone offers an object to our museum, the first thing we do is take photographs of it. An expert then checks its history, which can take up to six weeks. If there are no problems, the object goes into a freezer for three days. That surprises people, but the cold kills insects without any chemicals. After that, the object is cleaned by hand and given a number. Finally, we put it away in a strong box. Only about one object in ten is ever shown to the public.|Khi có người tặng hiện vật cho bảo tàng, việc đầu tiên là chụp ảnh nó. Sau đó một chuyên gia kiểm tra lịch sử của nó, có thể mất tới sáu tuần. Nếu không có vấn đề gì, hiện vật được cho vào tủ đông ba ngày. Nhiều người ngạc nhiên, nhưng cái lạnh diệt côn trùng mà không cần hóa chất. Sau đó hiện vật được làm sạch bằng tay và được gán một con số. Cuối cùng, chúng tôi cất nó vào một chiếc hộp chắc chắn. Chỉ khoảng một phần mười hiện vật được trưng bày.
+F:Take (1) ___ of the object;Check its (2) ___, up to six weeks;Keep it in a (3) ___ for three days;Clean it by hand and give it a (4) ___;Put it away in a strong (5) ___
+T:Take ___ of the object|photographs|Take photographs of it.
+T:Check its ___, up to six weeks|history|An expert checks its history.
+T:Keep it in a ___ for three days|freezer|Tủ đông, để diệt côn trùng.
+T:Clean it by hand and give it a ___|number|Given a number.
+T:Put it away in a strong ___|box|In a strong box.
+?Why is the object kept cold?|To kill insects|To protect its colours|To make it easier to clean|The cold kills insects without any chemicals.
 #IELTS|Writing Task 2: lợi và hại|Writing Task 2
 =Đề Do the advantages outweigh the disadvantages: phải trả lời rõ bên nào nặng hơn, không chỉ liệt kê hai bên.
 =Nói vì sao bên kia nhẹ hơn: this drawback is limited to, this problem can be solved by.

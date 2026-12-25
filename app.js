@@ -198,15 +198,26 @@ const KIND = {
     stage(h('p.mute', 0, 'Đọc và nghe. Chạm vào từ bất kỳ để tra nghĩa.'), h('h2', 0, it.title), h('div.row', 0, playBtn(it.body, 'Nghe cả bài'), it.hard && btn('Bản khó hơn', e => { hard = !hard; e.target.textContent = hard ? 'Bản dễ' : 'Bản khó hơn'; draw(); }, '.sm')), box); cont('Trả lời câu hỏi');
   },
   mc(it) {
-    const opts = fixedOrder([it.right, ...it.wrong]);
+    const opts = it.ds || fixedOrder([it.right, ...it.wrong]);
     const pick = (o, b) => { if (!keys.length) return; [...b.parentNode.children].forEach((x, i) => { x.disabled = true; if (opts[i] === it.right) x.classList.add('ok'); }); const ok = o === it.right; if (!ok) b.classList.add('no'), wrongShake(b); if (it.after) say(it.after); judge(ok, it, [!ok && h('p', 0, 'Đáp án: ' + (it.de ? boc(it.right) : it.right)), it.why && h('p', 0, it.why)]); };
     const list = opts.map((o, i) => h('button.opt', { type: 'button', onclick: e => pick(o, e.currentTarget) }, h('kbd', 0, i + 1), h('span', 0, it.de ? gach(o) : o)));
     stage(h('p.mute', 0, it.tag || 'Chọn đáp án đúng'), srcBox(it.ctx), ask1(it.right, it.audio && playBtn(it.audio, 'câu hỏi', true), it.q && h('p.q' + (it.q.length > 90 ? '.dai' : ''), 0, it.de ? gach(it.q) : it.q), it.sub && h('p.mute', 0, it.sub)), h('div.stack', 0, list));
     foot('', h('span.mute', 0, 'Phím 1 đến ' + opts.length + ' để chọn')); keys = list; if (it.audio) say(it.audio);
   },
+  hai(it) { // IELTS: chọn đúng hai đáp án
+    const opts = shuffle([...it.two, ...it.wrong]), on = b => b.getAttribute('aria-pressed') === 'true';
+    const list = opts.map((o, i) => h('button.opt', { type: 'button', 'aria-pressed': 'false', onclick: e => { const b = e.currentTarget; if (!on(b) && list.filter(on).length > 1) return toast('Chỉ chọn hai. Bấm lại một câu để bỏ chọn.'); b.setAttribute('aria-pressed', String(!on(b))); snd('pop'); } }, h('kbd', 0, i + 1), h('span', 0, o)));
+    const check = () => {
+      const got = opts.filter((_, i) => on(list[i])); if (got.length < 2) return toast('Cần chọn đủ hai đáp án.'); const n = got.filter(o => it.two.includes(o)).length;
+      list.forEach((b, i) => { b.disabled = true; if (it.two.includes(opts[i])) b.classList.add('ok'); else if (on(b)) b.classList.add('no'); });
+      judge(n === 2, it, [n < 2 && h('p', 0, `Đúng ${n} trong 2. Đáp án: ${it.right}`), h('p', 0, it.why)]);
+    };
+    stage(h('p.mute', 0, 'Chọn đúng hai đáp án'), srcBox(it.ctx), ask1(it.right, h('p.q', 0, it.q)), h('div.stack', 0, list));
+    foot('', h('span.mute', 0, 'Phím 1 đến ' + opts.length + ' để chọn'), btn('Kiểm tra', check, '.main')); keys = list; enter = check;
+  },
   type(it) { // gõ lại từ hoặc cả câu
-    const inp = h('input', { id: 'ans', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, placeholder: it.long ? 'Gõ câu bạn nghe được' : it.any ? 'Gõ phần còn thiếu' : 'Gõ từ tiếng Anh', 'aria-label': 'Câu trả lời' });
-    stage(h('p.mute', 0, it.tag), srcBox(it.ctx), it.ctx || it.any ? ask1(it.right, it.cau && h('p', 0, 'Câu gốc: ' + it.cau), h('p.q', 0, it.q)) : it.audio ? ask1(it.right, playBtn(it.audio, 'câu cần chép', true)) : h('div.row', 0, pict({ w: it.right }), h('p.q.grow', 0, it.q)), it.sub && h('p.mute', 0, it.sub), inp, h('div', { id: 'res' }));
+    const inp = h('input', { id: 'ans', autocomplete: 'off', autocapitalize: 'off', spellcheck: false, placeholder: it.long ? 'Gõ câu bạn nghe được' : it.any && !it.ctx || it.audio ? 'Gõ phần còn thiếu' : it.any ? 'Gõ câu trả lời ngắn' : 'Gõ từ tiếng Anh', 'aria-label': 'Câu trả lời' });
+    stage(h('p.mute', 0, it.tag), srcBox(it.ctx), it.ctx || it.any ? ask1(it.right, it.cau && h('p', 0, 'Câu gốc: ' + it.cau), h('p.q', 0, it.q)) : it.audio ? ask1(it.right, playBtn(it.audio, 'câu cần chép', true), it.q && h('p.q', 0, it.q)) : h('div.row', 0, pict({ w: it.right }), h('p.q.grow', 0, it.q)), it.sub && h('p.mute', 0, it.sub), inp, h('div', { id: 'res' }));
     const check = () => {
       if (!inp.value.trim()) return; inp.disabled = true; const c = compare(it.right, inp.value);
       const go1 = words(inp.value).join(' '), one = !it.long && (it.any ? it.any.some(a => words(a).join(' ') === go1) : near(go1, words(it.right).join(' '))), ok = it.long ? c.score >= .8 : one;
@@ -222,7 +233,7 @@ const KIND = {
     foot('', h('span.mute', 0, 'Phím 1 đến ' + opts.length + ' để chọn')); keys = list; all();
   },
   nguon(it) { // xem trước câu hỏi rồi mới nghe
-    stage(h('p.mute', 0, 'Đọc trước câu hỏi, rồi bấm nghe. Lời thoại hiện ra sau khi làm xong.'), h('ol.xem', 0, it.qs.map(q => h('li', 0, q))), srcBox(it.ctx)); cont('Trả lời câu hỏi');
+    stage(h('p.mute', 0, 'Đọc trước câu hỏi, rồi bấm nghe. Lời thoại hiện ra sau khi làm xong.'), h('ol.xem', 0, it.qs.map(q => h('li', 0, q))), it.ctx.ds && h('p', 0, h('b', 0, 'Chọn trong: '), it.ctx.ds.join(' / ')), srcBox(it.ctx)); cont('Trả lời câu hỏi');
   },
   mau(it) { // nói trước, xem câu mẫu sau
     const m = h('div.ex', { hidden: true }, h('p', 0, it.model), h('p.mute', 0, it.vi), playBtn(it.model, 'Nghe câu mẫu'));
@@ -260,7 +271,7 @@ const KIND = {
   },
 };
 const fixedOrder = o => { const T = ['True', 'Yes', 'False', 'No', 'Not Given']; return o.every(x => T.includes(x)) ? T.filter(x => o.includes(x)) : o.every(x => x.length < 4) ? [...o].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })) : shuffle(o); };
-const srcBox = c => c && h('div.stack', 0, c.table.length > 0 && h('div.bang', 0, h('table', 0, c.table.map((r, i) => h('tr', 0, r.map(x => h(i ? 'td' : 'th', 0, x)))))), c.lines.length > 0 && h('div', 0, btn('Nghe đoạn này', () => sayLines(c.lines), '.sm')), c.body && h('details.doc', { open: true }, h('summary', 0, 'Bài đọc, chạm vào từ để tra nghĩa'), readBody(c.body)));
+const srcBox = c => c && h('div.stack', 0, c.flow && h('ol.so-do', { 'aria-label': 'Sơ đồ các bước' }, c.flow.map(x => h('li', 0, x))), c.table.length > 0 && h('div.bang', 0, h('table', 0, c.table.map((r, i) => h('tr', 0, r.map(x => h(i ? 'td' : 'th', 0, x)))))), c.lines.length > 0 && h('div', 0, btn('Nghe đoạn này', () => sayLines(c.lines), '.sm')), c.body && h('details.doc', { open: true }, h('summary', 0, 'Bài đọc, chạm vào từ để tra nghĩa'), readBody(c.body)));
 const marks = c => h('p.diff', 0, c.marks.map(([w, ok]) => [h('span.' + (ok ? 'hit' : 'miss'), 0, w), ' ']));
 function finish() {
   const pct = run.asked ? Math.round(100 * run.right / run.asked) : 100, gain = 10 + Math.min(20, run.right), r = run;
@@ -275,7 +286,7 @@ function finish() {
 document.addEventListener('keydown', e => {
   if (!$('player').hidden) {
     if (e.key === 'Enter' && enter && !/BUTTON|TEXTAREA|SUMMARY/.test(e.target.tagName)) { e.preventDefault(); enter(); }
-    else if (/^[1-4]$/.test(e.key) && keys[e.key - 1] && !/INPUT|TEXTAREA/.test(e.target.tagName)) keys[e.key - 1].click();
+    else if (/^[1-9]$/.test(e.key) && keys[e.key - 1] && !/INPUT|TEXTAREA/.test(e.target.tagName)) keys[e.key - 1].click();
     else if (e.key === 'Escape') closePlayer();
     else if (run?.key && !e.ctrlKey && !e.metaKey && (e.key === 'Backspace' || /^([a-z]|Arrow(Left|Right))$/i.test(e.key))) run.key(e.key);
   } else if (e.key === 'Escape') $('sheet').hidden = true;
@@ -314,11 +325,16 @@ const start = {
     const ss = shuffle(SENT.filter(x => x[0] === lv)).slice(0, 6); if (!ss.length) return toast('Kho câu chưa tải xong, đợi vài giây nhé.');
     play({ id: 'n:' + lv + ':' + today(), line: 'n', step: stp, title: 'Nghe chép trình độ ' + lv, items: ss.map(([, en, vi]) => ({ k: 'type', long: true, tag: 'Nghe và chép lại cả câu', audio: en, right: en, vi })) });
   },
+  l(t, muc) { // nghe đục lỗ: 1 từ, rồi cụm từ, rồi cả câu
+    const loi = { k: 'dialog', title: t.title, lines: t.lines };
+    play({ id: `l:${t.id}:${muc}`, line: 'n', title: `${t.title}: đục lỗ mức ${muc}`, items: [muc === 1 && { ...loi, tag: 'Nghe và nhìn lời trước một lượt' }, ...t.lines.map(l => ducLo(l, muc)), muc > 1 && { ...loi, tag: 'So lại với lời thoại', label: 'Tiếp tục' }].filter(Boolean),
+      end: pct => muc === 3 ? 'Đã qua cả ba mức. Vài hôm nữa làm lại mức 3 để nhớ lâu.' : pct >= 80 ? `Lần sau lên mức ${muc + 1}: ${muc === 1 ? 'điền cả cụm từ' : 'chép cả câu'}.` : 'Nên làm lại mức này một lần nữa rồi hãy lên.' });
+  },
   e(t, stp) {
     const items = [{ k: 'info', tag: `${t.level} · ${t.part}`, title: t.title, rules: t.rules }], xs = t.items;
     xs.forEach((x, i) => {
       const ls = x.ctx?.lines.length > 0, first = ls && xs[i - 1]?.ctx !== x.ctx, last = ls && xs[i + 1]?.ctx !== x.ctx;
-      if (first) items.push({ k: 'nguon', ctx: x.ctx, qs: xs.filter(y => y.ctx === x.ctx).map(y => y.q) });
+      if (first) items.push({ k: 'nguon', ctx: x.ctx, qs: xs.filter(y => y.ctx === x.ctx).map(y => y.two ? `${y.q} ${[...y.two, ...y.wrong].sort().join(' / ')}` : y.q) });
       items.push(x); if (last) items.push({ k: 'dialog', title: 'Lời thoại', tag: 'Nghe lại và đọc lời. Bấm vào câu để nghe riêng.', lines: x.ctx.lines, label: 'Tiếp tục' });
     });
     play({ id: t.id, line: 'e', step: stp, title: t.title, items });
@@ -344,6 +360,7 @@ const start = {
       end: () => { const bad = lv => run.bad.filter(b => b.tag.endsWith(lv)).length; S.level = bad('A1') > 2 ? 'A1' : bad('A2') > 2 ? 'A2' : 'B1'; S.set = Date.now(); return `Trình độ gợi ý: ${S.level}. ${S.level === 'A1' ? 'Cứ đi theo lộ trình từ tuần đầu.' : `Có thể vào Lộ trình, mở tuần ${S.level === 'A2' ? 14 : bad('B1') > 2 ? 27 : bad('B2') > 2 ? '53 (TOEIC)' : '66 (TOEIC) hoặc 79 (IELTS)'} rồi bấm “Học từ tuần này” để bỏ qua phần đã biết.`}`; } });
   },
 };
+const nguonLo = () => [...ready().filter(x => x.talk).reverse().map(x => ({ id: 'd:' + x.d, title: x.title, lines: x.talk, level: x.lv })), ...TALK], loDone = t => [1, 2, 3].filter(m => S.done[`l:${t.id}:${m}`]).length;
 const LVS = ['A1', 'A2', 'B1'], lvl = () => S.level || 'A1';
 const doneOne = t => !!S.done[t.id];
 
@@ -378,7 +395,7 @@ function lineMap(p, cur, c) { // bản đồ uốn khúc: hàng chẵn đi xuôi
 }
 
 const V = {};
-const TRANG = [['Quiz ngữ pháp Cambridge', 'miễn phí, từ dễ tới khó', 'https://dictionary.cambridge.org/plus/quiz/grammar/'], ['Quiz hình ảnh Cambridge', 'miễn phí, từ vựng', 'https://dictionary.cambridge.org/plus/quiz/image/'], ['Bài luyện của Cambridge English', 'miễn phí, đọc, nghe, nói, viết', 'https://www.cambridgeenglish.org/learning-english/activities-for-learners/'], ['Đề mẫu IELTS chính thức', 'miễn phí', 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions'], ['Sách IELTS của Cambridge', 'danh mục sách bán, dùng từ tuần 79', 'https://www.cambridge.org/vn/cambridgeenglish/catalog/cambridge-english-exams-ielts/ielts']];
+const TRANG = [['Quiz ngữ pháp Cambridge', 'miễn phí, từ dễ tới khó', 'https://dictionary.cambridge.org/plus/quiz/grammar/'], ['Quiz hình ảnh Cambridge', 'miễn phí, từ vựng', 'https://dictionary.cambridge.org/plus/quiz/image/'], ['Bài luyện của Cambridge English', 'miễn phí, đọc, nghe, nói, viết', 'https://www.cambridgeenglish.org/learning-english/activities-for-learners/'], ['Đề mẫu IELTS Academic trên IELTS.org', 'miễn phí, có đáp án', 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test'], ['Đề thi thử IELTS của British Council', 'miễn phí, đủ 4 kỹ năng', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests'], ['Sách IELTS của Cambridge', 'danh mục sách bán, dùng từ tuần 79', 'https://www.cambridge.org/vn/cambridgeenglish/catalog/cambridge-english-exams-ielts/ielts']];
 let wkOpen = 0, dayOpen = null;
 V['lo-trinh'] = () => {
   const cur = nowWeek(), w = WEEKS[(wkOpen || cur.n) - 1], news = ready().filter(x => x.wk === w.n), n = w.ids.filter(coreDone).length + news.filter(dAll).length;
@@ -484,7 +501,8 @@ V.hoc = () => {
   const body = {
     v: () => [h('div.row', { css: 'margin-top:16px' }, [...new Set([lvl(), nowWeek().lv])].map(l => btn('6 từ mới cấp ' + l, () => start.more(l), '.sm')), !WEB && btn('Tạo bài theo ý mình', () => $('pack').hidden = !$('pack').hidden, '.sm')), !WEB && packForm(), PACKS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài tự tạo'), h('ol.ga', { css: c }, PACKS.map(p => h('li' + (S.done['p:' + p.id] ? '.done' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.p(p) }, h('span', 0, h('b', 0, p.title)), h('span.mute', 0, p.words.length + ' từ')))))], ga(VOCAB, t => vDone(t) === 2, t => ['10 từ', 'xong 1/2', 'xong'][vDone(t)], t => start.v(t))],
     t: () => ga(TALK, doneOne, pct, t => start.t(t)), g: () => ga(GRAMMAR, doneOne, pct, t => start.g(t)), s: () => ga(SOUND, doneOne, pct, t => start.s(t)), e: () => ga(EXAM, doneOne, t => [t.part, pct(t)].filter(Boolean).join(' · '), t => start.e(t)),
-    n: () => [h('p.mute', { css: 'margin:14px 0 4px' }, 'Mỗi lượt 6 câu ngẫu nhiên từ kho 2.700 câu. Nghe, rồi chép lại cả câu.'), h('ol.ga', { css: c }, LVS.map(lv => h('li' + (S.done[`n:${lv}:${today()}`] ? '.done' : lv === lvl() ? '.now' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.n(lv) }, h('span', 0, h('b', 0, 'Nghe chép ' + lv)), h('span.mute', 0, Object.keys(S.done).filter(k => k.startsWith('n:' + lv)).length + ' ngày đã luyện')))))],
+    n: () => [h('p.mute', { css: 'margin:14px 0 4px' }, 'Mỗi lượt 6 câu ngẫu nhiên từ kho 2.700 câu. Nghe, rồi chép lại cả câu.'), h('ol.ga', { css: c }, LVS.map(lv => h('li' + (S.done[`n:${lv}:${today()}`] ? '.done' : lv === lvl() ? '.now' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.n(lv) }, h('span', 0, h('b', 0, 'Nghe chép ' + lv)), h('span.mute', 0, Object.keys(S.done).filter(k => k.startsWith('n:' + lv)).length + ' ngày đã luyện'))))),
+      h('h3', { css: 'margin:22px 0 6px' }, 'Nghe đục lỗ'), h('p.mute', 0, 'Mỗi hội thoại có 3 mức: điền một từ, điền cụm từ, rồi chép cả câu.'), ga(nguonLo(), t => loDone(t) === 3, t => ['Mức 1', 'Mức 2', 'Mức 3', 'xong 3 mức'][loDone(t)], t => start.l(t, [1, 2, 3].find(m => !S.done[`l:${t.id}:${m}`]) || 3))],
     r: () => [!WEB && newsForm(), ARTS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài lấy từ tin trên mạng'), artList(ARTS, c)], h('h3', { css: 'margin:22px 0 6px' }, 'Bài có sẵn'), artList(READINGS, c)],
     w: () => h('div.links', { css: 'margin-top:14px' }, LINKS.map(([n, u, k, d]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, h('b', 0, n), h('span.mute', 0, k), h('span', 0, d)))),
   }[line];

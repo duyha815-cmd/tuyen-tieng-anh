@@ -95,9 +95,9 @@ Công nghệ|Chọn tiêu đề đúng cho từng đoạn|v:Công nghệ và đ�
 Khí hậu|Viết bài nêu ý kiến 4 đoạn|v:Biến đổi khí hậu;e:Writing Task 2: đồng ý hay không
 Sức khỏe cộng đồng|Nghe bài giới thiệu, định vị trên bản đồ|v:Sức khỏe cộng đồng;g:Nói có chừng mực;e:Listening Part 2: bài nói có chỉ đường
 Đô thị và giao thông|Nêu ý kiến có lý do, ví dụ và mặt khác|v:Đô thị và giao thông;g:It is said that, it is believed that;e:Speaking Part 3: nêu ý kiến có lý do
-Du lịch và di sản|Điền tóm tắt bằng từ trong bài|v:Du lịch và di sản;e:Reading: điền từ vào tóm tắt
+Du lịch và di sản|Điền tóm tắt bằng từ trong bài|v:Du lịch và di sản;e:Reading: điền từ vào tóm tắt;e:Listening: nối thông tin
 So sánh số liệu|Viết Task 1 so sánh các nhóm|v:So sánh số liệu;g:So sánh số liệu trong Task 1;e:Writing Task 1: so sánh các nhóm
-Gia đình và xã hội|Viết bài bàn hai quan điểm|v:Gia đình và xã hội;e:Writing Task 2: bàn hai quan điểm
+Gia đình và xã hội|Viết bài bàn hai quan điểm|v:Gia đình và xã hội;e:Writing Task 2: bàn hai quan điểm;e:Reading: trả lời ngắn và nối ý kiến
 Truyền thông và đề mini|Làm đề mini đủ 4 kỹ năng|v:Truyền thông và quảng cáo;e:Đề mini IELTS số 1
 #B2|Chặng 8: IELTS điểm cao|4200|Lập luận chặt, dùng cấu trúc đa dạng, giữ nhịp cả bài thi. Đích gợi ý: IELTS 6.0 đến 7.0.
 Nghệ thuật|Kể chuyện cuốn hút trong 2 phút|v:Nghệ thuật và sáng tạo;e:Speaking Part 2: đồ vật và trải nghiệm
@@ -106,9 +106,9 @@ Khoa học|Nhận ra ý kiến tác giả|v:Khoa học và nghiên cứu;g:Đi�
 Quy trình|Viết Task 1 tả quy trình|v:Mô tả quy trình;g:Bị động khi tả quy trình;e:Writing Task 1: tả quy trình
 Tội phạm và pháp luật|Viết bài nguyên nhân và giải pháp|v:Tội phạm và pháp luật;e:Writing Task 2: nguyên nhân và giải pháp
 Động vật và hệ sinh thái|Tìm thông tin nằm ở đoạn nào|v:Động vật và hệ sinh thái;g:Câu nhấn mạnh với It is, What;e:Reading: thông tin nằm ở đoạn nào
-Toàn cầu hóa|Nói về chủ đề trừu tượng|v:Toàn cầu hóa;e:Speaking Part 3: chủ đề trừu tượng
+Toàn cầu hóa|Nói về chủ đề trừu tượng|v:Toàn cầu hóa;e:Speaking Part 3: chủ đề trừu tượng;e:Listening: chọn hai đáp án
 Ngôn ngữ và trí nhớ|Nghe bài giảng, điền ghi chú|v:Ngôn ngữ và trí nhớ;g:Đảo ngữ nhấn mạnh;e:Listening Part 4: bài giảng
-Bản đồ xưa và nay|Viết Task 1 tả thay đổi trên bản đồ|v:Bản đồ và sự thay đổi;e:Writing Task 1: bản đồ thay đổi
+Bản đồ xưa và nay|Viết Task 1 tả thay đổi trên bản đồ|v:Bản đồ và sự thay đổi;e:Writing Task 1: bản đồ thay đổi;e:Listening: điền sơ đồ các bước
 Chính phủ và chi tiêu công|Cân lợi và hại, chọn rõ một bên|v:Chính phủ và chi tiêu công;g:Cấu trúc song hành;e:Writing Task 2: lợi và hại
 Vũ trụ và năng lượng|Hiểu ngụ ý và mục đích của tác giả|v:Vũ trụ và năng lượng;e:Reading: chọn đáp án và đoán ý tác giả
 Nối ý như người viết giỏi|Thi thử trọn phần Speaking|v:Từ nối học thuật;g:Dấu câu và câu dính nhau;e:Thi thử trọn phần Speaking

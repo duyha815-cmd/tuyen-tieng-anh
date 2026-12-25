@@ -38,10 +38,15 @@ const EXAM = sections(EXAM_TEXT).map(s => {
     else if (/^[ABM]:/.test(k)) src().lines.push({ who: k[0], en: p[0], vi: p[1] });
     else if (k === 'p:') src().body += p.join('|') + '\n';
     else if (k === 'D:') src().table.push(p[0].split(';'));
+    else if (k === 'F:') src().flow = p[0].split(';');
+    else if (k === 'L:') (ctx || src()).ds = p;
     else {
       if (k === 'I:' || k === 'Q:') ctx = null, items.push({ k: 'nghe', [k === 'I:' ? 'pics' : 'audio']: p[0], q: k === 'I:' ? 'Tả tranh' : p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1) });
       else if (k[0] === '?') items.push({ k: 'mc', ctx, q: p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1), tag: s.part });
       else if (k === 'T:') items.push({ k: 'type', ctx, q: p[0], right: p[1], why: p[2], tag: 'Điền một từ hoặc một số' });
+      else if (k === 'N:') items.push({ k: 'mc', ctx, ds: ctx.ds, q: p[0], right: p[1], wrong: ctx.ds.filter(x => x !== p[1]), why: p[2], tag: 'Nối với lựa chọn đúng' });
+      else if (k === '2:') items.push({ k: 'hai', ctx, q: p[0], two: p.slice(1, 3), right: p[1] + ' và ' + p[2], wrong: p.slice(3, -1), why: p.at(-1) });
+      else if (k === 'Y:') items.push({ k: 'type', ctx, q: p[0], any: p[1].split('/'), right: p[1].split('/')[0], why: p[2], tag: 'Trả lời tối đa hai từ hoặc số, lấy từ trong bài' });
       else if (k === 'S:') ctx = null, items.push({ k: 'mau', q: p[0], model: p[1], vi: p[2] });
       else if (k === 'K:') ctx = null, items.push({ k: 'viet', cue: true, q: p[0], points: p.slice(1, -1), model: p.at(-1) });
       else if (k === 'W:') items.push({ k: 'viet', ctx, q: p[0], points: p.slice(1, -2), model: p.at(-2), min: +p.at(-1) });
@@ -128,6 +133,16 @@ function near(a, b) { // sai tối đa 1 ký tự
 // Dạng gốc có thể có của một từ trong bài đọc.
 const stems = w => { w = w.toLowerCase().replace(/[’]/g, "'").replace(/'s$|[^a-z' -]/g, ''); return [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/(.)\1ed$/, '$1'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/(.)\1ing$/, '$1'), w.replace(/ly$/, '')]; };
 
+// ---- Nghe đục lỗ ---- mức 1 giấu một từ, mức 2 giấu cụm 2 đến 4 từ, mức 3 chép cả câu
+function ducLo(l, muc) {
+  if (muc === 3) return { k: 'type', long: true, tag: 'Mức 3: nghe và chép lại cả câu', audio: l.en, right: l.en, vi: l.vi };
+  const t = l.en.split(' '), gon = (i, n) => !t.slice(i, i + n - 1).some(x => /[.!?]$/.test(x)), cho = n => [...Array(t.length - n + 1).keys()].filter(i => gon(i, n)); // cụm giấu nằm gọn trong một câu
+  let n = muc === 1 ? 1 : Math.max(1, Math.min(4, t.length - 2)); while (n > 1 && !cho(n).length) n--;
+  const at = cho(n), hay = at.filter(i => /^(?!(?:the|you|and|are|for|was|but)\b)[a-z][a-z'’]{2,}[^a-z]*$/.test(t[i])), i = shuffle(muc === 1 && hay.length ? hay : at)[0]; // mức 1 tránh tên riêng và từ quá ngắn
+  const [, a, giau, b] = t.slice(i, i + n).join(' ').match(/^([^a-z0-9]*)(.*?)([^a-z0-9]*)$/i);
+  return { k: 'type', tag: muc === 1 ? 'Mức 1: nghe và điền một từ' : `Mức 2: nghe và điền ${n} từ còn thiếu`, audio: l.en, q: [...t.slice(0, i), a + '___' + b, ...t.slice(i + n)].join(' '), right: giau, after: l.en, vi: l.vi };
+}
+
 // ---- Gộp tiến độ hai máy: thẻ lấy lần ôn mới hơn, điểm ngày và bài xong lấy số lớn hơn, từ tự thêm lấy cả hai trừ từ đã xóa.
 const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', ten: '', xung: '', begin: '', from: 1, set: 0, daily: { d: '', ok: {} } });
 function merge(a, b) {
@@ -177,5 +192,6 @@ function parseTalk(text) {
   ok(stems('studies').includes('study') && stems('stopped').includes('stop') && stems('making').includes('make'), 'stems');
   ok(VOCAB.every(s => s.words.length === 10 && s.words.every(w => w.exv)) && GRAMMAR.every(s => s.qs.length > 2 && s.qs.every(q => q.wrong.length === 2 && q.why)) && TALK.every(s => s.lines.length === 6 && s.lines.every(l => l.vi)) && SOUND.every(s => s.pairs.every(p => p.length === 2)), 'giáo trình thiếu cột');
   ok(TRUONG.length === 16 && TRUONG.every(t => t.phut && t.cau.length >= t.so && t.cau.every(c => c.wrong.length > 1 && c.why && new Set([c.right, ...c.wrong]).size === c.wrong.length + 1 && (!/___/.test(c.q) || c.q.match(/___/g).length === 1))), 'đề theo lớp');
-  const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (i.k === 'type' ? i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length))), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
+  ok(TALK.every(t => t.lines.every(l => [1, 2].every(m => { const x = ducLo(l, m); return words(x.right).length && x.q.replace('___', x.right) === l.en; }))), 'đục lỗ');
+  const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (!i.ds || i.ds.includes(i.right)) && (i.k === 'type' ? i.any || i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length))), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
 }

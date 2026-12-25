@@ -375,6 +375,7 @@ const TIP = {
   intro: ['goose', 'happy', 'hold', 'book', ['Đọc to từ này 2 lần cho quen miệng.', 'Gắn từ này với một tình huống thực tế.']],
   info: ['det', 'think', 'hold', 'book', ['Đọc kỹ quy tắc, lát gặp bẫy là né được ngay.', 'Chú ý điểm khác biệt nhỏ ở đây.']],
   mc: ['goose', 'think', 'hip', 'none', ['Loại trừ câu sai trước cho nhanh.', 'Bí thì bấm Gợi ý để loại 1 đáp án.']],
+  hai: ['goose', 'think', 'hip', 'none', ['Chọn đủ hai câu rồi hãy bấm Kiểm tra.']],
   pic: ['gamer', 'smug', 'hip', 'none', ['Nhìn kỹ chi tiết hoặc nghe lại phát âm.']],
   nghe: ['gamer', 'sus', 'hip', 'none', ['Bắt từ khóa chính trước, nghe lại thoải mái.']],
   type: ['det', 'happy', 'hold', 'pencil', ['Gõ bình tĩnh từng chữ, chú ý chính tả.']],

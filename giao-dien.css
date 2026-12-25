@@ -14,6 +14,7 @@ h1{font-weight:900}
 
 .band{background:#f4f7fb}.band.alt{background:#eaf0f8}.band.head{background:linear-gradient(135deg,#0f294a,#1e4473);color:#fff}
 .band.head h1,.band.head .mute{color:#fff}.band.head .mute{opacity:.82}
+.band.head :is(.week,.flash,.chang,.doc,.lvls,.sign){color:var(--ink)}.band.head>.stack>.wl i{color:#c3d2e6}.band.head .wl em{color:var(--mute)}
 .band.head .loi h1,.band.head .chon-ban h1,.band.head .week h1,.band.head .flash h1{color:var(--ink)}
 .band.head .loi .mute,.band.head .chon-ban .mute,.band.head .week .mute,.band.head .flash .mute{color:var(--mute);opacity:1}
 #login form{background:#fff;color:var(--ink);padding:22px;border-radius:20px;box-shadow:var(--sh-lg)}

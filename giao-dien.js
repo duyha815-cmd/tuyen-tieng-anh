@@ -346,7 +346,8 @@ window.SKIN = {
   },
   card: open => fig('.tut', fav === 'auto' ? one(HERD) : fav, ...(open ? ['wink', 'point', 'bulb'] : [one(['think', 'sus', 'side']), 'hip'])),
   tutor: () => fig('.tut', mainPal(), 'smug', 'wave'),
-  home
+  home,
+  nav: watchNav // app.js gọi khi khởi động, vì bản web nạp file này trước app.js
 };
 
 // ===== Logo Sidebar PC =====
@@ -367,7 +368,6 @@ function watchNav() {
   navObs.observe(nav, { childList: true });
   syncNavBrand();
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchNav); else watchNav();
 
 // ===== Cảnh nền chiều sâu kiểu poster Game 2D =====
 function skyBg(part) {

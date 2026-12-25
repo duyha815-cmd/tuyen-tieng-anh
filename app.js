@@ -633,7 +633,7 @@ let newAt = 0; async function loadNew() { // bài mới mỗi ngày; hỏi lại
 }
 
 // ===== Khởi động =====
-index(); route(); loadNew();
+index(); route(); window.SKIN?.nav(); loadNew();
 Promise.all(['dict.json', 'sentences.json'].map(f => fetch(f).then(r => { if (!r.ok) throw 0; return r.json(); }))).then(([d, s]) => { DICT = d; SENT = s; index(); if ($('player').hidden && !typing()) route(); }).catch(() => toast('Chưa tải được kho từ điển. Kiểm tra mạng rồi mở lại app.'));
 {
   const use = n => Promise.resolve(window.claude?.use?.(n)).catch(() => null).then(x => x ?? null), redraw = () => { if ($('player').hidden && !typing() && !talk.busy && !ask.busy) route(); };

@@ -61,7 +61,7 @@ function index() {
   S.mine.forEach(add); VOCAB.forEach(t => t.words.forEach(add));
   TALK.forEach(t => t.keys.forEach(k => add({ w: k.en, m: k.vi, ex: '', exv: '', lv: t.level, phrase: true })));
   PACKS.forEach(p => p.words?.forEach(add)); NEW.forEach(x => x.words.forEach(add));
-  for (const [w, lv, pos, ipa, m, ex, exv] of DICT) { const o = IDX.get(w.toLowerCase()); if (o) { o.ipa ||= ipa; o.pos ||= pos; o.lv ||= lv; } else add({ w, lv, pos, ipa, m, ex, exv }); }
+  for (const [w, lv, pos, ipa0, m, ex, exv] of DICT) { const ipa = ipaSach(w, ipa0); const o = IDX.get(w.toLowerCase()); if (o) { o.ipa ||= ipa; o.pos ||= pos; o.lv ||= lv; } else add({ w, lv, pos, ipa, m, ex, exv }); }
 }
 const look = w => IDX.get(w.toLowerCase());
 const find = w => { for (const s of stems(w)) if (s && look(s)) return look(s); };
@@ -76,21 +76,35 @@ function addMine(w) { // từ do AI hoặc anh thêm
 
 // ===== Giọng đọc và mic =====
 let slow = false;
+// Từ đứng một mình mà có hai cách đọc: đưa cho máy từ đồng âm để đọc đúng nghĩa đang dạy
+const DOC = { live: 'liv', read: 'reed', lead: 'leed', close: 'cloze', use: 'yews', tear: 'tier', bow: 'beau', row: 'roe', resume: 'résumé', a: 'uh' };
+const docChuan = t => { t = String(t).trim(); return DOC[t.toLowerCase()] || t.replace(/\s*[–—]\s*/g, '. ').replace(/_{2,}/g, ', ').replace(/…/g, '.').replace(/\bMr\./g, 'Mister').replace(/\bMrs\./g, 'Missus').replace(/\bDr\./g, 'Doctor').replace(/\b([ap])\.m\./gi, '$1m').replace(/\be\.g\./g, 'for example').replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something').replace(/\s*\/\s*/g, ', ').replace(/[()“”*]/g, ' ').replace(/\s+/g, ' '); };
+const giong = () => ({ vung: 'US', ten: '', tts: 'buttery', toc: .9, ...load('tuyen-giong', {}) }), tocDo = () => slow ? .7 : giong().toc;
+const LA = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i; // giọng đùa của máy Apple
+const diem = v => (/natural|premium/i.test(v.name) ? 50 : /enhanced|siri/i.test(v.name) ? 40 : /google/i.test(v.name) ? 35 : /samantha|ava|allison|daniel|serena|kate/i.test(v.name) ? 30 : /zira|hazel|jenny|aria/i.test(v.name) ? 12 : 10) - (LA.test(v.name) ? 100 : 0);
+const dsGiong = (vung = giong().vung) => (window.speechSynthesis?.getVoices() || []).filter(v => new RegExp('^en[-_]' + (vung === 'UK' ? 'GB' : 'US'), 'i').test(v.lang) && !LA.test(v.name)).sort((a, b) => diem(b) - diem(a));
+const docGia = (vai, noi) => { let ds = dsGiong(); if (!ds.length) ds = dsGiong(giong().vung === 'UK' ? 'US' : 'UK'); if (noi) ds = ds.filter(v => v.localService); const chinh = ds.find(v => v.name === giong().ten) || ds[0]; return vai === 'B' ? ds.find(v => v !== chinh && diem(v) >= diem(chinh) - 5) || chinh : chinh; };
+window.speechSynthesis?.getVoices(); // gọi sớm để máy nạp danh sách giọng
 function say(text, opt = {}) {
-  if (!text) return;
-  const rate = opt.rate || (slow ? .75 : 1);
-  if (cap.tts) { cap.tts.speak(text, { voice: opt.voice || 'buttery', rate, language: 'en' }).catch(e => { if (['unavailable', 'upstream_error'].includes(e?.code)) browserSay(text, rate); else if (e?.code === 'rate_limited') toast('Đọc nhiều quá rồi, đợi một chút nhé.'); }); return; }
-  browserSay(text, rate);
+  if (!text) return; const t = docChuan(text), rate = opt.rate || tocDo();
+  if (cap.tts) { cap.tts.speak(t, { voice: vaiDoc(opt.voice === 'airy' ? 'B' : 'A'), rate, language: 'en' }).catch(e => { if (['unavailable', 'upstream_error'].includes(e?.code)) browserSay([{ who: 'A', en: t }], rate); else if (e?.code === 'rate_limited') toast('Đọc nhiều quá rồi, đợi một chút nhé.'); }); return; }
+  browserSay([{ who: opt.voice === 'airy' ? 'B' : 'A', en: t }], rate);
 }
-function browserSay(text, rate) {
-  if (!window.speechSynthesis) return toast('Trình duyệt này chưa đọc được thành tiếng.');
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; u.volume = Math.min(1, amLuong('giong') / 10);
-  u.voice = speechSynthesis.getVoices().find(v => /en[-_]US/.test(v.lang) && /natural|google|samantha/i.test(v.name)) || null;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+let luotDoc = 0, giuDoc = [];
+async function browserSay(ls, rate) { // tách từng câu vì Chrome tự ngắt đoạn dài hơn 15 giây
+  const sy = window.speechSynthesis; if (!sy) return toast('Trình duyệt này chưa đọc được thành tiếng.');
+  const luot = ++luotDoc; sy.cancel();
+  if (!sy.getVoices().length) await new Promise(r => { const t = setTimeout(r, 900); sy.addEventListener('voiceschanged', () => { clearTimeout(t); r(); }, { once: true }); });
+  if (luot !== luotDoc) return;
+  if (!dsGiong('US').length && !dsGiong('UK').length && sy.getVoices().length) return toast('Máy này chưa có giọng tiếng Anh. Mở bằng Chrome hoặc Edge để nghe chuẩn hơn.');
+  const cau = ls.flatMap(l => (l.en.match(/[\s\S]+?(?:[.!?]+["']?(?=\s|$)|$)/g) || [l.en]).map(x => ({ who: l.who, t: x.trim() })).filter(x => /[a-z0-9]/i.test(x.t)));
+  const doc = (i, noi) => { giuDoc = cau.slice(i).map((x, k) => { const u = new SpeechSynthesisUtterance(x.t), v = docGia(x.who, noi); u.lang = v?.lang || 'en-US'; u.voice = v || null; u.rate = rate; u.volume = Math.min(1, amLuong('giong') / 10);
+    u.onerror = e => { if (!noi && luot === luotDoc && ['network', 'synthesis-failed', 'voice-unavailable', 'synthesis-unavailable'].includes(e.error)) { sy.cancel(); doc(i + k, true); } }; return u; }); giuDoc.forEach(u => sy.speak(u)); }; // mất mạng thì đổi sang giọng có sẵn trong máy
+  doc(0, false);
 }
 const playBtn = (t, label = 'Nghe', big) => h('button.play' + (big ? '.big' : ''), { type: 'button', onclick: e => { const b = e.currentTarget; b.classList.add('on'); setTimeout(() => b.classList.remove('on'), Math.min(9000, 500 + t.length * 65)); say(t); }, 'aria-label': 'Nghe: ' + label }, icon(P_PLAY), big ? '' : label);
-const VOICE = { A: 'buttery', B: 'airy', M: 'glassy' };
-const sayLines = ls => cap.tts ? cap.tts.speak(ls.map(l => ({ text: l.en, voice: VOICE[l.who] || 'buttery', gapBeforeMs: 350 })), { language: 'en', rate: slow ? .75 : 1 }).catch(() => {}) : browserSay(ls.map(l => l.en).join(' '), slow ? .75 : 1);
+const vaiDoc = w => w === 'B' ? (giong().tts === 'airy' ? 'buttery' : 'airy') : w === 'M' ? 'glassy' : giong().tts;
+const sayLines = ls => cap.tts ? cap.tts.speak(ls.map(l => ({ text: docChuan(l.en), voice: vaiDoc(l.who), gapBeforeMs: 350 })), { language: 'en', rate: tocDo() }).catch(() => {}) : browserSay(ls.map(l => ({ who: l.who, en: docChuan(l.en) })), tocDo());
 let onWords = null, micBtns = new Set();
 function mic(target, label = 'Bấm để nói', lang = 'en') { // nút mic, target(text, settled)
   const b = h('button.mic', { type: 'button' }, label); b.label = label; micBtns.add(b);
@@ -393,8 +407,13 @@ V.toi = () => {
 };
 const GIOI = [['anh', 'Nam'], ['chị', 'Nữ'], ['bạn', 'Khác']]; // lưu luôn cách xưng hô đi theo giới tính
 const doi = (k, v) => { S[k] = v; S.set = Date.now(); save(); route(); };
+const CAU_THU = 'Hello! I live in a small apartment. Nice to meet you.', doiGiong = o => { keep('tuyen-giong', { ...giong(), ...o }); route(); setTimeout(() => say(CAU_THU), 60); };
+const chonGiong = () => { const g = giong(), ds = dsGiong(); return h('div.row', 0,
+  !cap.tts && h('label.grow', 0, 'Kiểu giọng', pickBox('g-vung', [['US', 'Anh Mỹ'], ['UK', 'Anh Anh']], g.vung, v => doiGiong({ vung: v, ten: '' }))),
+  h('label.grow', 0, 'Giọng đọc', cap.tts ? pickBox('g-tts', [['buttery', 'Giọng 1'], ['airy', 'Giọng 2'], ['glassy', 'Giọng 3'], ['rounded', 'Giọng 4']], g.tts, v => doiGiong({ tts: v })) : pickBox('g-ten', ds.length ? ds.map((v, i) => [v.name, v.name.replace(/Microsoft |\s*-\s*English.*|\(.*?\)/g, '').trim() + (i ? '' : ', chuẩn nhất')]) : [['', 'Máy chưa có giọng này']], docGia('A')?.name || '', v => doiGiong({ ten: v }))),
+  h('label.grow', 0, 'Tốc độ', pickBox('g-toc', [[.75, 'Chậm'], [.9, 'Vừa, rõ từng từ'], [1, 'Tự nhiên']], g.toc, v => doiGiong({ toc: +v })))); };
 const vach = (k, nhan, chu) => { // âm lượng theo từng vạch, 0 đến 10
-  const v = amLuong(k), dat = n => { keep('tuyen-am-luong', { ...load('tuyen-am-luong', {}), [k]: n }); if (n && !soundOn()) keep('tuyen-am-thanh', true); route(); document.querySelector(`[data-am="${k}"]`)?.focus(); k === 'giong' ? say('Hello, how are you?') : snd('ok'); };
+  const v = amLuong(k), dat = n => { keep('tuyen-am-luong', { ...load('tuyen-am-luong', {}), [k]: n }); if (n && !soundOn()) keep('tuyen-am-thanh', true); route(); document.querySelector(`[data-am="${k}"]`)?.focus(); k === 'giong' ? say(CAU_THU) : snd('ok'); };
   return h('div.am', 0, h('span', 0, nhan), h('button.btn.sm', { type: 'button', 'aria-label': 'Giảm ' + nhan, disabled: !v, onclick: () => dat(v - 1) }, '−'),
     h('div.am-v', { 'data-am': k, role: 'slider', tabindex: 0, 'aria-label': nhan, 'aria-valuemin': 0, 'aria-valuemax': 10, 'aria-valuenow': v, onkeydown: e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); dat(Math.max(0, Math.min(10, v + d))); } } }, Array.from({ length: 10 }, (_, i) => h('i' + (i < v ? '.on' : ''), { css: `height:${14 + i * 3}px`, onclick: () => dat(i + 1) }))),
     h('button.btn.sm', { type: 'button', 'aria-label': 'Tăng ' + nhan, disabled: v > 9, onclick: () => dat(v + 1) }, '+'), h('b', 0, v ? v * 10 + '%' : 'Tắt'), chu && h('p.mute', 0, chu));
@@ -408,7 +427,7 @@ V['cai-dat'] = () => [
       WEB?.doiMk && h('form.row', { onsubmit: async e => { e.preventDefault(); const i = $('mk'); try { const { error } = await WEB.doiMk(i.value); if (error) throw error; i.value = ''; toast('Đã đổi mật khẩu.'); } catch { toast('Chưa đổi được. Thử mật khẩu khác, hoặc đăng nhập lại rồi đổi.'); } } }, h('label.grow', 0, 'Mật khẩu mới', h('input', { id: 'mk', type: 'password', minlength: 8, required: true, autocomplete: 'new-password' })), h('button.btn', { type: 'submit' }, 'Đổi mật khẩu')),
       h('div.row', 0, h('p.mute.grow', 0, syncText), WEB && btn('Đăng xuất', WEB.logout, '.sm'))))),
   h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),
-    h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), vach('giong', 'Giọng đọc tiếng Anh', cap.tts && 'Trong app Claude, giọng đọc theo âm lượng của máy. Vạch này dùng khi máy tự đọc.'),
+    h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), chonGiong(), h('div', 0, playBtn(CAU_THU, 'Nghe thử')), vach('giong', 'Âm lượng giọng đọc', cap.tts && 'Trong app Claude, giọng đọc theo âm lượng của máy. Vạch này dùng khi máy tự đọc.'),
       h('label', 0, h('input', { type: 'checkbox', id: 'fx', checked: soundOn(), css: 'width:auto;min-height:0;margin-right:8px', onchange: e => { keep('tuyen-am-thanh', e.target.checked); snd('ok'); route(); } }), 'Bật âm thanh hiệu ứng')))),
   h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Việc học'),
     h('div.week.stack', { css: 'margin:0' }, h('div.row', 0, h('label.grow', 0, 'Mục tiêu mỗi ngày', pickBox('goal', [[30, 'Nhẹ, 30 điểm'], [50, 'Vừa, 50 điểm'], [80, 'Chăm, 80 điểm'], [120, 'Dồn lực, 120 điểm']], S.goal, v => doi('goal', +v))),

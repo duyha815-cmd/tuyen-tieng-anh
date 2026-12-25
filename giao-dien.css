@@ -1,6 +1,6 @@
 /* Giao diện Game 2D hiện đại (phong cách Goose Goose Duck) cho app riêng. Nạp sau app.css. */
 /* Sáng, tối do người dùng chọn trong Cài đặt (data-nen), mặc định sáng; data-theme của app Claude không quyết định. Màu mới viết light-dark(sáng,tối). */
-:root,:root[data-theme]{color-scheme:light}:root[data-nen=toi]{color-scheme:dark}:root[data-nen=may]{color-scheme:light dark}
+/* !important: khung claude.ai tự gắn color-scheme lên thẻ html */:root,:root[data-theme]{color-scheme:light!important}:root[data-nen=toi]{color-scheme:dark!important}:root[data-nen=may]{color-scheme:light dark!important}
 :root{
   --k:#161b26;--ink:light-dark(#0f172a,#e8ecf2);--mute:light-dark(#5b677a,#a7b1bf);--bg:light-dark(#ffffff,#20252e);--panel:light-dark(#f1f5f9,#2a303b);--line:light-dark(#dbe4f0,#39414e);
   --blue:light-dark(#2563eb,#8ab4ff);--on:light-dark(#ffffff,#0e1122);--field:#2563eb;--soft:light-dark(#e2e8f0,#363e4a);

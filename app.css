@@ -254,5 +254,5 @@ mark{background:color-mix(in srgb,var(--sun) 60%,var(--bg));color:inherit;border
 .bang{overflow-x:auto}.bang table{border-collapse:collapse;width:100%}.bang th,.bang td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:16px}.bang th{background:var(--panel)}
 .tranh{display:grid;justify-items:center}.xem{margin:0;padding-left:26px;display:grid;gap:10px;font-size:18px}
 .chang summary h2{display:inline}.chang summary .mute{display:block;margin-left:18px}
-.opt[aria-pressed=true]:enabled{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#dbeafe}
+.opt[aria-pressed=true]:enabled{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:light-dark(#dbeafe,#2a3f5e)}
 .so-do{list-style:none;margin:0;padding:0;display:grid;gap:26px}.so-do li{position:relative;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-weight:700}.so-do li+li::before{content:'↓';position:absolute;left:50%;top:-27px;color:var(--mute)}

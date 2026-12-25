@@ -477,6 +477,7 @@ const vach = (k, nhan, chu) => { // âm lượng theo từng vạch, 0 đến 10
     h('div.am-v', { 'data-am': k, role: 'slider', tabindex: 0, 'aria-label': nhan, 'aria-valuemin': 0, 'aria-valuemax': 10, 'aria-valuenow': v, onkeydown: e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); dat(Math.max(0, Math.min(10, v + d))); } } }, Array.from({ length: 10 }, (_, i) => h('i' + (i < v ? '.on' : ''), { css: `height:${14 + i * 3}px`, onclick: () => dat(i + 1) }))),
     h('button.btn.sm', { type: 'button', 'aria-label': 'Tăng ' + nhan, disabled: v > 9, onclick: () => dat(v + 1) }, '+'), h('b', 0, v ? v * 10 + '%' : 'Tắt'), chu && h('p.mute', 0, chu));
 };
+const doiNen = k => { keep('tuyen-nen', k); document.documentElement.dataset.nen = k; route(); };
 V['cai-dat'] = () => [
   h('section.band.head', 0, h('h1', 0, 'Cài đặt')),
   h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Tài khoản'),
@@ -485,10 +486,12 @@ V['cai-dat'] = () => [
       h('div', 0, h('p', 0, 'Giới tính'), h('div.seg', { role: 'group', 'aria-label': 'Giới tính' }, GIOI.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String((S.xung || (WEB ? '' : 'anh')) === k), onclick: () => doi('xung', k) }, t)))),
       WEB?.doiMk && h('form.row', { onsubmit: async e => { e.preventDefault(); const i = $('mk'); try { const { error } = await WEB.doiMk(i.value); if (error) throw error; i.value = ''; toast('Đã đổi mật khẩu.'); } catch { toast('Chưa đổi được. Thử mật khẩu khác, hoặc đăng nhập lại rồi đổi.'); } } }, h('label.grow', 0, 'Mật khẩu mới', h('input', { id: 'mk', type: 'password', minlength: 8, required: true, autocomplete: 'new-password' })), h('button.btn', { type: 'submit' }, 'Đổi mật khẩu')),
       h('div.row', 0, h('p.mute.grow', 0, syncText), WEB && btn('Đăng xuất', WEB.logout, '.sm'))))),
-  h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),
+  h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Giao diện'),
+    h('div.week.stack', { css: 'margin:0' }, h('div', 0, h('p', 0, 'Màu nền'), h('div.seg', { role: 'group', 'aria-label': 'Màu nền' }, [['sang', 'Sáng'], ['toi', 'Tối'], ['may', 'Theo máy']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(load('tuyen-nen', 'sang') === k), onclick: () => doiNen(k) }, t))))))),
+  h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),
     h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), chonGiong(), h('div', 0, playBtn(CAU_THU, 'Nghe thử')), vach('giong', 'Âm lượng giọng đọc', cap.tts && 'Vạch này chỉnh giọng Gemini. Giọng Claude thì theo âm lượng của máy.'),
       h('label', 0, h('input', { type: 'checkbox', id: 'fx', checked: soundOn(), css: 'width:auto;min-height:0;margin-right:8px', onchange: e => { keep('tuyen-am-thanh', e.target.checked); snd('ok'); route(); } }), 'Bật âm thanh hiệu ứng')))),
-  h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Việc học'),
+  h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Việc học'),
     h('div.week.stack', { css: 'margin:0' }, h('div.row', 0, h('label.grow', 0, 'Mục tiêu mỗi ngày', pickBox('goal', [[30, 'Nhẹ, 30 điểm'], [50, 'Vừa, 50 điểm'], [80, 'Chăm, 80 điểm'], [120, 'Dồn lực, 120 điểm']], S.goal, v => doi('goal', +v))),
       h('label.grow', 0, 'Trình độ', pickBox('level', LVS.map(l => [l, { A1: 'A1, mới bắt đầu', A2: 'A2, cơ bản', B1: 'B1, trung cấp' }[l]]), lvl(), v => doi('level', v)))),
       h('button.btn.sm', { type: 'button', id: 'install', hidden: !canInstall, onclick: e => cap.desk.install.request().then(r => { if (r === 'installed') e.target.textContent = 'Đang cài, app sẽ mở cửa sổ riêng'; }).catch(() => {}) }, 'Cài thành app trên máy tính')))),

@@ -1,4 +1,6 @@
 /* Giao diện Game 2D hiện đại (phong cách Goose Goose Duck) cho app riêng. Nạp sau app.css. */
+/* Giao diện này chỉ có màu sáng: máy hay app Claude để chế độ tối cũng không đổi, tránh chữ tối trên nền tối. */
+:root,:root[data-theme]{color-scheme:light}
 :root{
   --k:#161b26;--ink:#0f172a;--mute:#5b677a;--bg:#ffffff;--panel:#f1f5f9;--line:#dbe4f0;
   --blue:#2563eb;--on:#ffffff;--field:#2563eb;--soft:#e2e8f0;
@@ -13,16 +15,17 @@ h1,h2,h3,.btn,#nav a,.seg button,.games b,.ring,#combo,.lvls b,.nums b,.meme-tag
 h1{font-weight:900}
 
 .band{background:#f4f7fb}.band.alt{background:#eaf0f8}.band.head{background:linear-gradient(135deg,#0f294a,#1e4473);color:#fff}
-.band.head h1,.band.head .mute{color:#fff}.band.head .mute{opacity:.82}
-.band.head :is(.week,.flash,.chang,.doc,.lvls,.sign){color:var(--ink)}.band.head>.stack>.wl i{color:#c3d2e6}.band.head .wl em{color:var(--mute)}
-.band.head .loi h1,.band.head .chon-ban h1,.band.head .week h1,.band.head .flash h1{color:var(--ink)}
-.band.head .loi .mute,.band.head .chon-ban .mute,.band.head .week .mute,.band.head .flash .mute{color:var(--mute);opacity:1}
+/* Màu chữ theo nền: vùng tối đặt chữ sáng, khung sáng nằm trong đó tự đặt lại chữ tối. Thêm khung nền sáng mới thì thêm tên vào danh sách này. */
+.band.head{--mute:#cfdcec;--ok:#86efac;--no:#fda4af;--blue:#93c5fd}
+:is(.week,.flash,.doc,.lvls,.sign,.links a,.chang,.games button,.msg,.chips button,.nums>div,.days,.loi,.chon-ban,.viec button,.opt,.pcard,.match button,.tiles button,.slots button,.abc button,.hole button,.say,.bub,.noi,.x,.st,.bang th,.wl em,input,select,textarea,.seg button,.btn){--mute:#5b677a;--ok:#0b7a3b;--no:#c3161c;--blue:#2563eb;color:var(--ink)}
+.msg.me{color:#fff;--mute:#dbe7ff}
+.msg.me a{color:#fff}
 #login form{background:#fff;color:var(--ink);padding:22px;border-radius:20px;box-shadow:var(--sh-lg)}
 #login form .mute{color:var(--mute);opacity:1}
 
 /* Nút bấm kiểu Game 2D hiện đại: sắc nét, bóng mềm, không viền đen dày trẻ con */
 .btn{border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 3px 0 #cbd5e1,0 4px 10px rgba(15,23,42,.06);padding:10px 18px;transition:transform .1s,box-shadow .1s,filter .12s,background .12s}
-.btn.main{background:linear-gradient(180deg,#fb923c,#ea580c);border:1.5px solid #c2410c;color:#fff;box-shadow:0 4px 0 #9a3412,0 8px 18px rgba(234,88,12,.28)}
+.btn.main{background:linear-gradient(180deg,#ea580c,#c2410c);border:1.5px solid #c2410c;color:#fff;box-shadow:0 4px 0 #9a3412,0 8px 18px rgba(234,88,12,.28)}
 .btn.sm{padding:7px 14px;border-radius:12px;box-shadow:0 2px 0 #cbd5e1}
 .btn:hover:enabled{filter:brightness(1.04);transform:translateY(-1px)}
 .btn:active:enabled{transform:translateY(3px);box-shadow:none}
@@ -40,10 +43,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .seg button[aria-pressed=true]{background:#0f294a;border-color:#0f294a;color:#fff;box-shadow:0 4px 12px rgba(15,41,74,.25)}
 
 .ga button{border-bottom:1px solid #e2e8f0;border-radius:10px;padding-inline:10px;transition:background .12s}
-.ga button:hover{background:#f1f5f9}
+.ga button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .ga .dot{border:3px solid var(--c);background:#fff}.ga .done .dot{background:var(--c)}.ga .now .dot{border-color:var(--accent);background:#fff7ed}
 .wl>button,.err{border-bottom:1px solid #e2e8f0;padding-inline:10px;border-radius:10px}
-.wl>button:hover{background:#f8fafc}
+.wl>button:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 .wl em{background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8}
 
 .track{height:12px;border:1px solid #cbd5e1;background:#e2e8f0;border-radius:99px}
@@ -58,7 +61,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .msg .fix{border:1px solid #bbf7d0;background:#f0fdf4;color:#14532d}
 .chips button{border:1.5px solid #cbd5e1;background:#fff;box-shadow:0 2px 6px rgba(15,23,42,.05);transition:all .12s}
 .chips button:hover{border-color:var(--accent);background:#fff7ed;color:#c2410c}
-.compose{background:none}.bang th,.bang td{border:1px solid #cbd5e1}.bang th{background:#f1f5f9}
+.compose{background:linear-gradient(#1a3b6500,#1a3b65 10px)}.bang th,.bang td{border:1px solid #cbd5e1}.bang th{background:#f1f5f9}
 .x{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;font-weight:800;box-shadow:0 2px 6px rgba(15,23,42,.08)}
 #sheet{border-top:2px solid var(--line);background:#fff;box-shadow:0 -12px 36px rgba(15,23,42,.15)}
 #toast{background:#0f172a;color:#fff;font-weight:700;border-radius:12px;box-shadow:0 10px 25px rgba(15,23,42,.25)}
@@ -138,7 +141,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 .viec b{display:block;font-size:18px;line-height:1.25;color:var(--ink)}
 .viec em{font:800 14.5px var(--tt);font-style:normal;border:1.5px solid #cbd5e1;border-radius:99px;padding:6px 14px;background:#f8fafc;color:var(--ink);margin-bottom:10px}
 .viec .now{background:linear-gradient(135deg,#fff,#fff7ed);border-color:#fdba74}
-.viec .now em{background:linear-gradient(180deg,#fb923c,#ea580c);border-color:#ea580c;color:#fff}
+.viec .now em{background:linear-gradient(180deg,#ea580c,#c2410c);border-color:#ea580c;color:#fff}
 .viec .done{background:#f0fdf4;border-color:#bbf7d0}
 .viec .done em{border-color:#86efac;background:#dcfce7;color:#15803d}
 .nho{width:74px}.week.row{display:flex}
@@ -162,7 +165,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 #player header{padding-top:18px}#player header .track{height:14px;overflow:visible;background:#e2e8f0;border:0}
 #player header .track i{background:linear-gradient(90deg,#22c55e,#16a34a)}
 #player header .tau{width:40px;right:-20px;bottom:-6px}
-#combo{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff;box-shadow:0 3px 10px rgba(234,88,12,.3)}
+#combo{background:linear-gradient(135deg,#ea580c,#c2410c);color:#fff;box-shadow:0 3px 10px rgba(234,88,12,.3)}
 #stage>div{max-width:690px}#foot>div{max-width:690px}#foot{border-top:1.5px solid var(--line);background:#fff}
 #foot.ok{background:#ecfdf5;border-top-color:#86efac}#foot.no{background:#fff7ed;border-top-color:#fdba74}
 #foot.ok b{color:#15803d}#foot.no b{color:#c2410c}#foot b{font-size:20px}.fb .tau{display:none}

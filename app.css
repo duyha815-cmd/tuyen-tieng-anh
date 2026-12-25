@@ -256,3 +256,5 @@ mark{background:color-mix(in srgb,var(--sun) 60%,var(--bg));color:inherit;border
 .chang summary h2{display:inline}.chang summary .mute{display:block;margin-left:18px}
 .opt[aria-pressed=true]:enabled{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:light-dark(#dbeafe,#2a3f5e)}
 .so-do{list-style:none;margin:0;padding:0;display:grid;gap:26px}.so-do li{position:relative;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 14px;font-weight:700}.so-do li+li::before{content:'↓';position:absolute;left:50%;top:-27px;color:var(--mute)}
+/* Đề tự tạo */
+.cau input.go{width:100%;height:auto;min-height:46px;margin:0}#tao-de .seg{flex-wrap:wrap}

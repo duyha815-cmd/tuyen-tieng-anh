@@ -602,7 +602,7 @@ function home() {
           h('div.track', { css: '--c:#22c55e' }, h('i', { css: `width:${Math.min(100, 100 * n / S.goal)}%` })),
           h('a', { href: '#toi' }, 'Xem tiến độ'))),
       picker),
-    window.WEB && !S.xung && h('section.band.alt', 0, h('div.week.row', { css: 'margin:0' }, h('p.grow', 0, h('b', 0, 'App nên gọi bạn là gì?')), ['anh', 'chị', 'bạn'].map(k => btn(Hoa(k), () => doi('xung', k), '.sm')))),
+    window.WEB && !S.xung && h('section.band.alt', 0, h('div.week.row', { css: 'margin:0' }, h('p.grow', 0, h('b', 0, 'Giới tính của bạn')), GIOI.map(([k, t]) => btn(t, () => doi('xung', k), '.sm')))),
     h('section.band', 0, h('h2', 0, 'Nhiệm vụ hôm nay'),
       h('div.viec', 0, ps.map((p, i) => h('button' + (p.done ? '.done' : p === first ? '.now' : ''), { type: 'button', css: `--c:var(${p.c});--i:${i}`, onclick: p.go }, ngong(NGONG[p.k]), h('span', 0, h('small', 0, LABEL[p.k]), h('b', 0, p.t), h('span.mute', 0, p.d)), h('em', 0, p.done ? 'Xong' : p === first ? 'Học tiếp' : 'Mở')))),
       !S.level && h('div.week.row', 0, h('div.nho', 0, ngong('tham-tu')), h('div.grow', 0, h('h3', 0, 'Chưa biết mình ở trình độ nào?'), h('p.mute', 0, '20 câu, khoảng 4 phút, app sẽ chọn bài vừa sức.')), btn('Kiểm tra trình độ', start.test, '.main'))),

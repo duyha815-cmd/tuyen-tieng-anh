@@ -391,6 +391,7 @@ V.toi = () => {
     h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Tiến độ từng tuyến'), h('div.prog', 0, pr.map(([k, a, b]) => h('div', { css: `--c:var(${L[k][1]})` }, h('span', 0, L[k][0]), h('span.track', 0, h('i', { css: `width:${100 * a / b}%` })), h('span', 0, `${a}/${b}`)))))),
   ];
 };
+const GIOI = [['anh', 'Nam'], ['chị', 'Nữ'], ['bạn', 'Khác']]; // lưu luôn cách xưng hô đi theo giới tính
 const doi = (k, v) => { S[k] = v; S.set = Date.now(); save(); route(); };
 const vach = (k, nhan, chu) => { // âm lượng theo từng vạch, 0 đến 10
   const v = amLuong(k), dat = n => { keep('tuyen-am-luong', { ...load('tuyen-am-luong', {}), [k]: n }); if (n && !soundOn()) keep('tuyen-am-thanh', true); route(); document.querySelector(`[data-am="${k}"]`)?.focus(); k === 'giong' ? say('Hello, how are you?') : snd('ok'); };
@@ -403,7 +404,7 @@ V['cai-dat'] = () => [
   h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Tài khoản'),
     h('div.week.stack', { css: 'margin:0' }, window.SKIN?.chonBan?.(),
       h('label', 0, 'Tên hiển thị', h('input', { id: 'ten', maxlength: 40, autocomplete: 'nickname', value: window.SKIN?.ten?.() || '', placeholder: 'Tên của bạn', onchange: e => doi('ten', e.target.value.trim()) })),
-      h('div', 0, h('p', 0, 'Giới tính, để app xưng hô cho đúng'), h('div.seg', { role: 'group', 'aria-label': 'Giới tính' }, [['anh', 'Nam, gọi là anh'], ['chị', 'Nữ, gọi là chị'], ['bạn', 'Không nêu, gọi là bạn']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(YOU === k), onclick: () => doi('xung', k) }, t)))),
+      h('div', 0, h('p', 0, 'Giới tính'), h('div.seg', { role: 'group', 'aria-label': 'Giới tính' }, GIOI.map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String((S.xung || (WEB ? '' : 'anh')) === k), onclick: () => doi('xung', k) }, t)))),
       WEB?.doiMk && h('form.row', { onsubmit: async e => { e.preventDefault(); const i = $('mk'); try { const { error } = await WEB.doiMk(i.value); if (error) throw error; i.value = ''; toast('Đã đổi mật khẩu.'); } catch { toast('Chưa đổi được. Thử mật khẩu khác, hoặc đăng nhập lại rồi đổi.'); } } }, h('label.grow', 0, 'Mật khẩu mới', h('input', { id: 'mk', type: 'password', minlength: 8, required: true, autocomplete: 'new-password' })), h('button.btn', { type: 'submit' }, 'Đổi mật khẩu')),
       h('div.row', 0, h('p.mute.grow', 0, syncText), WEB && btn('Đăng xuất', WEB.logout, '.sm'))))),
   h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),

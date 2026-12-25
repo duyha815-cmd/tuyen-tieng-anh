@@ -59,7 +59,7 @@
     const anh = sb.storage.from('anh').download('khoang-3.webp').then(({ data }) => { if (data) { WEB.anh = URL.createObjectURL(data); document.documentElement.style.setProperty('--khoang', `url(${WEB.anh})`); } }).catch(() => {});
     await Promise.race([anh, new Promise(r => setTimeout(r, 3000))]);
     id('login').remove(); id('nav').hidden = id('main').hidden = false;
-    try { for (const f of ['course-vocab.js', 'course-skills.js', 'course-thi.js', 'roadmap.js', 'core.js', 'art.js', 'art-kho.js', 'art-kho2.js', 'fx.js', 'giao-dien.js', 'app.js']) await load(f); }
+    try { for (const f of ['course-vocab.js', 'course-skills.js', 'course-thi.js', 'course-truong.js', 'roadmap.js', 'core.js', 'art.js', 'art-kho.js', 'art-kho2.js', 'fx.js', 'giao-dien.js', 'app.js']) await load(f); }
     catch { id('main').textContent = 'Chưa tải được app. Kiểm tra mạng rồi mở lại.'; }
   }
   if (!window.supabase) { msg('Không tải được phần đăng nhập. Kiểm tra mạng rồi mở lại.'); id('auth-go').disabled = true; }

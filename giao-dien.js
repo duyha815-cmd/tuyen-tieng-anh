@@ -258,7 +258,9 @@ function giaiThich(it, ok) {
   const cho = $('stage')?.firstElementChild; if (!cho || !it || ['chat', 'dash'].includes(it.k)) return;
   const w = it.word?.w ? it.word : it.w ? look(it.w) : it.k === 'mc' && it.audio && !it.ctx && look(it.right);
   const dien = it.k === 'mc' && /___/.test(it.q || '') && it.q.replace(/\s*___/, /không cần/.test(it.right) ? '' : (/^\s*___/.test(it.q) ? '' : ' ') + it.right).replace(/ '/g, "'");
-  const cau = it.k === 'gap' ? it.full : it.k === 'order' || it.k === 'speak' || it.long || it.k === 'nghe' ? it.right : dien || (w ? w.ex : it.after);
+  let cau = it.k === 'gap' ? it.full : it.k === 'order' || it.k === 'speak' || it.long || it.k === 'nghe' ? it.right : dien || (w ? w.ex : it.after);
+  if (it.de && cau) cau = boc(cau).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/\([^)]*\)/g, '').replace(/(^|\s)[AB]: /g, '$1').trim();
+  if (it.de && cau && /[À-ỹ]/.test(cau)) cau = '';
   const lyDo = it.why ? it.why !== it.w && it.why !== cau && it.why : dien && it.wrong.some(x => CHIA[x]) && CHIA[it.right];
   if (!cau && !w && !lyDo && !it.pairs) return;
   const vi = it.k === 'gap' || it.k === 'order' || it.k === 'speak' || it.long ? it.vi : !dien && w && w.exv || '', sai = !ok && choSai(it), mau = cau ? mauCau(cau) : [], tu = it.pairs || (cau ? tungTu(cau) : []);
@@ -399,7 +401,7 @@ const POKE_IN = [
 
 function hint(it) {
   const no = (list, right) => { const w = shuffle(list.filter(b => !b.disabled && !right(b)))[0]; if (!w || list.filter(b => !b.disabled).length < 3) return ''; w.disabled = true; w.classList.add('bo'); return 'Đã loại bớt 1 đáp án sai, chọn tiếp đi anh.'; }, txt = b => b.lastChild.textContent;
-  const s = it.right || '';
+  const s = it.de ? boc(it.right) : it.right || '';
   if (it.k === 'mc') return it.wrong.length > 1 ? no(keys, b => txt(b) === s) : 'Chỉ còn 2 lựa chọn thôi, nghe lại rồi chốt nhé.';
   if (it.k === 'gap') return no(keys, b => b.textContent === s);
   if (it.k === 'pic') return no(keys, b => b.word === it.word);
@@ -607,6 +609,7 @@ function home() {
       h('div.viec', 0, ps.map((p, i) => h('button' + (p.done ? '.done' : p === first ? '.now' : ''), { type: 'button', css: `--c:var(${p.c});--i:${i}`, onclick: p.go }, ngong(NGONG[p.k]), h('span', 0, h('small', 0, LABEL[p.k]), h('b', 0, p.t), h('span.mute', 0, p.d)), h('em', 0, p.done ? 'Xong' : p === first ? 'Học tiếp' : 'Mở')))),
       !S.level && h('div.week.row', 0, h('div.nho', 0, ngong('tham-tu')), h('div.grow', 0, h('h3', 0, 'Chưa biết mình ở trình độ nào?'), h('p.mute', 0, '20 câu, khoảng 4 phút, app sẽ chọn bài vừa sức.')), btn('Kiểm tra trình độ', start.test, '.main'))),
     h('section.band.alt', 0, gioiThieu(w, wn)),
+    h('section.band', 0, h('div.week.row', { css: 'margin:0' }, h('div.nho', 0, ngong('doc-sach', 'vui')), h('div.grow', 0, h('h2', 0, 'Luyện thi'), h('p.mute', 0, 'Đề theo lớp 1 đến 12, thi vào lớp 10 và tốt nghiệp THPT, có giờ và chấm điểm.')), btn('Chọn đề', () => go('thi'), '.main'))),
     gameBand()
   ];
 }

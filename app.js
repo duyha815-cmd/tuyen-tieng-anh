@@ -78,7 +78,7 @@ function addMine(w) { // từ do AI hoặc anh thêm
 let slow = false;
 // Từ đứng một mình mà có hai cách đọc: đưa cho máy từ đồng âm để đọc đúng nghĩa đang dạy
 const DOC = { live: 'liv', read: 'reed', lead: 'leed', close: 'cloze', use: 'yews', tear: 'tier', bow: 'beau', row: 'roe', resume: 'résumé', a: 'uh' };
-const docChuan = t => { t = String(t).trim(); return DOC[t.toLowerCase()] || t.replace(/\s*[–—]\s*/g, '. ').replace(/_{2,}/g, ', ').replace(/…/g, '.').replace(/\bMr\./g, 'Mister').replace(/\bMrs\./g, 'Missus').replace(/\bDr\./g, 'Doctor').replace(/\b([ap])\.m\./gi, '$1m').replace(/\be\.g\./g, 'for example').replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something').replace(/\s*\/\s*/g, ', ').replace(/[()“”*]/g, ' ').replace(/\s+/g, ' '); };
+const docChuan = t => { t = String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').trim(); return DOC[t.toLowerCase()] || t.replace(/\s*[–—]\s*/g, '. ').replace(/_{2,}/g, ', ').replace(/…/g, '.').replace(/\bMr\./g, 'Mister').replace(/\bMrs\./g, 'Missus').replace(/\bDr\./g, 'Doctor').replace(/\b([ap])\.m\./gi, '$1m').replace(/\be\.g\./g, 'for example').replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something').replace(/\s*\/\s*/g, ', ').replace(/[()“”*]/g, ' ').replace(/\s+/g, ' '); };
 const giong = () => ({ vung: 'US', ten: '', tts: 'buttery', toc: .9, ...load('tuyen-giong', {}) }), tocDo = () => slow ? .7 : giong().toc;
 const LA = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i; // giọng đùa của máy Apple
 const diem = v => (/natural|premium/i.test(v.name) ? 50 : /enhanced|siri/i.test(v.name) ? 40 : /google/i.test(v.name) ? 35 : /samantha|ava|allison|daniel|serena|kate/i.test(v.name) ? 30 : /zira|hazel|jenny|aria/i.test(v.name) ? 12 : 10) - (LA.test(v.name) ? 100 : 0);
@@ -199,9 +199,9 @@ const KIND = {
   },
   mc(it) {
     const opts = fixedOrder([it.right, ...it.wrong]);
-    const pick = (o, b) => { if (!keys.length) return; [...b.parentNode.children].forEach((x, i) => { x.disabled = true; if (opts[i] === it.right) x.classList.add('ok'); }); const ok = o === it.right; if (!ok) b.classList.add('no'), wrongShake(b); if (it.after) say(it.after); judge(ok, it, [!ok && h('p', 0, 'Đáp án: ' + it.right), it.why && h('p', 0, it.why)]); };
-    const list = opts.map((o, i) => h('button.opt', { type: 'button', onclick: e => pick(o, e.currentTarget) }, h('kbd', 0, i + 1), h('span', 0, o)));
-    stage(h('p.mute', 0, it.tag || 'Chọn đáp án đúng'), srcBox(it.ctx), ask1(it.right, it.audio && playBtn(it.audio, 'câu hỏi', true), it.q && h('p.q', 0, it.q), it.sub && h('p.mute', 0, it.sub)), h('div.stack', 0, list));
+    const pick = (o, b) => { if (!keys.length) return; [...b.parentNode.children].forEach((x, i) => { x.disabled = true; if (opts[i] === it.right) x.classList.add('ok'); }); const ok = o === it.right; if (!ok) b.classList.add('no'), wrongShake(b); if (it.after) say(it.after); judge(ok, it, [!ok && h('p', 0, 'Đáp án: ' + (it.de ? boc(it.right) : it.right)), it.why && h('p', 0, it.why)]); };
+    const list = opts.map((o, i) => h('button.opt', { type: 'button', onclick: e => pick(o, e.currentTarget) }, h('kbd', 0, i + 1), h('span', 0, it.de ? gach(o) : o)));
+    stage(h('p.mute', 0, it.tag || 'Chọn đáp án đúng'), srcBox(it.ctx), ask1(it.right, it.audio && playBtn(it.audio, 'câu hỏi', true), it.q && h('p.q' + (it.q.length > 90 ? '.dai' : ''), 0, it.de ? gach(it.q) : it.q), it.sub && h('p.mute', 0, it.sub)), h('div.stack', 0, list));
     foot('', h('span.mute', 0, 'Phím 1 đến ' + opts.length + ' để chọn')); keys = list; if (it.audio) say(it.audio);
   },
   type(it) { // gõ lại từ hoặc cả câu
@@ -488,7 +488,7 @@ V.hoc = () => {
     r: () => [!WEB && newsForm(), ARTS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài lấy từ tin trên mạng'), artList(ARTS, c)], h('h3', { css: 'margin:22px 0 6px' }, 'Bài có sẵn'), artList(READINGS, c)],
     w: () => h('div.links', { css: 'margin-top:14px' }, LINKS.map(([n, u, k, d]) => h('a', { href: u, target: '_blank', rel: 'noopener' }, h('b', 0, n), h('span.mute', 0, k), h('span', 0, d)))),
   }[line];
-  return [h('section.band.head', 0, h('h1', 0, 'Luyện theo kỹ năng'), h('div.seg', { css: 'margin-top:16px', role: 'group', 'aria-label': 'Tuyến học' }, [...Object.entries(L), ['w', ['Trang học thêm', '--blue']]].map(([k, [n, col]]) => h('button', { type: 'button', css: `--c:var(${col})`, 'aria-pressed': String(k === line), onclick: () => { line = k; keep(LS + ':tuyen', k); route(); } }, n))), h('div', 0, body()))];
+  return [h('section.band.head', 0, h('div.row', 0, h('h1.grow', 0, 'Luyện theo kỹ năng'), btn('Luyện thi lớp 1 đến 12', () => go('thi'), '.sm')), h('div.seg', { css: 'margin-top:16px', role: 'group', 'aria-label': 'Tuyến học' }, [...Object.entries(L), ['w', ['Trang học thêm', '--blue']]].map(([k, [n, col]]) => h('button', { type: 'button', css: `--c:var(${col})`, 'aria-pressed': String(k === line), onclick: () => { line = k; keep(LS + ':tuyen', k); route(); } }, n))), h('div', 0, body()))];
 };
 const artList = (list, c) => h('ol.ga', { css: c }, list.map(a => h('li' + (S.done['r:' + a.id] ? '.done' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => { art = a; go('doc'); } }, h('span', 0, h('b', 0, a.title), a.at && h('span.mute', 0, new Date(a.at).toLocaleDateString('vi'))), h('span.mute', 0, a.level)))));
 
@@ -688,17 +688,65 @@ function packForm() {
 }
 
 // ===== Điều hướng =====
-const NAV = [['hom-nay', 'Hôm nay', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['lo-trinh', 'Lộ trình', 'M5 4h9.5a4 4 0 0 1 0 8h-5a4 4 0 0 0 0 8H19'], ['hoc', 'Kỹ năng', 'M4 7h16M4 12h16M4 17h10'], ['on-tap', 'Từ vựng', 'M8 4h11v13H8zM5 8v12h11'], ['gia-su', 'Gia sư', 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5'], ['toi', 'Tiến độ', 'M5 20V11M12 20V4M19 20v-6']].filter(n => !WEB || n[0] !== 'gia-su');
+// ===== Luyện thi theo lớp 1 đến 12, vào lớp 10, tốt nghiệp THPT =====
+const gach = t => String(t).split(/(\[[^\]]+\])/).filter(Boolean).map(x => x[0] === '[' && x.length > 2 ? h('u', 0, x.slice(1, -1)) : x); // [chữ] là phần gạch chân
+const boc = t => String(t).replace(/[[\]]/g, '');
+let bai = null, dongHo = 0;
+const chonCau = de => { // đoạn đọc giữ nguyên cả cụm, phần còn lại bốc ngẫu nhiên, thứ tự như trong đề
+  if (de.so >= de.cau.length) return de.cau; const doc = de.cau.filter(c => c.doan), le = shuffle(de.cau.filter(c => !c.doan)).slice(0, de.so - doc.length); return de.cau.filter(c => c.doan || le.includes(c));
+};
+const diemThi = ma => S.done['h:' + ma];
+function luyenDe(de) {
+  play({ id: 'h:' + de.ma + ':lt', line: 'e', title: 'Luyện ' + de.ten, items: chonCau(de).map(c => ({ k: 'mc', tag: c.phan || de.ten, q: c.q, right: c.right, wrong: c.wrong, why: c.why, de: true, ctx: c.doan ? { table: [], lines: [], body: c.doan } : undefined })) });
+}
+function thiThu(de) { im(); bai = { de, cau: chonCau(de).map(c => ({ ...c, o: fixedOrder([c.right, ...c.wrong]) })), chon: {}, het: Date.now() + de.phut * 6e4, xong: false }; go('lam-thi'); }
+function nopBai(tuDong) {
+  if (!bai || bai.xong) return; bai.xong = true; clearInterval(dongHo); bai.dung = bai.cau.filter((c, i) => bai.chon[i] === c.right).length; bai.diem = Math.round(1000 * bai.dung / bai.cau.length) / 100;
+  const k = 'h:' + bai.de.ma; S.done[k] = Math.max(S.done[k] || 0, Math.round(bai.diem * 10), 1); xp(10 + Math.min(20, bai.dung)); save(); snd('end'); if (bai.diem >= 8) confetti();
+  if (tuDong) toast('Hết giờ, app đã nộp bài.'); if (view === 'lam-thi') route(true);
+}
+const oDe = (de, to) => h('button.o-de' + (to ? '.to' : ''), { type: 'button', onclick: () => { deMo = deMo === de ? null : de; route(); document.querySelector('.mo-de')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); } }, h('b', 0, de.ten), h('span.mute', 0, `${de.so} câu, ${de.phut} phút`), diemThi(de.ma) ? h('em', 0, `Cao nhất ${(diemThi(de.ma) / 10).toLocaleString('vi')}`) : '');
+let deMo = null;
+const moDe = ds => ds.includes(deMo) && h('div.week.row.mo-de', 0, h('div.grow', 0, h('h3', 0, deMo.ten), h('p.mute', 0, 'Luyện tập: làm từng câu, xem giải thích ngay. Thi thử: có đồng hồ, nộp bài mới chấm điểm.')), btn('Luyện tập', () => luyenDe(deMo), '.sm'), btn('Thi thử', () => thiThu(deMo), '.main'));
+V.thi = () => {
+  const lay = f => TRUONG.filter(t => f(t.ma)), nhom = [['Tiểu học', lay(m => +m <= 5)], ['Trung học cơ sở', lay(m => +m > 5 && +m <= 9)], ['Trung học phổ thông', lay(m => +m > 9)]], lon = [['Thi vào lớp 10', 'Kiểu đề 40 câu, 60 phút như Hà Nội. Mỗi tỉnh có thể khác, nên xem thêm đề của tỉnh mình.', lay(m => m[0] === 'V')], ['Thi tốt nghiệp THPT', 'Đúng khung đề từ năm 2025: 40 câu, 50 phút, điền thông báo, sắp xếp câu, điền đoạn và đọc hiểu.', lay(m => m[0] === 'T')]];
+  return [h('section.band.head', 0, h('div.row', 0, h('div.grow', 0, h('h1', 0, 'Luyện thi'), h('p.mute', { css: 'margin-top:6px' }, 'Đề theo lớp 1 đến 12, thi vào lớp 10 và tốt nghiệp THPT. Câu hỏi do app tự soạn theo chủ điểm từng lớp, không phải đề thi thật.')), window.SKIN?.tutor())),
+    h('section.band', 0, h('div.stack', 0, lon.map(([t, p, ds]) => [h('div', 0, h('h2', 0, t), h('p.mute', 0, p)), h('div.luoi-de', 0, ds.map(d => oDe(d, true))), moDe(ds)]))),
+    h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Theo lớp'), nhom.map(([t, ds]) => [h('h3', 0, t), h('div.luoi-de', 0, ds.map(d => oDe(d))), moDe(ds)])))];
+};
+V['lam-thi'] = () => {
+  if (!bai) { setTimeout(() => go('thi')); return [h('p.wait', 0, 'Đang về trang Luyện thi…')]; }
+  const { de, cau, chon, xong } = bai, dem = h('b.gio'), so = h('span.mute'), o = h('div.so-cau', { role: 'group', 'aria-label': 'Danh sách câu' });
+  const ve = () => { const n = Object.keys(chon).length; so.textContent = xong ? '' : `Đã làm ${n}/${cau.length}`; [...o.children].forEach((b, i) => { b.className = xong ? (chon[i] === cau[i].right ? 'ok' : 'no') : i in chon ? 'co' : ''; }); };
+  const tick = () => { if (!bai) return clearInterval(dongHo); const l = Math.max(0, Math.ceil((bai.het - Date.now()) / 1000)); dem.textContent = `${Math.floor(l / 60)}:${String(l % 60).padStart(2, '0')}`; dem.classList.toggle('gap', l < 300); if (!l) nopBai(true); };
+  o.append(...cau.map((_, i) => h('button', { type: 'button', 'aria-label': 'Tới câu ' + (i + 1), onclick: () => document.getElementById('c' + i).scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }) }, i + 1)));
+  const ds = cau.flatMap((c, i) => {
+    const moi = !i || c.phan !== cau[i - 1].phan, dau = c.doan && c.doan !== cau[i - 1]?.doan;
+    return [moi && c.phan && h('h3.phan', 0, c.phan), dau && h('div.doan', 0, c.doan.split('\n\n').map(p => h('p', 0, p))),
+      h('fieldset.cau' + (xong ? chon[i] === c.right ? '.ok' : '.no' : ''), { id: 'c' + i, disabled: xong }, h('legend', 0, h('b', 0, `Câu ${i + 1}. `), c.q.split('\n').flatMap((x, n) => [n ? h('br') : '', ...gach(x)])),
+        c.o.map((t, n) => h('label' + (xong && t === c.right ? '.dung' : xong && t === chon[i] ? '.sai' : ''), 0, h('input', { type: 'radio', name: 'c' + i, checked: chon[i] === t, onchange: () => { chon[i] = t; ve(); } }), h('span', 0, h('b', 0, 'ABCD'[n] + '. '), gach(t)))),
+        xong && h('p.vi-sao', 0, chon[i] ? '' : 'Chưa làm. ', c.why))];
+  });
+  ve(); clearInterval(dongHo); if (!xong) { tick(); dongHo = setInterval(tick, 500); }
+  const nop = () => { const thieu = cau.length - Object.keys(chon).length; if (thieu && !bai.hoi) { bai.hoi = true; setTimeout(() => { if (bai) bai.hoi = false; }, 6000); return toast(`Còn ${thieu} câu chưa làm. Bấm Nộp bài lần nữa để nộp.`); } nopBai(); };
+  return [h('section.band.head', 0, h('div.stack', 0, h('div.row', 0, h('h1.grow', 0, de.ten), xong && window.SKIN?.tutor()),
+      xong && h('div.week.row', { css: 'margin:0' }, h('div.ring', { css: `--pct:${bai.diem * 10}` }, h('b', 0, bai.diem.toLocaleString('vi'))), h('div.grow', 0, h('h2', 0, `Đúng ${bai.dung}/${cau.length} câu`), h('p', 0, bai.diem >= 8 ? 'Rất chắc. Thử đề khác hoặc lớp trên nhé.' : bai.diem >= 5 ? 'Đạt rồi. Xem lại các câu sai bên dưới để lên điểm.' : 'Chưa đạt. Bấm Luyện tập để làm từng câu có giải thích.')), btn('Làm lại', () => thiThu(de), '.main'), btn('Luyện tập', () => luyenDe(de), '.sm'), btn('Đề khác', () => { bai = null; go('thi'); }, '.sm')))),
+    h('section.band.lam', 0, h('div.thanh-thi', 0, h('div.row.tren-thi', 0, !xong && dem, so, !xong && btn('Thoát', () => { clearInterval(dongHo); bai = null; go('thi'); }, '.sm'), !xong && btn('Nộp bài', nop, '.main.sm')), o), ds, !xong && h('div', { css: 'margin-top:20px' }, btn('Nộp bài', nop, '.main')))];
+};
+
+// ===== Điều hướng chính =====
+const NAV = [['hom-nay', 'Hôm nay', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'], ['lo-trinh', 'Lộ trình', 'M5 4h9.5a4 4 0 0 1 0 8h-5a4 4 0 0 0 0 8H19'], ['hoc', 'Kỹ năng', 'M4 7h16M4 12h16M4 17h10'], ['thi', 'Luyện thi', 'M7 3h10l3 3v15H7zM10 9h7M10 13h7M4 7v14M10 17h4'], ['on-tap', 'Từ vựng', 'M8 4h11v13H8zM5 8v12h11'], ['gia-su', 'Gia sư', 'M4 5h16v11H10l-5 4v-4H4zM8 9h8M8 12h5'], ['toi', 'Tiến độ', 'M5 20V11M12 20V4M19 20v-6']].filter(n => !WEB || n[0] !== 'gia-su');
 let view = 'hom-nay', canInstall = false, entered = 0;
 const go = v => { if (location.hash === '#' + v) route(true); else location.hash = v; };
 function route(top) {
   let k = location.hash.slice(1); if (['ai', 'hoi', 'noi'].includes(k)) k = 'gia-su'; if (!Object.hasOwn(V, k) || (WEB && k === 'gia-su')) k = 'hom-nay';
+  if (k !== 'lam-thi') clearInterval(dongHo), bai && !bai.xong && (dongHo = setInterval(() => Date.now() > bai?.het && nopBai(true), 1000));
   if (k !== view) { top = true; if (view === 'on-tap') rq = null, open = false; }
   view = k; micBtns.clear(); YOU = S.xung || (WEB ? 'bạn' : 'anh');
   if (top || !entered) entered = Date.now(); const past = Date.now() - entered; $('main').classList.toggle('enter', past < 1600); $('main').style.setProperty('--past', `-${past}ms`);
   $('main').replaceChildren(...V[k]().filter(Boolean));
-  const n = due().length, nav = { doc: 'hoc', bai: 'lo-trinh', 'so-tu': 'on-tap' }[k] || k;
-  $('nav').replaceChildren(...NAV.map(([id, t, d]) => { const a = h('a' + (id === 'toi' && !WEB ? '.wide' : ''), { href: '#' + id }, icon(d), h('span', 0, t), id === 'on-tap' && n > 0 && h('b', { 'aria-label': n + ' thẻ đến hạn' }, n > 99 ? '99+' : n)); if (id === nav) a.setAttribute('aria-current', 'page'); return a; }));
+  const n = due().length, nav = { 'lam-thi': 'thi', doc: 'hoc', bai: 'lo-trinh', 'so-tu': 'on-tap' }[k] || k;
+  $('nav').replaceChildren(...NAV.map(([id, t, d]) => { const a = h('a' + (id === 'thi' || id === 'toi' && !WEB ? '.wide' : ''), { href: '#' + id }, icon(d), h('span', 0, t), id === 'on-tap' && n > 0 && h('b', { 'aria-label': n + ' thẻ đến hạn' }, n > 99 ? '99+' : n)); if (id === nav) a.setAttribute('aria-current', 'page'); return a; }));
   const on = document.querySelector('#main .seg [aria-pressed=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 60;
   if (top) scrollTo(0, 0);
 }

@@ -75,6 +75,16 @@ function ipaSach(w, ipa) { // sửa các lỗi có quy luật của kho nguồn,
   x = x.replace(/^ˌ(ɪ[nm]?)ˈ/, '$1ˈ').replace(/ɔ(?!ɪ)/g, 'ɔː').replace(/ɑ/g, 'ɑː').replace(/ɜ/g, 'ɜː').replace(/u(?![əˌˈɛeɪi])/g, 'uː').replace(/i(?![əeæɑɛoʌˈˌ])/g, 'iː').replace('I', 'i');
   return '/' + x + '/';
 }
+// ===== Đề thi theo lớp, vào lớp 10, tốt nghiệp THPT (course-truong.js) =====
+const TRUONG = TRUONG_TEXT.trim().split(/\n(?=#)/).map(k => {
+  const [dau, ...ds] = k.split('\n'), [ma, ten, phut, so] = dau.slice(1).split('|'), cau = []; let phan = '', doan = '';
+  for (const d of ds) {
+    if (d[0] === '=') { phan = d.slice(1); doan = ''; } else if (d.startsWith('p:')) doan = d.slice(2); else if (d === '-') doan = phan = '';
+    else if (!d.includes('|')) doan += '\n\n' + d;
+    else { const x = d.split('|'); cau.push({ q: x[0].replace(/  /g, '\n'), right: x[1], wrong: x.slice(2, -1), why: x.at(-1), phan, doan }); }
+  }
+  return { ma, ten, phut: +phut, so: +so || cau.length, cau };
+});
 const PARTS = [], WEEKS = [];
 for (const l of ROADMAP_TEXT.trim().split('\n')) {
   const p = l.split('|');
@@ -166,5 +176,6 @@ function parseTalk(text) {
   ok(t.fix === 'I went home.' && t.en === 'Nice! What next?' && t.hints.length === 2, 'parseTalk');
   ok(stems('studies').includes('study') && stems('stopped').includes('stop') && stems('making').includes('make'), 'stems');
   ok(VOCAB.every(s => s.words.length === 10 && s.words.every(w => w.exv)) && GRAMMAR.every(s => s.qs.length > 2 && s.qs.every(q => q.wrong.length === 2 && q.why)) && TALK.every(s => s.lines.length === 6 && s.lines.every(l => l.vi)) && SOUND.every(s => s.pairs.every(p => p.length === 2)), 'giáo trình thiếu cột');
+  ok(TRUONG.length === 16 && TRUONG.every(t => t.phut && t.cau.length >= t.so && t.cau.every(c => c.wrong.length > 1 && c.why && new Set([c.right, ...c.wrong]).size === c.wrong.length + 1 && (!/___/.test(c.q) || c.q.match(/___/g).length === 1))), 'đề theo lớp');
   const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (i.k === 'type' ? i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length))), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
 }

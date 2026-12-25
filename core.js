@@ -28,12 +28,12 @@ const SOUND = sections(SOUND_TEXT).map(s => ({ ...s, id: 's:' + s.title,
   says: s.rows.filter(r => r.startsWith('s:')).map(r => { const [en, vi] = r.slice(2).split('|'); return { en, vi }; }) }));
 
 // Bài luyện đề: mỗi câu hỏi mang theo nguồn (ctx) là đoạn nghe, đoạn đọc hoặc bảng đứng ngay trước nó.
-const EXAM = sections(EXAM_TEXT).map(s => {
+const docDe = s => {
   const items = []; let ctx = null, fresh = false;
   const src = () => { if (!ctx || !fresh) ctx = { lines: [], body: '', table: [] }; fresh = true; return ctx; };
   for (const r of s.rows) {
     const k = r.slice(0, 2), p = r.slice(k[0] === '?' ? 1 : 2).split('|');
-    if (r[0] === '=') continue;
+    if (r[0] === '=' || k === 'e:') continue;
     if (r === '-') ctx = null;
     else if (/^[ABM]:/.test(k)) src().lines.push({ who: k[0], en: p[0], vi: p[1] });
     else if (k === 'p:') src().body += p.join('|') + '\n';
@@ -54,8 +54,21 @@ const EXAM = sections(EXAM_TEXT).map(s => {
       fresh = false;
     }
   }
-  return { ...s, id: 'e:' + s.title, rules: s.rows.filter(r => r[0] === '=').map(r => r.slice(1)), items };
-});
+  return { ...s, id: s.id || 'e:' + s.title, rules: s.rows.filter(r => r[0] === '=').map(r => r.slice(1)), egs: s.rows.filter(r => r.startsWith('e:')).map(r => r.slice(2).split('|')), items };
+};
+const EXAM = sections(EXAM_TEXT).map(docDe);
+// Bài khó mỗi ngày: moi.json giữ nguyên cú pháp của course-thi.js trong thi.text, chỉ đọc khi mở bài.
+const deNgay = x => docDe({ id: 'e:d:' + x.d, level: x.thi.lv, title: x.thi.title, part: x.thi.part, rows: x.thi.text.split('\n').filter(l => l.trim()) });
+const cauDu = i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (!i.ds || i.ds.includes(i.right)) && (i.k === 'type' ? i.any || i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length));
+function loiDe(x, it) { // bai-moi.py gọi hàm này để soát bài khó trước khi nạp; it là số câu tối thiểu
+  let e; try { e = deNgay(x); } catch (l) { return [l.message]; }
+  const out = e.items.filter(i => !cauDu(i)).map(i => 'câu thiếu cột hoặc trùng đáp án: ' + (i.q || '').slice(0, 60)), nguon = i => ' ' + words([i.ctx?.body || '', ...(i.ctx?.lines || []).map(l => l.en)].join(' ')).join(' ') + ' ';
+  if (e.rules.length < 4 || e.egs.length < 2 || e.egs.some(p => p.length !== 2 || !p[1])) out.push('bài giảng cần ít nhất 4 dòng "=" và 2 dòng "e:câu|dịch"');
+  if (e.items.length < it) out.push(`có ${e.items.length} câu, cần ít nhất ${it}`);
+  for (const i of e.items) if (i.k === 'type' && i.ctx && !(i.any || [i.right]).some(a => nguon(i).includes(' ' + words(a).join(' ') + ' '))) out.push('đáp án không có trong bài: ' + i.right);
+  if (e.items.some(i => i.ctx?.lines.some(l => !l.vi))) out.push('lời nghe thiếu bản dịch');
+  return out;
+}
 
 // ---- Lộ trình 104 tuần ---- week: {n, lv, part, t: chủ đề, goal, ids: bài nền}
 // ===== Phiên âm ===== kho ipa-dict chỉ có một cách đọc mỗi từ, hay lấy nhầm nghĩa khác. Bảng này sửa theo đúng nghĩa đang dạy (giọng Mỹ).
@@ -193,5 +206,6 @@ function parseTalk(text) {
   ok(VOCAB.every(s => s.words.length === 10 && s.words.every(w => w.exv)) && GRAMMAR.every(s => s.qs.length > 2 && s.qs.every(q => q.wrong.length === 2 && q.why)) && TALK.every(s => s.lines.length === 6 && s.lines.every(l => l.vi)) && SOUND.every(s => s.pairs.every(p => p.length === 2)), 'giáo trình thiếu cột');
   ok(TRUONG.length === 16 && TRUONG.every(t => t.phut && t.cau.length >= t.so && t.cau.every(c => c.wrong.length > 1 && c.why && new Set([c.right, ...c.wrong]).size === c.wrong.length + 1 && (!/___/.test(c.q) || c.q.match(/___/g).length === 1))), 'đề theo lớp');
   ok(TALK.every(t => t.lines.every(l => [1, 2].every(m => { const x = ducLo(l, m); return words(x.right).length && x.q.replace('___', x.right) === l.en; }))), 'đục lỗ');
-  const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(i => i.q && (i.k === 'mau' ? i.model && i.vi : i.k === 'viet' ? i.points.length > 2 && i.model.split(' ').length >= (i.min || 100) : i.right && i.why && (!i.ds || i.ds.includes(i.right)) && (i.k === 'type' ? i.any || i.q.includes('___') : i.wrong.length > 1 && new Set([i.right, ...i.wrong]).size > i.wrong.length))), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
+  const de = { d: 'x', thi: { lv: 'IELTS', title: 'x', part: 'x', text: '=a\n=b\n=c\n=d\ne:a|b\ne:a|b\np:He is seven.\nT:He is ___|seven|x' } }; ok(!loiDe(de, 1).length && loiDe(de, 2).length === 1 && loiDe({ ...de, thi: { ...de.thi, text: de.thi.text.replace('|seven', '|nine') } }, 1).length === 1 && loiDe({ ...de, thi: { ...de.thi, text: 'xx' } }, 1).length, 'loiDe');
+  const xs = EXAM.flatMap(e => e.items); ok(EXAM.every(e => e.part && e.rules.length && e.items.length > 1) && xs.every(cauDu), 'luyện đề thiếu cột: ' + xs.filter(i => i.k === 'viet' && i.model.split(' ').length < (i.min || 100)).map(i => i.q.slice(0, 40)));
 }

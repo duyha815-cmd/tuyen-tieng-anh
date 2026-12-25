@@ -331,7 +331,7 @@ const start = {
       end: pct => muc === 3 ? 'Đã qua cả ba mức. Vài hôm nữa làm lại mức 3 để nhớ lâu.' : pct >= 80 ? `Lần sau lên mức ${muc + 1}: ${muc === 1 ? 'điền cả cụm từ' : 'chép cả câu'}.` : 'Nên làm lại mức này một lần nữa rồi hãy lên.' });
   },
   e(t, stp) {
-    const items = [{ k: 'info', tag: `${t.level} · ${t.part}`, title: t.title, rules: t.rules }], xs = t.items;
+    const items = [{ k: 'info', tag: `${t.level} · ${t.part}`, title: t.title, rules: t.rules, egs: t.egs }], xs = t.items;
     xs.forEach((x, i) => {
       const ls = x.ctx?.lines.length > 0, first = ls && xs[i - 1]?.ctx !== x.ctx, last = ls && xs[i + 1]?.ctx !== x.ctx;
       if (first) items.push({ k: 'nguon', ctx: x.ctx, qs: xs.filter(y => y.ctx === x.ctx).map(y => y.two ? `${y.q} ${[...y.two, ...y.wrong].sort().join(' / ')}` : y.q) });
@@ -376,6 +376,8 @@ const dParts = x => [
 const KHO = { dien: () => 'Điền đúng một từ', dang: q => `Đổi dạng từ ${q.goi} cho hợp câu`, viet: q => `Viết lại cho cùng nghĩa, bắt buộc dùng từ ${q.goi}`, loi: () => 'Câu này có một từ sai. Gõ từ đúng để thay' };
 const khoItem = q => q.t === 'chep' ? { k: 'type', long: true, tag: 'Nghe và chép lại cả câu', audio: q.q, right: q.q, vi: q.vi } : { k: 'type', tag: KHO[q.t](q), any: q.a, right: q.a[0], cau: q.cau, q: q.q, vi: q.vi, why: q.why, after: q.sai ? q.q.replace(new RegExp(`\\b${q.sai}\\b`), q.a[0]) : q.q.replace('___', q.a[0]) };
 const mcq = (q, tag) => ({ k: 'mc', tag, q: q.q, right: q.o[0], wrong: q.o.slice(1), why: q.why });
+const deKho = (x, sub) => gaRow(S.done['e:d:' + x.d], x.d === today(), x.thi.title, sub, S.done['e:d:' + x.d] ? S.done['e:d:' + x.d] + '%' : 'Vào học', () => start.e(deNgay(x)));
+const dsKho = () => { const xs = ready().filter(x => x.thi).reverse(), hang = ds => h('ol.ga', { css: '--c:var(--e)' }, ds.map(x => deKho(x, `${dayName(x.d)} · ${x.thi.lv} · ${x.thi.part}`))); return xs.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài khó mới mỗi ngày'), h('p.mute', 0, 'Dành cho người từ B2: bài giảng ngắn rồi làm bài mức TOEIC 800 hoặc IELTS 6.5 trở lên.'), hang(xs.slice(0, 7)), xs.length > 7 && h('details.doc', 0, h('summary', 0, `Các bài trước (${xs.length - 7})`), hang(xs.slice(7)))]; };
 const dDone = x => dParts(x).filter((_, i) => S.done[`d:${x.d}:${i}`]).length, dAll = x => dDone(x) === dParts(x).length;
 const coreDone = id => id[0] === 'v' ? vDone(LESSON.get(id)) === 2 : !!S.done[id];
 const nextCore = () => WEEKS.slice((S.from || 1) - 1, nowWeek().n).flatMap(w => w.ids.map(id => ({ id, w }))).find(x => !coreDone(x.id));
@@ -416,6 +418,7 @@ V.bai = () => {
   const i = ready().indexOf(x), step = n => ready()[i + n] && btn(n < 0 ? 'Bài trước' : 'Bài sau', () => { dayOpen = ready()[i + n]; route(true); }, '.sm');
   return [h('section.band.head', 0, h('div.stack', 0, h('div.row', 0, btn('Lộ trình', () => go('lo-trinh'), '.sm'), step(-1), step(1)), h('p.mute', 0, `${dayName(x.d)} · ${x.kind} · tuần ${x.wk}: ${WEEKS[x.wk - 1].t} · ${x.lv}`), h('h1', 0, x.title),
     h('ol.ga', { css: '--c:var(--v)' }, dParts(x).map((p, j) => { const ok = S.done[`d:${x.d}:${j}`]; return gaRow(ok, !ok && j === dDone(x), `${j + 1}. ${p.t}`, p.s, ok ? ok + '%' : 'Vào học', () => start.d(x, j)); })),
+    x.thi && [h('h3', 0, 'Thêm cho người học khó'), h('ol.ga', { css: '--c:var(--e)' }, deKho(x, `Không bắt buộc · ${x.thi.lv} · ${x.thi.part}`))],
     h('div.week', 0, h('h3', 0, 'Nhiệm vụ nói hôm nay'), h('p', 0, x.task), h('div.row', 0, !WEB ? btn('Làm với gia sư', () => openTalk(x.task), '.main') : h('p.mute', 0, 'Nói thành tiếng một mình hoặc với bạn, ghi âm lại rồi nghe thử.'))),
     h('h3', 0, 'Từ trong bài'), h('div.wl', 0, x.words.map(w => wordRow(look(w.w) || w))),
     x.sources?.length > 0 && h('div.stack', { css: 'gap:4px' }, h('h3', 0, 'Nguồn'), x.sources.filter(s => /^https:\/\//.test(s.url)).map(s => h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)))))];
@@ -500,7 +503,7 @@ V.hoc = () => {
   const pct = t => S.done[t.id] ? S.done[t.id] + '%' : '';
   const body = {
     v: () => [h('div.row', { css: 'margin-top:16px' }, [...new Set([lvl(), nowWeek().lv])].map(l => btn('6 từ mới cấp ' + l, () => start.more(l), '.sm')), !WEB && btn('Tạo bài theo ý mình', () => $('pack').hidden = !$('pack').hidden, '.sm')), !WEB && packForm(), PACKS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài tự tạo'), h('ol.ga', { css: c }, PACKS.map(p => h('li' + (S.done['p:' + p.id] ? '.done' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.p(p) }, h('span', 0, h('b', 0, p.title)), h('span.mute', 0, p.words.length + ' từ')))))], ga(VOCAB, t => vDone(t) === 2, t => ['10 từ', 'xong 1/2', 'xong'][vDone(t)], t => start.v(t))],
-    t: () => ga(TALK, doneOne, pct, t => start.t(t)), g: () => ga(GRAMMAR, doneOne, pct, t => start.g(t)), s: () => ga(SOUND, doneOne, pct, t => start.s(t)), e: () => ga(EXAM, doneOne, t => [t.part, pct(t)].filter(Boolean).join(' · '), t => start.e(t)),
+    t: () => ga(TALK, doneOne, pct, t => start.t(t)), g: () => ga(GRAMMAR, doneOne, pct, t => start.g(t)), s: () => ga(SOUND, doneOne, pct, t => start.s(t)), e: () => [dsKho(), ga(EXAM, doneOne, t => [t.part, pct(t)].filter(Boolean).join(' · '), t => start.e(t))],
     n: () => [h('p.mute', { css: 'margin:14px 0 4px' }, 'Mỗi lượt 6 câu ngẫu nhiên từ kho 2.700 câu. Nghe, rồi chép lại cả câu.'), h('ol.ga', { css: c }, LVS.map(lv => h('li' + (S.done[`n:${lv}:${today()}`] ? '.done' : lv === lvl() ? '.now' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.n(lv) }, h('span', 0, h('b', 0, 'Nghe chép ' + lv)), h('span.mute', 0, Object.keys(S.done).filter(k => k.startsWith('n:' + lv)).length + ' ngày đã luyện'))))),
       h('h3', { css: 'margin:22px 0 6px' }, 'Nghe đục lỗ'), h('p.mute', 0, 'Mỗi hội thoại có 3 mức: điền một từ, điền cụm từ, rồi chép cả câu.'), ga(nguonLo(), t => loDone(t) === 3, t => ['Mức 1', 'Mức 2', 'Mức 3', 'xong 3 mức'][loDone(t)], t => start.l(t, [1, 2, 3].find(m => !S.done[`l:${t.id}:${m}`]) || 3))],
     r: () => [!WEB && newsForm(), ARTS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài lấy từ tin trên mạng'), artList(ARTS, c)], h('h3', { css: 'margin:22px 0 6px' }, 'Bài có sẵn'), artList(READINGS, c)],

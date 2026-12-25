@@ -53,8 +53,11 @@
     };
     const list = { orderBy: () => list, limit: () => list, get: async () => ({ docs: [] }) };
     const caps = { db: { doc: () => row, collection: () => list }, user: { id: async () => uid } };
-    window.WEB = { uid, name: String(session.user.user_metadata?.name || ''), logout: async () => { await sb.auth.signOut(); location.reload(); } };
+    window.WEB = { uid, name: String(session.user.user_metadata?.name || ''), doiMk: password => sb.auth.updateUser({ password }), logout: async () => { await sb.auth.signOut(); location.reload(); } };
     window.claude = { use: async n => caps[n] ?? null };
+    // Ảnh khoang tàu nằm trong kho riêng, chỉ người đã đăng nhập tải được. Chậm quá 3 giây hoặc lỗi thì dùng hình vẽ khoang-ve.webp.
+    const anh = sb.storage.from('anh').download('khoang-3.webp').then(({ data }) => { if (data) { WEB.anh = URL.createObjectURL(data); document.documentElement.style.setProperty('--khoang', `url(${WEB.anh})`); } }).catch(() => {});
+    await Promise.race([anh, new Promise(r => setTimeout(r, 3000))]);
     id('login').remove(); id('nav').hidden = id('main').hidden = false;
     try { for (const f of ['course-vocab.js', 'course-skills.js', 'course-thi.js', 'roadmap.js', 'core.js', 'art.js', 'art-kho.js', 'art-kho2.js', 'fx.js', 'giao-dien.js', 'app.js']) await load(f); }
     catch { id('main').textContent = 'Chưa tải được app. Kiểm tra mạng rồi mở lại.'; }

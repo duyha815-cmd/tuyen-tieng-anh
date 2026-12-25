@@ -11,7 +11,7 @@ const P_PLAY = 'M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 
 let toastT; const toast = m => { $('toast').textContent = m; clearTimeout(toastT); toastT = setTimeout(() => $('toast').textContent = '', 4500); };
 
 // ===== Trạng thái và đồng bộ =====
-const WEB = window.WEB || null, YOU = WEB ? 'bạn' : 'anh'; // bản web cho người quen: có đăng nhập, không có gia sư AI
+const WEB = window.WEB || null, Hoa = t => t && t[0].toUpperCase() + t.slice(1); let YOU = WEB ? 'bạn' : 'anh'; // cập nhật theo S.xung ở route(). // bản web cho người quen: có đăng nhập, không có gia sư AI
 const LS = 'tuyen-tieng-anh' + (WEB ? ':' + WEB.uid : '');
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -84,7 +84,7 @@ function say(text, opt = {}) {
 }
 function browserSay(text, rate) {
   if (!window.speechSynthesis) return toast('Trình duyệt này chưa đọc được thành tiếng.');
-  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate;
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = rate; u.volume = Math.min(1, amLuong('giong') / 10);
   u.voice = speechSynthesis.getVoices().find(v => /en[-_]US/.test(v.lang) && /natural|google|samantha/i.test(v.name)) || null;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
@@ -334,7 +334,7 @@ let wkOpen = 0, dayOpen = null;
 V['lo-trinh'] = () => {
   const cur = nowWeek(), w = WEEKS[(wkOpen || cur.n) - 1], news = ready().filter(x => x.wk === w.n), n = w.ids.filter(coreDone).length + news.filter(dAll).length;
   return [
-    h('section.band.head', 0, h('h1', 0, 'Lộ trình 104 tuần'), h('p.mute', { css: 'margin-top:6px' }, `${YOU === 'anh' ? 'Anh' : 'Bạn'} đang ở tuần ${cur.n}, ${cur.part.t.toLowerCase()}. Năm đầu học giao tiếp từ con số 0, năm sau luyện TOEIC rồi IELTS. Chỉ cần một kỳ thi thì mở tuần 53 (TOEIC) hoặc 79 (IELTS) rồi bấm “Học từ tuần này”.`),
+    h('section.band.head', 0, h('h1', 0, 'Lộ trình 104 tuần'), h('p.mute', { css: 'margin-top:6px' }, `${Hoa(YOU)} đang ở tuần ${cur.n}, ${cur.part.t.toLowerCase()}. Năm đầu học giao tiếp từ con số 0, năm sau luyện TOEIC rồi IELTS. Chỉ cần một kỳ thi thì mở tuần 53 (TOEIC) hoặc 79 (IELTS) rồi bấm “Học từ tuần này”.`),
       h('div.week', 0, h('div.row', 0, h('p.mute.grow', 0, `Tuần ${w.n} · ${w.lv}` + (w === cur ? ' · đang học' : '')), w !== cur && btn('Về tuần đang học', () => { wkOpen = 0; route(true); }, '.sm')), h('h2', 0, w.t), h('p', 0, 'Cuối tuần làm được: ' + w.goal[0].toLowerCase() + w.goal.slice(1) + '.'),
         w.ids.length > 0 && [h('h3', 0, 'Bài nền'), h('ol.ga', { css: '--c:var(--blue)' }, w.ids.map(id => { const t = LESSON.get(id), k = id[0]; return gaRow(coreDone(id), false, t.title, k === 'e' ? `${L.e[0]} · ${t.part}` : L[k][0], k === 'v' ? ['10 từ', 'xong 1/2', 'xong'][vDone(t)] : S.done[id] ? S.done[id] + '%' : '', () => start[k](t)); }))],
         h('h3', 0, 'Bài mới mỗi ngày'), news.length ? h('ol.ga', { css: '--c:var(--v)' }, [...news].reverse().map(x => gaRow(dAll(x), x.d === today(), x.title, `${dayName(x.d)} · ${x.kind}`, `${dDone(x)}/${dParts(x).length}`, () => { dayOpen = x; go('bai'); }))) : h('p.mute', 0, w.n > cur.n ? 'Bài mỗi ngày của tuần này sẽ có khi tới tuần.' : 'Tuần này chưa có bài mới. Bài được thêm mỗi sáng.'),
@@ -389,13 +389,31 @@ V.toi = () => {
     h('section.band', 0, h('div.stack', 0, h('h2', 0, '14 ngày qua'), h('div.days', { role: 'img', 'aria-label': 'Điểm học 14 ngày qua' }, wk.map(k => { const x = S.days[k] || 0; return h('div' + (x ? '' : '.zero'), { title: `${k}: ${x} điểm` }, h('i', { css: `height:${x / mx * 88}px` }), +k.slice(8)); })),
       h('div.nums', 0, h('div', 0, h('b', 0, cards.length), 'từ đang học'), h('div', 0, h('b', 0, cards.filter(c => c.b >= 4).length), 'từ đã thuộc'), h('div', 0, h('b', 0, Object.keys(S.done).length), 'bài đã xong')))),
     h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Tiến độ từng tuyến'), h('div.prog', 0, pr.map(([k, a, b]) => h('div', { css: `--c:var(${L[k][1]})` }, h('span', 0, L[k][0]), h('span.track', 0, h('i', { css: `width:${100 * a / b}%` })), h('span', 0, `${a}/${b}`)))))),
-    h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Cài đặt'),
-      h('div.row', 0, h('label.grow', 0, 'Mục tiêu mỗi ngày', pickBox('goal', [[30, 'Nhẹ, 30 điểm'], [50, 'Vừa, 50 điểm'], [80, 'Chăm, 80 điểm'], [120, 'Dồn lực, 120 điểm']], S.goal, v => { S.goal = +v; S.set = Date.now(); save(); route(); })),
-        h('label.grow', 0, 'Trình độ', pickBox('level', LVS.map(l => [l, { A1: 'A1, mới bắt đầu', A2: 'A2, cơ bản', B1: 'B1, trung cấp' }[l]]), lvl(), v => { S.level = v; S.set = Date.now(); save(); route(); }))),
-      h('label', 0, h('input', { type: 'checkbox', id: 'fx', checked: soundOn(), css: 'width:auto;min-height:0;margin-right:8px', onchange: e => { keep('tuyen-am-thanh', e.target.checked); snd('ok'); } }), 'Âm thanh khi trả lời đúng, sai'),
-      h('div.row', 0, h('button.btn.sm', { type: 'button', id: 'install', hidden: !canInstall, onclick: e => cap.desk.install.request().then(r => { if (r === 'installed') e.target.textContent = 'Đang cài, app sẽ mở cửa sổ riêng'; }).catch(() => {}) }, 'Cài thành app trên máy tính')), WEB && btn('Đăng xuất', WEB.logout, '.sm'), h('p.mute', 0, syncText))),
   ];
 };
+const doi = (k, v) => { S[k] = v; S.set = Date.now(); save(); route(); };
+const vach = (k, nhan, chu) => { // âm lượng theo từng vạch, 0 đến 10
+  const v = amLuong(k), dat = n => { keep('tuyen-am-luong', { ...load('tuyen-am-luong', {}), [k]: n }); if (n && !soundOn()) keep('tuyen-am-thanh', true); route(); document.querySelector(`[data-am="${k}"]`)?.focus(); k === 'giong' ? say('Hello, how are you?') : snd('ok'); };
+  return h('div.am', 0, h('span', 0, nhan), h('button.btn.sm', { type: 'button', 'aria-label': 'Giảm ' + nhan, disabled: !v, onclick: () => dat(v - 1) }, '−'),
+    h('div.am-v', { 'data-am': k, role: 'slider', tabindex: 0, 'aria-label': nhan, 'aria-valuemin': 0, 'aria-valuemax': 10, 'aria-valuenow': v, onkeydown: e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); dat(Math.max(0, Math.min(10, v + d))); } } }, Array.from({ length: 10 }, (_, i) => h('i' + (i < v ? '.on' : ''), { css: `height:${14 + i * 3}px`, onclick: () => dat(i + 1) }))),
+    h('button.btn.sm', { type: 'button', 'aria-label': 'Tăng ' + nhan, disabled: v > 9, onclick: () => dat(v + 1) }, '+'), h('b', 0, v ? v * 10 + '%' : 'Tắt'), chu && h('p.mute', 0, chu));
+};
+V['cai-dat'] = () => [
+  h('section.band.head', 0, h('h1', 0, 'Cài đặt')),
+  h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Tài khoản'),
+    h('div.week.stack', { css: 'margin:0' }, window.SKIN?.chonBan?.(),
+      h('label', 0, 'Tên hiển thị', h('input', { id: 'ten', maxlength: 40, autocomplete: 'nickname', value: window.SKIN?.ten?.() || '', placeholder: 'Tên của bạn', onchange: e => doi('ten', e.target.value.trim()) })),
+      h('div', 0, h('p', 0, 'Giới tính, để app xưng hô cho đúng'), h('div.seg', { role: 'group', 'aria-label': 'Giới tính' }, [['anh', 'Nam, gọi là anh'], ['chị', 'Nữ, gọi là chị'], ['bạn', 'Không nêu, gọi là bạn']].map(([k, t]) => h('button', { type: 'button', 'aria-pressed': String(YOU === k), onclick: () => doi('xung', k) }, t)))),
+      WEB?.doiMk && h('form.row', { onsubmit: async e => { e.preventDefault(); const i = $('mk'); try { const { error } = await WEB.doiMk(i.value); if (error) throw error; i.value = ''; toast('Đã đổi mật khẩu.'); } catch { toast('Chưa đổi được. Thử mật khẩu khác, hoặc đăng nhập lại rồi đổi.'); } } }, h('label.grow', 0, 'Mật khẩu mới', h('input', { id: 'mk', type: 'password', minlength: 8, required: true, autocomplete: 'new-password' })), h('button.btn', { type: 'submit' }, 'Đổi mật khẩu')),
+      h('div.row', 0, h('p.mute.grow', 0, syncText), WEB && btn('Đăng xuất', WEB.logout, '.sm'))))),
+  h('section.band.alt', 0, h('div.stack', 0, h('h2', 0, 'Âm thanh'),
+    h('div.week.stack', { css: 'margin:0' }, vach('hieuung', 'Hiệu ứng đúng, sai'), vach('giong', 'Giọng đọc tiếng Anh', cap.tts && 'Trong app Claude, giọng đọc theo âm lượng của máy. Vạch này dùng khi máy tự đọc.'),
+      h('label', 0, h('input', { type: 'checkbox', id: 'fx', checked: soundOn(), css: 'width:auto;min-height:0;margin-right:8px', onchange: e => { keep('tuyen-am-thanh', e.target.checked); snd('ok'); route(); } }), 'Bật âm thanh hiệu ứng')))),
+  h('section.band', 0, h('div.stack', 0, h('h2', 0, 'Việc học'),
+    h('div.week.stack', { css: 'margin:0' }, h('div.row', 0, h('label.grow', 0, 'Mục tiêu mỗi ngày', pickBox('goal', [[30, 'Nhẹ, 30 điểm'], [50, 'Vừa, 50 điểm'], [80, 'Chăm, 80 điểm'], [120, 'Dồn lực, 120 điểm']], S.goal, v => doi('goal', +v))),
+      h('label.grow', 0, 'Trình độ', pickBox('level', LVS.map(l => [l, { A1: 'A1, mới bắt đầu', A2: 'A2, cơ bản', B1: 'B1, trung cấp' }[l]]), lvl(), v => doi('level', v)))),
+      h('button.btn.sm', { type: 'button', id: 'install', hidden: !canInstall, onclick: e => cap.desk.install.request().then(r => { if (r === 'installed') e.target.textContent = 'Đang cài, app sẽ mở cửa sổ riêng'; }).catch(() => {}) }, 'Cài thành app trên máy tính')))),
+];
 const pickBox = (id, opts, val, f) => h('select', { id, onchange: e => f(e.target.value) }, opts.map(([v, t]) => h('option', { value: v, selected: v === val }, t)));
 
 // ===== Học =====
@@ -405,7 +423,7 @@ V.hoc = () => {
   const ga = (list, isDone, sub, f) => { const now = list.find(t => !isDone(t)); return [...LVS, 'TOEIC', 'IELTS'].map(lv => { const ts = list.filter(t => t.level === lv); return ts.length ? [h('h3', { css: 'margin:22px 0 6px' }, { A1: 'A1, nền tảng', A2: 'A2, giao tiếp cơ bản', B1: 'B1, nói tự tin', TOEIC: 'TOEIC', IELTS: 'IELTS' }[lv]), h('ol.ga', { css: c }, ts.map(t => h('li' + (isDone(t) ? '.done' : t === now ? '.now' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => f(t) }, h('span', 0, h('b', 0, t.title)), h('span.mute', 0, sub(t))))))] : ''; }); };
   const pct = t => S.done[t.id] ? S.done[t.id] + '%' : '';
   const body = {
-    v: () => [h('div.row', { css: 'margin-top:16px' }, [...new Set([lvl(), nowWeek().lv])].map(l => btn('6 từ mới cấp ' + l, () => start.more(l), '.sm')), !WEB && btn('Tạo bài theo ý mình', () => $('pack').hidden = !$('pack').hidden, '.sm')), !WEB && packForm(), PACKS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài anh đã tạo'), h('ol.ga', { css: c }, PACKS.map(p => h('li' + (S.done['p:' + p.id] ? '.done' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.p(p) }, h('span', 0, h('b', 0, p.title)), h('span.mute', 0, p.words.length + ' từ')))))], ga(VOCAB, t => vDone(t) === 2, t => ['10 từ', 'xong 1/2', 'xong'][vDone(t)], t => start.v(t))],
+    v: () => [h('div.row', { css: 'margin-top:16px' }, [...new Set([lvl(), nowWeek().lv])].map(l => btn('6 từ mới cấp ' + l, () => start.more(l), '.sm')), !WEB && btn('Tạo bài theo ý mình', () => $('pack').hidden = !$('pack').hidden, '.sm')), !WEB && packForm(), PACKS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài tự tạo'), h('ol.ga', { css: c }, PACKS.map(p => h('li' + (S.done['p:' + p.id] ? '.done' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.p(p) }, h('span', 0, h('b', 0, p.title)), h('span.mute', 0, p.words.length + ' từ')))))], ga(VOCAB, t => vDone(t) === 2, t => ['10 từ', 'xong 1/2', 'xong'][vDone(t)], t => start.v(t))],
     t: () => ga(TALK, doneOne, pct, t => start.t(t)), g: () => ga(GRAMMAR, doneOne, pct, t => start.g(t)), s: () => ga(SOUND, doneOne, pct, t => start.s(t)), e: () => ga(EXAM, doneOne, t => [t.part, pct(t)].filter(Boolean).join(' · '), t => start.e(t)),
     n: () => [h('p.mute', { css: 'margin:14px 0 4px' }, 'Mỗi lượt 6 câu ngẫu nhiên từ kho 2.700 câu. Nghe, rồi chép lại cả câu.'), h('ol.ga', { css: c }, LVS.map(lv => h('li' + (S.done[`n:${lv}:${today()}`] ? '.done' : lv === lvl() ? '.now' : ''), 0, h('span.dot'), h('button', { type: 'button', onclick: () => start.n(lv) }, h('span', 0, h('b', 0, 'Nghe chép ' + lv)), h('span.mute', 0, Object.keys(S.done).filter(k => k.startsWith('n:' + lv)).length + ' ngày đã luyện')))))],
     r: () => [!WEB && newsForm(), ARTS.length > 0 && [h('h3', { css: 'margin:22px 0 6px' }, 'Bài lấy từ tin trên mạng'), artList(ARTS, c)], h('h3', { css: 'margin:22px 0 6px' }, 'Bài có sẵn'), artList(READINGS, c)],
@@ -486,22 +504,22 @@ V['so-tu'] = () => {
 
 // ===== Gia sư AI =====
 let aiTab = 'talk';
-const ERR = { not_granted: 'Anh chưa cho phép app dùng Claude. Tải lại trang rồi chọn Cho phép.', rate_limited: 'Đã dùng nhiều quá hoặc hết lượt. Đợi một lúc rồi thử lại.', session_expired: 'Cần đăng nhập lại Claude.', refused: 'Gia sư không trả lời câu này, thử cách hỏi khác nhé.', sampling_disabled: 'Tài khoản này chưa dùng được AI.', invalid_json: 'Gia sư trả lời sai định dạng, bấm lại nhé.' };
+const ERR = { not_granted: 'App chưa được phép dùng Claude. Tải lại trang rồi chọn Cho phép.', rate_limited: 'Đã dùng nhiều quá hoặc hết lượt. Đợi một lúc rồi thử lại.', session_expired: 'Cần đăng nhập lại Claude.', refused: 'Gia sư không trả lời câu này, thử cách hỏi khác nhé.', sampling_disabled: 'Tài khoản này chưa dùng được AI.', invalid_json: 'Gia sư trả lời sai định dạng, bấm lại nhé.' };
 const errText = e => ERR[e?.code] || 'Kết nối bị lỗi, bấm lại nhé.';
 const needAI = () => cap.ai || (toast(cap.ready ? 'Gia sư AI chỉ chạy khi mở app trong Claude.' : 'Gia sư đang kết nối, đợi vài giây rồi bấm lại.'), null);
-const WHO = () => `Người học là người Việt, trình độ ${lvl()}, đọc nghe hiểu cơ bản nhưng chưa quen nói và hay quên từ. Mục tiêu: giao tiếp đời thường tự nhiên. Xưng "em", gọi "anh". Không dùng Markdown.`;
+const WHO = () => `Người học là người Việt, trình độ ${lvl()}, đọc nghe hiểu cơ bản nhưng chưa quen nói và hay quên từ. Mục tiêu: giao tiếp đời thường tự nhiên. Xưng "em", gọi người học là "${YOU}". Không dùng Markdown.`;
 const weak = () => Object.entries(S.cards).sort((a, b) => a[1].b - b[1].b || b[1].t - a[1].t).slice(0, 8).map(x => x[0]).join(', ');
 const TOPICS = ['Tán gẫu hôm nay thế nào', 'Ăn uống, quán xá', 'Phim, nhạc, game', 'Kể chuyện cuối tuần', 'Yêu đương, bạn bè', 'Than thở vui: mệt, kẹt xe, thời tiết', 'Làm quen người mới', 'Đi mua sắm, trả giá', 'Ở sân bay và khách sạn', 'Khách nhắn hỏi đơn hàng', 'Phỏng vấn xin việc', 'Tranh luận nhẹ một chủ đề'];
 const talkRules = () => `${WHO()}
-Đóng vai một người bạn bản xứ cùng tuổi, trò chuyện bằng tiếng Anh về: ${talk.topic || weekTopic()}. Giọng thân mật, có cảm xúc, có chuyện riêng để kể, không như sách giáo khoa. Câu ngắn, từ vựng vừa sức trình độ ${lvl()}. Nếu hợp, dùng tự nhiên một từ anh đang ôn: ${weak() || 'chưa có'}.
+Đóng vai một người bạn bản xứ cùng tuổi, trò chuyện bằng tiếng Anh về: ${talk.topic || weekTopic()}. Giọng thân mật, có cảm xúc, có chuyện riêng để kể, không như sách giáo khoa. Câu ngắn, từ vựng vừa sức trình độ ${lvl()}. Nếu hợp, dùng tự nhiên một từ người học đang ôn: ${weak() || 'chưa có'}.
 Trả lời ĐÚNG khuôn sau, mỗi nhãn một dòng:
-FIX: (chỉ khi câu vừa rồi của anh sai, thiếu tự nhiên hoặc viết bằng tiếng Việt) câu tiếng Anh đúng
+FIX: (chỉ khi câu vừa rồi của người học sai, thiếu tự nhiên hoặc viết bằng tiếng Việt) câu tiếng Anh đúng
 WHY: (chỉ khi có FIX) giải thích một câu ngắn bằng tiếng Việt
 EN: một đến ba câu tiếng Anh, thường kết thúc bằng câu hỏi
 VI: bản dịch tiếng Việt của dòng EN
-HINT: hai câu trả lời mẫu bằng tiếng Anh anh có thể dùng, cách nhau bằng dấu |`;
+HINT: hai câu trả lời mẫu bằng tiếng Anh có thể dùng, cách nhau bằng dấu |`;
 const askRules = () => `${WHO()}
-Em là gia sư tiếng Anh giỏi và thân thiện. Trả lời bằng tiếng Việt, đi thẳng vào ý, dễ hiểu, ưu tiên cách người bản xứ nói đời thường. Từ mới thì cho phiên âm IPA, nghĩa, ví dụ kèm dịch. Hỏi sự khác nhau thì so sánh rõ rồi cho mẹo nhớ. Cuối câu trả lời đặt một câu hỏi nhỏ để anh luyện ngay.`;
+Em là gia sư tiếng Anh giỏi và thân thiện. Trả lời bằng tiếng Việt, đi thẳng vào ý, dễ hiểu, ưu tiên cách người bản xứ nói đời thường. Từ mới thì cho phiên âm IPA, nghĩa, ví dụ kèm dịch. Hỏi sự khác nhau thì so sánh rõ rồi cho mẹo nhớ. Cuối câu trả lời đặt một câu hỏi nhỏ để ${YOU} luyện ngay.`;
 const talk = { topic: '', turns: [], log: h('div.log', { 'aria-live': 'polite' }) }, ask = { turns: load(LS + ':hoi', []), log: h('div.log', { 'aria-live': 'polite' }) };
 const bubble = (c, me, ...k) => { const b = h('div.msg' + (me ? '.me' : ''), 0, ...k); c.log.append(b); b.scrollIntoView({ block: 'nearest' }); return b; };
 function drawTalk(b, text, final) {
@@ -569,7 +587,7 @@ V['gia-su'] = () => {
     if (!ask.log.children.length) ask.log.append(h('div.empty.stack', 0, h('p.mute', 0, EMPTY.ask), h('div.chips', 0, ASKS.map(q => h('button', { type: 'button', onclick: () => chatAsk.send(q) }, q)))));
     body = [h('div.row', 0, h('label.grow', { hidden: !cap.web }, h('input', { type: 'checkbox', id: 'web', css: 'width:auto;min-height:0;margin-right:8px' }), 'Tra thêm trên mạng, chậm hơn'), ask.turns.length > 0 && btn('Xóa hội thoại', () => { if (ask.busy) return; ask.turns = []; ask.log.replaceChildren(); keep(LS + ':hoi', []); route(); }, '.sm')), ask.log, composer('Nhập câu hỏi', q => chatAsk.send(q), 'vi')];
   } else {
-    const out = h('div.stack'), ta = h('textarea', { id: 'essay', rows: 7, placeholder: 'Viết 3 đến 10 câu tiếng Anh. Ví dụ: hôm nay anh đã làm gì?', 'aria-label': 'Bài viết', value: load(LS + ':viet', ''), oninput: e => keep(LS + ':viet', e.target.value) });
+    const out = h('div.stack'), ta = h('textarea', { id: 'essay', rows: 7, placeholder: 'Viết 3 đến 10 câu tiếng Anh. Ví dụ: hôm nay mình đã làm gì?', 'aria-label': 'Bài viết', value: load(LS + ':viet', ''), oninput: e => keep(LS + ':viet', e.target.value) });
     const show = r => out.replaceChildren(h('div.row', 0, h('span.done-mark', 0, `${+r.score || 0}/10`), h('p.grow', 0, String(r.praise || ''))), h('h3', 0, 'Bài đã sửa'), h('p', { css: 'white-space:pre-wrap;font-size:19px' }, String(r.corrected || '')), h('div.row', 0, playBtn(String(r.corrected || '').slice(0, 1900), 'Nghe bài đã sửa')), h('h3', 0, 'Từng lỗi'), ...fixes(r.fixes), h('h3', 0, 'Cách người bản xứ sẽ viết'), h('p', { css: 'white-space:pre-wrap' }, String(r.better || '')));
     if (essay) show(essay);
     const b = btn('Chấm và sửa', async () => { const ai = needAI(); if (!ai) return; if (words(ta.value).length < 5) return toast('Viết ít nhất một câu đầy đủ nhé.'); b.disabled = true; b.textContent = 'Đang chấm…';
@@ -596,7 +614,7 @@ function newsForm() {
       saveItem('articles', a); making = ''; if ($('player').hidden && view === 'hoc') { art = a; go('doc'); } else toast('Bài đọc mới đã sẵn sàng.');
     } catch (e) { making = ''; toast(e?.code === 'nosrc' ? 'Không tìm được tin có nguồn rõ, thử chủ đề khác nhé.' : errText(e)); if (view === 'hoc') route(); }
   }, '.main'); go1.disabled = making === 'news';
-  return h('div.stack', { css: 'margin-top:16px' }, h('p.mute', 0, 'Gia sư tìm một tin mới, viết lại vừa sức anh, kèm từ vựng, câu hỏi và link gốc. Mất khoảng một phút.'), h('div.row', 0, h('div.grow', 0, h('select', { id: 'nt', 'aria-label': 'Chủ đề tin' }, NEWS.map(t => h('option', 0, t)))), h('div.grow', 0, pickBox('nl', LVS.map(l => [l, 'Trình độ ' + l]), lvl(), () => {})), go1));
+  return h('div.stack', { css: 'margin-top:16px' }, h('p.mute', 0, 'Gia sư tìm một tin mới, viết lại vừa sức, kèm từ vựng, câu hỏi và link gốc. Mất khoảng một phút.'), h('div.row', 0, h('div.grow', 0, h('select', { id: 'nt', 'aria-label': 'Chủ đề tin' }, NEWS.map(t => h('option', 0, t)))), h('div.grow', 0, pickBox('nl', LVS.map(l => [l, 'Trình độ ' + l]), lvl(), () => {})), go1));
 }
 function packForm() {
   const b = h('button.btn.main', { type: 'submit' }, 'Tạo bài');
@@ -617,7 +635,7 @@ const go = v => { if (location.hash === '#' + v) route(true); else location.hash
 function route(top) {
   let k = location.hash.slice(1); if (['ai', 'hoi', 'noi'].includes(k)) k = 'gia-su'; if (!Object.hasOwn(V, k) || (WEB && k === 'gia-su')) k = 'hom-nay';
   if (k !== view) { top = true; if (view === 'on-tap') rq = null, open = false; }
-  view = k; micBtns.clear();
+  view = k; micBtns.clear(); YOU = S.xung || (WEB ? 'bạn' : 'anh');
   if (top || !entered) entered = Date.now(); const past = Date.now() - entered; $('main').classList.toggle('enter', past < 1600); $('main').style.setProperty('--past', `-${past}ms`);
   $('main').replaceChildren(...V[k]().filter(Boolean));
   const n = due().length, nav = { doc: 'hoc', bai: 'lo-trinh', 'so-tu': 'on-tap' }[k] || k;

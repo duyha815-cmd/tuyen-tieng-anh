@@ -6,14 +6,14 @@ function fly(el, act) { const a = el.getBoundingClientRect(); act(); const b = e
 const wrongShake = el => mv(el, [0, -9, 8, -6, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), 340, { easing: 'linear' });
 
 // ===== Âm thanh hiệu ứng =====
-let AC = null; const soundOn = () => load('tuyen-am-thanh', true);
+let AC = null; const soundOn = () => load('tuyen-am-thanh', true), amLuong = k => load('tuyen-am-luong', {})[k] ?? (k === 'giong' ? 10 : 5);
 function snd(kind) {
-  if (!soundOn()) return;
+  const to = amLuong('hieuung'); if (!soundOn() || !to) return;
   try {
     AC ||= new AudioContext(); AC.resume();
     for (const [f, at, len, type = 'triangle'] of { ok: [[660, 0, .12], [990, .09, .2]], no: [[220, 0, .16], [165, .12, .24]], pop: [[520, 0, .07]], combo: [[660, 0, .1], [880, .08, .1], [1320, .16, .24]], end: [[523, 0, .16], [659, .13, .16], [784, .26, .16], [1047, .39, .45]] }[kind]) {
       const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.13, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .02);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.026 * to, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .02);
     }
   } catch {}
 }
@@ -56,16 +56,16 @@ const QUIZ = new Set('name;live;job;hobby;language;country;parents;brother;siste
 const pic = w => { const p = QUIZ.has(w.toLowerCase()) && ART.get(w.toLowerCase())?.pics[0]; return p && !p.startsWith('happy') ? p : ''; };
 
 // Nhân vật nói câu hỏi trong bong bóng; judge() đổi nét mặt theo kết quả
-const ask1 = (key, ...kids) => { const n = hash(String(key)), p = person(['happy.point', 'think.think', 'happy.hold', 'happy.wave'][n % 4], n >>> 3); p.dataset.who = n >>> 3; return h('div.ask', 0, p, h('div.bub', 0, kids)); };
-const react = ok => { const p = document.querySelector('.ask>.per'); p?.replaceWith(person(ok ? 'laugh.up' : 'sad.down', +p.dataset.who)); window.SKIN?.react(ok); };
+const ask1 = (key, ...kids) => { const n = hash(String(key)), p = window.SKIN ? SKIN.hoi(n >>> 3) : person(['happy.point', 'think.think', 'happy.hold', 'happy.wave'][n % 4], n >>> 3); p.dataset.who = n >>> 3; return h('div.ask', 0, p, h('div.bub', 0, kids)); };
+const react = ok => { const p = document.querySelector('.ask>.per'); p?.replaceWith(window.SKIN ? SKIN.hoi(+p.dataset.who, ok) : person(ok ? 'laugh.up' : 'sad.down', +p.dataset.who)); window.SKIN?.react(ok); };
 
 // ===== Dạng bài mới =====
 const blankOf = w => { const m = w.ex && new RegExp('(^|[^A-Za-z])(' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![A-Za-z])', 'i').exec(w.ex); if (!m) return null; const at = m.index + m[1].length; return [w.ex.slice(0, at), m[2], w.ex.slice(at + m[2].length)]; };
 const PLAYS = {
   pic(it) { // nghe hoặc đọc từ, chọn hình
     const list = shuffle([it.word, ...it.other]).map((w, i) => { const b = h('button.pcard', { type: 'button', 'aria-label': w.m, onclick: () => {
-      if (!keys.length) return; const ok = w === it.word; list.forEach((x, j) => { x.disabled = true; if (x.word === it.word) x.classList.add('ok'); x.append(h('small', 0, x.word.m)); }); if (!ok) b.classList.add('no'), wrongShake(b); say(it.word.w);
-      judge(ok, it, h('p', 0, `${it.word.w}: ${it.word.m}`)); } }, h('kbd', 0, i + 1), pict(w)); b.word = w; return b; });
+      if (!keys.length) return; const ok = w === it.word; list.forEach((x, j) => { x.disabled = true; if (x.word === it.word) x.classList.add('ok'); x.querySelector('.ten').prepend(h('b', 0, x.word.w)); }); if (!ok) b.classList.add('no'), wrongShake(b); say(it.word.w);
+      judge(ok, it, h('p', 0, `${it.word.w}: ${it.word.m}`)); } }, h('kbd', 0, i + 1), pict(w), h('span.ten', 0, h('small', 0, w.m))); b.word = w; return b; });
     stage(h('p.mute', 0, it.blind ? 'Nghe và chọn hình' : 'Hình nào đúng?'), it.blind ? h('div', 0, playBtn(it.word.w, 'từ cần chọn', true)) : h('div.row', 0, h('p.word', 0, it.word.w), playBtn(it.word.w)), h('div.pgrid', 0, list));
     foot('', h('span.mute', 0, 'Phím 1 đến ' + list.length + ' để chọn')); keys = list; say(it.word.w);
   },
@@ -107,7 +107,7 @@ const PLAYS = {
     const next = () => {
       const l = it.lines[i++]; box.replaceChildren(); if (!l) { run.asked || (run.asked = 1); return cont('Tiếp tục', miss ? '' : 'ok', h('b', 0, miss ? 'Xong cuộc trò chuyện' : 'Đáp trúng hết, rất tự nhiên!')); }
       if (l.who === 'B') return choose(l);
-      const dots = h('div.say.dots', { 'aria-label': 'Đang nhắn' }, h('i'), h('i'), h('i')); log.append(h('div.arow', 0, person('happy.down', hash(it.title)), dots)); low();
+      const dots = h('div.say.dots', { 'aria-label': 'Đang nhắn' }, h('i'), h('i'), h('i')); log.append(h('div.arow', 0, window.SKIN ? SKIN.hoi(hash(it.title)) : person('happy.down', hash(it.title)), dots)); low();
       later(calm() ? 100 : 750, it, () => { const b = said(l); dots.replaceWith(b); mv(b, [{ transform: 'scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }]); say(l.en); low(); later(calm() ? 200 : Math.min(2600, 500 + l.en.length * 45), it, next); });
     };
     const choose = l => {

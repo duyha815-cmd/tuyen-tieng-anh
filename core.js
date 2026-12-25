@@ -97,7 +97,7 @@ function near(a, b) { // sai tối đa 1 ký tự
 const stems = w => { w = w.toLowerCase().replace(/[’]/g, "'").replace(/'s$|[^a-z' -]/g, ''); return [w, w.replace(/s$/, ''), w.replace(/es$/, ''), w.replace(/ies$/, 'y'), w.replace(/ed$/, ''), w.replace(/d$/, ''), w.replace(/ied$/, 'y'), w.replace(/(.)\1ed$/, '$1'), w.replace(/ing$/, ''), w.replace(/ing$/, 'e'), w.replace(/(.)\1ing$/, '$1'), w.replace(/ly$/, '')]; };
 
 // ---- Gộp tiến độ hai máy: thẻ lấy lần ôn mới hơn, điểm ngày và bài xong lấy số lớn hơn, từ tự thêm lấy cả hai trừ từ đã xóa.
-const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', begin: '', from: 1, set: 0, daily: { d: '', ok: {} } });
+const blank = () => ({ v: 1, cards: {}, days: {}, done: {}, mine: [], del: {}, goal: 50, level: '', ten: '', xung: '', begin: '', from: 1, set: 0, daily: { d: '', ok: {} } });
 function merge(a, b) {
   const o = { ...blank(), ...a, cards: { ...a.cards }, days: { ...a.days }, done: { ...a.done }, del: { ...b.del, ...a.del }, mine: [...(a.mine || [])] };
   for (const k in b.del) o.del[k] = Math.max(o.del[k] || 0, b.del[k]);
@@ -107,7 +107,7 @@ function merge(a, b) {
   for (const w of b.mine || []) if (!o.mine.some(x => x.w === w.w)) o.mine.push(w);
   o.mine = o.mine.filter(w => !(o.del[w.w] >= (w.t || 0)));
   for (const k in o.del) if (o.cards[k] && o.cards[k].t <= o.del[k]) delete o.cards[k];
-  if ((b.set || 0) > (a.set || 0)) { o.goal = b.goal; o.level = b.level; o.set = b.set; o.begin = b.begin || a.begin || ''; o.from = b.from || 1; }
+  if ((b.set || 0) > (a.set || 0)) { o.goal = b.goal; o.level = b.level; o.ten = b.ten || ''; o.xung = b.xung || ''; o.set = b.set; o.begin = b.begin || a.begin || ''; o.from = b.from || 1; }
   else if (b.begin && (!o.begin || (a.set || 0) === (b.set || 0) && b.begin < o.begin)) { o.begin = b.begin; o.from = b.from || 1; }
   const da = a.daily || { d: '' }, db = b.daily || { d: '' };
   o.daily = da.d === db.d ? { ...db, ...da, ok: { ...db.ok, ...da.ok } } : da.d > db.d ? da : db;

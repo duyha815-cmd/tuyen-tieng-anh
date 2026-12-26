@@ -45,8 +45,8 @@ Từ nào bắt đầu bằng chữ M?|milk|egg|hat|Milk bắt đầu bằng M.
 🎤 She can ___.|sing|dance|jump|Cầm micro hát: sing.
 🚲 It's a ___.|bike|bus|train|Xe đạp là bike.
 🛏️ The bed is in the ___.|bedroom|kitchen|bathroom|Giường ở phòng ngủ.
-🐱📦 The cat is ___ the box. (mèo ở trong hộp)|in|on|under|Ở trong là in.
-📕 The book is ___ the table. (sách ở trên bàn)|on|under|in|Ở trên mặt bàn là on.
+🥛 The milk is ___ the glass.|in|on|under|Sữa ở trong cốc: in.
+🧢 My hat is ___ my head.|on|under|in|Mũ đội ở trên đầu: on.
 Seven and one is ___.|eight|nine|six|7 + 1 = 8.
 Số 15 là từ nào?|fifteen|five|fifty|15 là fifteen, 50 là fifty.
 Số 12 là từ nào?|twelve|twenty|two|12 là twelve.
@@ -73,7 +73,7 @@ She ___ my teacher.|is|are|am|She đi với is.
 We ___ in class 3A.|are|is|am|We đi với are.
 I have ___ eraser.|an|a|two|Eraser bắt đầu bằng nguyên âm e nên dùng an.
 There ___ two windows in my classroom.|are|is|be|Hai cửa sổ là số nhiều nên dùng are.
-Where is the cat? It's ___ the chair. (ở dưới)|under|on|in|Ở dưới là under.
+☔ It's raining. I'm standing ___ my umbrella.|under|on|in|Đứng ở dưới cái ô: under.
 What do you do at break time?|I play football.|I'm in the playground.|It's nine o'clock.|What do you do hỏi hoạt động.
 What colour are your bags?|They're blue.|It's blue.|I'm blue.|Bags là số nhiều nên đáp They're.
 May I go out, Miss?|Yes, you can.|Yes, I am.|Yes, it is.|Xin phép với May I, cô đáp you can.
@@ -82,7 +82,7 @@ How old is your sister?|She's five.|He's five.|I'm five.|Sister là em gái nên
 Would you like some juice?|Yes, please.|Yes, I am.|You're welcome.|Được mời thì đáp Yes, please.
 What are you doing? I'm ___ a picture.|drawing|draw|draws|Đang làm: be + động từ thêm ing.
 My father can ___ well.|cook|cooks|cooking|Sau can động từ giữ nguyên.
-The living room is ___ than the kitchen. Living room rộng, kitchen nhỏ.|bigger|big|the big|So sánh hơn thêm er: bigger than.
+The living room is big. The kitchen is small. The living room is ___ than the kitchen.|bigger|big|the big|So sánh hơn thêm er: bigger than.
 Từ nào KHÔNG cùng nhóm?|happy|pen|ruler|book|Happy là vui, còn lại là đồ dùng học tập.
 Từ nào KHÔNG cùng nhóm?|kitchen|mother|father|brother|Kitchen là phòng bếp, còn lại là người trong nhà.
 Từ nào viết đúng?|library|libary|liberry|Thư viện viết là library.
@@ -120,7 +120,7 @@ Why do you want to go to the bakery? Because I want to buy some ___.|bread|medic
 Từ nào KHÔNG cùng nhóm?|farmer|Monday|Friday|Sunday|Farmer là nông dân, còn lại là thứ trong tuần.
 Từ nào KHÔNG cùng nhóm?|swimming pool|noodles|chicken|beef|Swimming pool là hồ bơi, còn lại là món ăn.
 What's the weather like?|It's hot and windy.|I like summer.|It's Monday.|Weather like hỏi thời tiết.
-Turn ___ at the corner. (rẽ trái)|left|right|on|Rẽ trái là turn left.
+⬅️ Turn ___ at the corner.|left|right|on|Rẽ trái là turn left.
 Would you like to come to my party?|Yes, I'd love to.|Yes, I like.|Yes, I would like to come from.|Nhận lời mời: Yes, I'd love to.
 There ___ a park near my house.|is|are|have|A park là số ít nên There is.
 =Đọc đoạn văn rồi trả lời.

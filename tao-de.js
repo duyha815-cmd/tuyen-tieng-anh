@@ -12,9 +12,9 @@ function gomCum(items, ky) {
   }
   return out;
 }
-function cauTu(w, bo) { // mỗi từ ra ba câu: nghĩa, điền vào câu mẫu có dịch, nghe câu mẫu
+function cauTu(w, bo) { // mỗi từ ra ba câu: nghĩa, nghĩa của từ gạch chân trong câu mẫu, nghe câu mẫu. Không đục lỗ câu mẫu: kèm bản dịch thì lộ đáp án, bỏ bản dịch thì nhiều từ cùng điền được.
   const khac = bo.filter(x => x.m !== w.m && x.w !== w.w), sai = k => shuffle([...new Set(khac.map(x => x[k]))].filter(x => x && x !== w[k])).slice(0, 3), g = blankOf(w), why = `${w.w}: ${w.m}.`;
-  return [{ k: 'mc', q: `“${w.m}” trong tiếng Anh là gì?`, right: w.w, wrong: sai('w'), why: w.ex }, g && g[1] === w.w && w.exv && { k: 'mc', q: `${g[0]}___${g[2]}\n(${w.exv})`, right: w.w, wrong: sai('w'), why }, w.ex && w.exv && { k: 'mc', audio: w.ex, q: 'Nghe và chọn nghĩa đúng', right: w.exv, wrong: sai('exv'), why: w.ex }].filter(c => c && c.wrong.length > 1);
+  return [{ k: 'mc', q: `“${w.m}” trong tiếng Anh là gì?`, right: w.w, wrong: sai('w'), why: w.ex }, g && w.exv && { k: 'mc', de: true, q: `Từ gạch chân nghĩa là gì?\n${g[0]}[${g[1]}]${g[2]}`, right: w.m, wrong: sai('m'), why: `${why} Cả câu: ${w.exv}`, after: w.ex }, w.ex && w.exv && { k: 'mc', audio: w.ex, q: 'Nghe và chọn nghĩa đúng', right: w.exv, wrong: sai('exv'), why: w.ex }].filter(c => c && c.wrong.length > 1);
 }
 function khoCum(cap, moi) { // moi: bài mỗi ngày đã tới hạn
   const out = [], tu = { B2: 'TOEIC', C1: 'IELTS' }[cap] || cap; // B2, C1 mượn từ vựng của hai chặng thi
@@ -62,6 +62,8 @@ function khungTaoDe() {
 {
   const ds = KHO_DE.flatMap(s => s.items), loi = ds.filter(i => !cauDu(i) || (i.k === 'type' && !words(i.ctx.lines.map(l => l.en).join(' ') + ' ' + i.ctx.body).includes(words(i.right)[0])));
   console.assert(!loi.length && KHO_DE.every(s => CAP_DE.includes(s.level) && KY[s.part] && s.items.length > 1 && s.items.every(i => !!i.ctx === /[nr]/.test(s.part))), 'LỖI kho-de: ' + loi.map(i => i.q));
+  const lo = c => c.q.includes('___') && /[à-ỹ]/i.test(c.q.replace(/^.*lỗi sai.*$/, '')) && !/^Chỗ trống/.test(c.q); // đề thi không được kèm lời dịch
+  console.assert(![...TRUONG.flatMap(t => t.cau), ...ds, ...VOCAB.slice(0, 5).flatMap(s => s.words.flatMap(w => cauTu(w, s.words)))].some(lo), 'LỖI câu thi lộ lời dịch');
   const c = { k: 'mc', right: 'a', wrong: ['b', 'c'], why: 'x' }, x = nguonDe({ body: 'x' }), t = bocDe([...gomCum([{ ...c, q: '1', ctx: x }, { ...c, q: '2', ctx: x }], 'g'), ...gomCum([...'34567'].map(q => ({ ...c, q })), 'g')], ['r', 'g'], 6);
   console.assert(t.length === 6 && t.filter(i => i.phan === 'Đọc').length === 2 && t.at(-1).ctx === x, 'LỖI bốc đề');
 }

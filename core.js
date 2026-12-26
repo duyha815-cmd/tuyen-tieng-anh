@@ -41,12 +41,12 @@ const docDe = s => {
     else if (k === 'F:') src().flow = p[0].split(';');
     else if (k === 'L:') (ctx || src()).ds = p;
     else {
-      if (k === 'I:' || k === 'Q:') ctx = null, items.push({ k: 'nghe', [k === 'I:' ? 'pics' : 'audio']: p[0], q: k === 'I:' ? 'Tả tranh' : p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1) });
+      if (k === 'I:' || k === 'Q:') ctx = null, items.push({ k: 'nghe', [k === 'I:' ? 'pics' : 'audio']: p[0], q: k === 'I:' ? 'Look at the picture. Listen and choose the best description.' : p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1) });
       else if (k[0] === '?') items.push({ k: 'mc', ctx, q: p[0], right: p[1], wrong: p.slice(2, -1), why: p.at(-1), tag: s.part });
-      else if (k === 'T:') items.push({ k: 'type', ctx, q: p[0], right: p[1], why: p[2], tag: 'Điền một từ hoặc một số' });
-      else if (k === 'N:') items.push({ k: 'mc', ctx, ds: ctx.ds, q: p[0], right: p[1], wrong: ctx.ds.filter(x => x !== p[1]), why: p[2], tag: 'Nối với lựa chọn đúng' });
+      else if (k === 'T:') items.push({ k: 'type', ctx, q: p[0], right: p[1], why: p[2], tag: 'Write ONE WORD OR A NUMBER' });
+      else if (k === 'N:') items.push({ k: 'mc', ctx, ds: ctx.ds, q: p[0], right: p[1], wrong: ctx.ds.filter(x => x !== p[1]), why: p[2], tag: 'Choose the correct match' });
       else if (k === '2:') items.push({ k: 'hai', ctx, q: p[0], two: p.slice(1, 3), right: p[1] + ' và ' + p[2], wrong: p.slice(3, -1), why: p.at(-1) });
-      else if (k === 'Y:') items.push({ k: 'type', ctx, q: p[0], any: p[1].split('/'), right: p[1].split('/')[0], why: p[2], tag: 'Trả lời tối đa hai từ hoặc số, lấy từ trong bài' });
+      else if (k === 'Y:') items.push({ k: 'type', ctx, q: p[0], any: p[1].split('/'), right: p[1].split('/')[0], why: p[2], tag: 'Write NO MORE THAN TWO WORDS OR A NUMBER from the text' });
       else if (k === 'S:') ctx = null, items.push({ k: 'mau', q: p[0], model: p[1], vi: p[2] });
       else if (k === 'K:') ctx = null, items.push({ k: 'viet', cue: true, q: p[0], points: p.slice(1, -1), model: p.at(-1) });
       else if (k === 'W:') items.push({ k: 'viet', ctx, q: p[0], points: p.slice(1, -2), model: p.at(-2), min: +p.at(-1) });

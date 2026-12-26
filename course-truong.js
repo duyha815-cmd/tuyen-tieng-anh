@@ -13,24 +13,24 @@ const TRUONG_TEXT = `
 ⚽ This is a ___.|ball|kite|car|Quả bóng là ball.
 🚗 It is a ___.|car|bus|bike|Ô tô là car.
 ☀️ I can see the ___.|sun|moon|star|Mặt trời là sun.
-Màu 🔴 là màu gì?|red|blue|green|Red là màu đỏ.
-Màu 🔵 là màu gì?|blue|yellow|red|Blue là màu xanh dương.
-Màu 🟡 là màu gì?|yellow|black|pink|Yellow là màu vàng.
+What colour is this? 🔴|red|blue|green|Red là màu đỏ.
+What colour is this? 🔵|blue|yellow|red|Blue là màu xanh dương.
+What colour is this? 🟡|yellow|black|pink|Yellow là màu vàng.
 ⭐⭐⭐ How many stars?|three|two|four|Có 3 ngôi sao: three.
 🍌🍌🍌🍌🍌 How many bananas?|five|four|six|Có 5 quả chuối: five.
 🐥 How many chicks?|one|two|three|Có 1 chú gà con: one.
-Con gặp bạn, con nói gì?|Hello!|Goodbye!|Thank you!|Chào khi gặp nhau: Hello.
-Con ra về, con nói gì?|Goodbye!|Hello!|Sorry!|Chào tạm biệt: Goodbye.
-Bạn cho con kẹo, con nói gì?|Thank you!|Sorry!|Hello!|Nhận quà thì cảm ơn: Thank you.
+You meet a friend. You say: ___|Hello!|Goodbye!|Thank you!|Chào khi gặp nhau: Hello.
+You go home. You say: ___|Goodbye!|Hello!|Sorry!|Chào tạm biệt: Goodbye.
+A friend gives you a sweet. 🍬 You say: ___|Thank you!|Sorry!|Hello!|Nhận quà thì cảm ơn: Thank you.
 What's your name?|I'm Nam.|I'm six.|It's red.|Hỏi tên thì trả lời tên.
 How old are you?|I'm six.|I'm Lan.|I'm fine.|How old hỏi tuổi.
-👩 "Mẹ" là từ nào?|mother|father|sister|Mother là mẹ.
-👨 "Bố" là từ nào?|father|brother|mother|Father là bố.
+👩 She is my ___.|mother|father|sister|Mother là mẹ.
+👨 He is my ___.|father|brother|mother|Father là bố.
 👁️👁️ These are my ___.|eyes|ears|hands|Đôi mắt là eyes.
 👃 This is my ___.|nose|mouth|foot|Cái mũi là nose.
 ✋ This is my ___.|hand|head|leg|Bàn tay là hand.
-Từ nào bắt đầu bằng chữ B?|ball|cat|dog|Ball bắt đầu bằng B.
-Từ nào bắt đầu bằng chữ M?|milk|egg|hat|Milk bắt đầu bằng M.
+Which word starts with B?|ball|cat|dog|Ball bắt đầu bằng B.
+Which word starts with M?|milk|egg|hat|Milk bắt đầu bằng M.
 🥛 I like ___.|milk|rice|cake|Cốc sữa là milk.
 🌸 It is a ___.|flower|tree|leaf|Bông hoa là flower.
 #2|Lớp 2|15|20
@@ -48,8 +48,8 @@ Từ nào bắt đầu bằng chữ M?|milk|egg|hat|Milk bắt đầu bằng M.
 🥛 The milk is ___ the glass.|in|on|under|Sữa ở trong cốc: in.
 🧢 My hat is ___ my head.|on|under|in|Mũ đội ở trên đầu: on.
 Seven and one is ___.|eight|nine|six|7 + 1 = 8.
-Số 15 là từ nào?|fifteen|five|fifty|15 là fifteen, 50 là fifty.
-Số 12 là từ nào?|twelve|twenty|two|12 là twelve.
+Which word is 15?|fifteen|five|fifty|15 là fifteen, 50 là fifty.
+Which word is 12?|twelve|twenty|two|12 là twelve.
 What colour is a 🍋?|yellow|purple|blue|Quả chanh vàng: yellow.
 What colour is the 🌿?|green|red|white|Lá cây màu xanh lá: green.
 How many legs does a dog have?|four|two|six|Con chó có 4 chân.
@@ -59,11 +59,11 @@ Is this your pen?|Yes, it is.|Yes, I am.|Yes, they are.|Is this thì đáp it is
 Do you like fish?|Yes, I do.|Yes, I am.|Yes, it is.|Do you thì đáp I do.
 I have two ___.|cats|cat|a cat|Có hai con thì thêm s: cats.
 This is ___ orange.|an|a|two|Orange bắt đầu bằng nguyên âm nên dùng an.
-She is my grandmother. "Grandmother" là ai?|bà|mẹ|chị|Grandmother là bà.
-Từ nào KHÔNG cùng nhóm?|table|dog|cat|bird|Table là cái bàn, còn lại là con vật.
-Từ nào KHÔNG cùng nhóm?|apple|red|blue|green|Apple là quả táo, còn lại là màu sắc.
-Cô giáo bảo "Stand up!", con làm gì?|đứng lên|ngồi xuống|mở sách|Stand up là đứng lên.
-Cô giáo bảo "Open your book!", con làm gì?|mở sách|đóng sách|đứng lên|Open là mở.
+Your father's mother is your ___.|grandmother|sister|aunt|Grandmother là bà.
+Which word is different?|table|dog|cat|bird|Table là cái bàn, còn lại là con vật.
+Which word is different?|apple|red|blue|green|Apple là quả táo, còn lại là màu sắc.
+🧍 Which one matches the picture?|Stand up!|Sit down!|Open your book!|Stand up là đứng lên.
+📖 Which one matches the picture?|Open your book!|Close your book!|Stand up!|Open là mở.
 #3|Lớp 3|25|20
 Hello, Mai. How are you?|I'm fine, thank you.|I'm eight years old.|I'm Mai.|How are you hỏi sức khỏe.
 What's this? 🖍️|It's a crayon.|They're crayons.|I'm a crayon.|Một đồ vật thì dùng It's.
@@ -83,13 +83,13 @@ Would you like some juice?|Yes, please.|Yes, I am.|You're welcome.|Được mờ
 What are you doing? I'm ___ a picture.|drawing|draw|draws|Đang làm: be + động từ thêm ing.
 My father can ___ well.|cook|cooks|cooking|Sau can động từ giữ nguyên.
 The living room is big. The kitchen is small. The living room is ___ than the kitchen.|bigger|big|the big|So sánh hơn thêm er: bigger than.
-Từ nào KHÔNG cùng nhóm?|happy|pen|ruler|book|Happy là vui, còn lại là đồ dùng học tập.
-Từ nào KHÔNG cùng nhóm?|kitchen|mother|father|brother|Kitchen là phòng bếp, còn lại là người trong nhà.
-Từ nào viết đúng?|library|libary|liberry|Thư viện viết là library.
-Sắp xếp: is / my / This / school|This is my school.|This my is school.|My this is school.|Thứ tự: This is + my school.
-Sắp xếp: do / like / you / What|What do you like?|What you do like?|Do what you like?|Từ hỏi + do + chủ ngữ + động từ.
+Which word is different?|happy|pen|ruler|book|Happy là vui, còn lại là đồ dùng học tập.
+Which word is different?|kitchen|mother|father|brother|Kitchen là phòng bếp, còn lại là người trong nhà.
+Which word is spelled correctly?|library|libary|liberry|Thư viện viết là library.
+Put the words in order: is / my / This / school|This is my school.|This my is school.|My this is school.|Thứ tự: This is + my school.
+Put the words in order: do / like / you / What|What do you like?|What you do like?|Do what you like?|Từ hỏi + do + chủ ngữ + động từ.
 A lion is an animal. A rose is a ___.|flower|fruit|toy|Rose là hoa hồng.
-=Đọc đoạn văn rồi trả lời.
+=Read the text and answer the questions.
 p:My name is Tom. I am eight years old. I have a small dog. Its name is Lucky. Lucky is black and white. We play in the garden every day.
 How old is Tom?|Eight.|Nine.|Seven.|Bài viết: I am eight years old.
 What pet does Tom have?|A dog.|A cat.|A bird.|Bài viết: I have a small dog.
@@ -117,13 +117,13 @@ My sister is ___ than me.|taller|tall|tallest|So sánh hơn: taller than.
 What subject do you like? I like ___ because I love numbers.|maths|art|music|Yêu con số thì thích toán.
 Let's ___ to the bookshop.|go|goes|going|Let's + động từ nguyên mẫu.
 Why do you want to go to the bakery? Because I want to buy some ___.|bread|medicine|stamps|Bakery là tiệm bánh.
-Từ nào KHÔNG cùng nhóm?|farmer|Monday|Friday|Sunday|Farmer là nông dân, còn lại là thứ trong tuần.
-Từ nào KHÔNG cùng nhóm?|swimming pool|noodles|chicken|beef|Swimming pool là hồ bơi, còn lại là món ăn.
+Which word is different?|farmer|Monday|Friday|Sunday|Farmer là nông dân, còn lại là thứ trong tuần.
+Which word is different?|swimming pool|noodles|chicken|beef|Swimming pool là hồ bơi, còn lại là món ăn.
 What's the weather like?|It's hot and windy.|I like summer.|It's Monday.|Weather like hỏi thời tiết.
 ⬅️ Turn ___ at the corner.|left|right|on|Rẽ trái là turn left.
 Would you like to come to my party?|Yes, I'd love to.|Yes, I like.|Yes, I would like to come from.|Nhận lời mời: Yes, I'd love to.
 There ___ a park near my house.|is|are|have|A park là số ít nên There is.
-=Đọc đoạn văn rồi trả lời.
+=Read the text and answer the questions.
 p:Linda is from Australia. She is a pupil at Green Primary School. She gets up at half past six and has breakfast at seven. She goes to school by bike. In the afternoon, she plays badminton with her friends. In the evening, she helps her mother cook dinner.
 Where is Linda from?|Australia.|America.|England.|Câu đầu: from Australia.
 What time does she get up?|6:30.|7:00.|6:00.|Half past six là 6 giờ 30.
@@ -153,11 +153,11 @@ How can I get to the zoo?|You can take a bus.|It's very big.|At eight o'clock.|H
 The pharmacy is ___ the bank and the post office.|between|next|opposite to|Ở giữa hai nơi: between.
 What are you reading? I'm reading a story ___ Tam and Cam.|about|with|at|Story about: truyện về.
 What's the main character like? She's ___.|kind|a dress|happy ending|What ... like hỏi tính cách.
-Từ nào KHÔNG cùng nhóm?|fever|doctor|nurse|teacher|Fever là sốt, còn lại là nghề nghiệp.
-Từ nào có phần gạch chân đọc khác?|h[ea]d|t[ea]ch|s[ea]t|r[ea]d a book now|Head đọc /ɛ/, còn lại đọc /iː/.
-Sắp xếp: did / How / you / there / get|How did you get there?|How you did get there?|Did how you get there?|Từ hỏi + did + chủ ngữ + động từ.
+Which word is different?|fever|doctor|nurse|teacher|Fever là sốt, còn lại là nghề nghiệp.
+Which underlined part is pronounced differently?|h[ea]d|t[ea]ch|s[ea]t|r[ea]d a book now|Head đọc /ɛ/, còn lại đọc /iː/.
+Put the words in order: did / How / you / there / get|How did you get there?|How you did get there?|Did how you get there?|Từ hỏi + did + chủ ngữ + động từ.
 We went to Phu Quoc ___ plane.|by|on|with|Phương tiện: by plane.
-=Đọc đoạn văn rồi trả lời.
+=Read the text and answer the questions.
 p:Last month, Minh's class went on a trip to Ba Vi National Park. They went by coach and arrived at nine in the morning. First, they walked in the forest and took photos. Then they had a picnic near a lake. In the afternoon, it rained, so they played games inside. Everyone was tired but happy.
 How did the class get there?|By coach.|By train.|By plane.|Bài viết: They went by coach.
 What did they do first?|They walked in the forest.|They had a picnic.|They played games.|First, they walked in the forest.
@@ -167,9 +167,9 @@ How did everyone feel?|Tired but happy.|Sad and tired.|Bored.|Câu cuối của 
 A: Let's go for a picnic on Sunday. B: ___|Great idea!|You're welcome.|I'm sorry to hear that.|Đồng ý lời rủ: Great idea.
 A: I've got a bad cold. B: ___|I'm sorry to hear that.|Congratulations!|Yes, please.|Nghe tin không vui thì chia sẻ.
 #6|Lớp 6|35|20
-Từ nào có phần gạch chân đọc khác?|h[o]me|br[o]ther|m[o]nth|c[o]me|Home đọc /oʊ/, còn lại đọc /ʌ/.
-Từ nào có đuôi s đọc khác?|book[s]|pen[s]|room[s]|chair[s]|Books đọc /s/, còn lại đọc /z/.
-Từ nào có trọng âm khác?|computer|library|classroom|pencil|Computer nhấn âm 2, còn lại nhấn âm 1.
+Which underlined part is pronounced differently?|h[o]me|br[o]ther|m[o]nth|c[o]me|Home đọc /oʊ/, còn lại đọc /ʌ/.
+Which final -s is pronounced differently?|book[s]|pen[s]|room[s]|chair[s]|Books đọc /s/, còn lại đọc /z/.
+Which word has a different stress pattern?|computer|library|classroom|pencil|Computer nhấn âm 2, còn lại nhấn âm 1.
 Listen! Someone ___ the piano.|is playing|plays|play|played|Listen! báo việc đang diễn ra.
 My brother usually ___ his homework after dinner.|does|do|is doing|did|Usually dùng hiện tại đơn, he đi với does.
 There ___ any milk in the fridge.|isn't|aren't|doesn't|don't|Milk không đếm được nên isn't.
@@ -191,7 +191,7 @@ If we recycle more paper, we ___ more trees.|will save|save will|saved|are savin
 In the future, robots ___ be able to do the housework.|will|are|do|did|Dự đoán tương lai: will.
 A: What about going to the cinema tonight? B: ___|That sounds great.|I went there.|Yes, it was.|No, it isn't.|Đáp lời rủ rê.
 A: Congratulations on winning the race! B: ___|Thank you.|Never mind.|Not at all, I lost.|You too.|Đáp lời chúc mừng: Thank you.
-=Đọc đoạn văn rồi trả lời.
+=Read the text and answer the questions.
 p:My school is in the centre of the town. It has a large playground and more than thirty classrooms. We go to school five days a week, from Monday to Friday. My favourite place is the library because it is quiet and has a lot of interesting books. On Wednesday afternoons, I join the English club. We play word games, sing songs and talk about films. I think the club helps me speak English better.
 Where is the school?|In the town centre.|In the countryside.|Near the beach.|Next to a cinema.|Câu đầu: in the centre of the town.
 How many days a week do students go to school?|Five.|Six.|Four.|Seven.|Bài viết: five days a week.
@@ -199,11 +199,11 @@ Why does the writer like the library?|It is quiet and has interesting books.|It 
 When does the English club meet?|On Wednesday afternoons.|On Monday mornings.|At weekends.|Every day.|Bài viết: On Wednesday afternoons.
 What does the club help the writer do?|Speak English better.|Read faster.|Make films.|Sing well.|Câu cuối của đoạn.
 -
-Viết lại: No one in my class is taller than Nam.|Nam is the tallest in my class.|Nam is taller than me only.|Nam is as tall as my class.|Nam is not the tallest in my class.|Không ai cao hơn Nam tức Nam cao nhất.
+Choose the sentence closest in meaning: No one in my class is taller than Nam.|Nam is the tallest in my class.|Nam is taller than me only.|Nam is as tall as my class.|Nam is not the tallest in my class.|Không ai cao hơn Nam tức Nam cao nhất.
 #7|Lớp 7|35|20
-Từ nào có đuôi ed đọc khác?|want[ed]|watch[ed]|help[ed]|wash[ed]|Wanted đọc /ɪd/, còn lại đọc /t/.
-Từ nào có phần gạch chân đọc khác?|c[a]ke|c[a]t|h[a]nd|b[a]d|Cake đọc /eɪ/, còn lại đọc /æ/.
-Từ nào có trọng âm khác?|collect|hobby|garden|healthy|Collect nhấn âm 2, còn lại nhấn âm 1.
+Which final -ed is pronounced differently?|want[ed]|watch[ed]|help[ed]|wash[ed]|Wanted đọc /ɪd/, còn lại đọc /t/.
+Which underlined part is pronounced differently?|c[a]ke|c[a]t|h[a]nd|b[a]d|Cake đọc /eɪ/, còn lại đọc /æ/.
+Which word has a different stress pattern?|collect|hobby|garden|healthy|Collect nhấn âm 2, còn lại nhấn âm 1.
 My sister enjoys ___ dolls. She has over fifty of them.|collecting|collect|to collecting|collects|Enjoy + V-ing.
 He hates ___ early on cold mornings.|getting up|get up|got up|gets up|Hate + V-ing.
 Eat more vegetables, ___ you will feel healthier.|and|but|or|so that|Mệnh lệnh + and + kết quả tốt.
@@ -225,7 +225,7 @@ At this time next week, we ___ on the beach.|will be lying|will lie|lie|are lyin
 This bike isn't hers. It's ___.|mine|my|me|I|Đại từ sở hữu thay cho my bike: mine.
 A: Would you mind closing the door? B: ___|Not at all.|Yes, I would.|You're welcome.|Yes, please do.|Đồng ý với Would you mind: Not at all.
 A: I think cycling is good for our health. B: ___|I agree with you.|It's kind of you.|Good luck.|Never mind.|Đồng tình với ý kiến.
-=Đọc đoạn văn rồi trả lời.
+=Read the text and answer the questions.
 p:Last summer, a group of students from my school started a project called Green Saturday. Every Saturday morning, they meet at the school gate and pick up litter in the streets nearby. At first, there were only eight volunteers, but now more than sixty people take part, including parents and shop owners. The group also collects plastic bottles and sells them. They use the money to buy books for children in mountainous areas. "We are tired after each morning," says Hoa, the leader, "but when we see clean streets, we feel proud."
 What do the volunteers do every Saturday morning?|Pick up litter.|Sell books.|Teach children.|Plant trees.|Câu 2: pick up litter in the streets nearby.
 How many people take part now?|More than sixty.|Eight.|Exactly sixty.|About sixteen.|Now more than sixty people take part.
@@ -233,11 +233,11 @@ What do they use the money for?|To buy books for children.|To buy plastic bottle
 How does Hoa feel when she sees clean streets?|Proud.|Bored.|Angry.|Worried.|Câu cuối: we feel proud.
 The word "litter" in the text is closest in meaning to ___.|rubbish|leaves|flowers|letters|Litter là rác, giống rubbish.
 -
-Viết lại: It is not good to eat too much fast food.|You shouldn't eat too much fast food.|You should eat too much fast food.|You mustn't stop eating fast food.|You don't eat fast food.|Khuyên không nên: shouldn't.
+Choose the sentence closest in meaning: It is not good to eat too much fast food.|You shouldn't eat too much fast food.|You should eat too much fast food.|You mustn't stop eating fast food.|You don't eat fast food.|Khuyên không nên: shouldn't.
 #8|Lớp 8|35|20
-Từ nào có phần gạch chân đọc khác?|h[ou]r|c[ou]ntry|y[ou]ng|t[ou]ch|Hour đọc /aʊ/, còn lại đọc /ʌ/.
-Từ nào có trọng âm khác?|disappear|festival|traffic|craftsman|Disappear nhấn âm 3, còn lại nhấn âm 1.
-Từ nào có trọng âm khác?|tradition|countryside|leisure|custom|Tradition nhấn âm 2, còn lại nhấn âm 1.
+Which underlined part is pronounced differently?|h[ou]r|c[ou]ntry|y[ou]ng|t[ou]ch|Hour đọc /aʊ/, còn lại đọc /ʌ/.
+Which word has a different stress pattern?|disappear|festival|traffic|craftsman|Disappear nhấn âm 3, còn lại nhấn âm 1.
+Which word has a different stress pattern?|tradition|countryside|leisure|custom|Tradition nhấn âm 2, còn lại nhấn âm 1.
 My cousin is keen ___ doing puzzles in her free time.|on|in|of|at|Keen on: thích.
 I fancy ___ a walk by the river this evening.|taking|take|to take|took|Fancy + V-ing.
 Life in the countryside is ___ than life in the city.|more peaceful|peacefuler|most peaceful|the more peaceful|Tính từ dài: more peaceful than.
@@ -258,8 +258,8 @@ Lan said she ___ a science club the following week.|would join|will join|joins|h
 The boys made the kite ___, without any help.|themselves|theirselves|them|himself|Đại từ phản thân của the boys: themselves.
 A: Can I try this shirt on, please? B: ___|Sure. The fitting room is over there.|No, I can't.|I'm just looking.|It costs a lot.|Nhân viên chỉ phòng thử đồ.
 A: I'm afraid I've broken your cup. B: ___|Don't worry about it.|Well done.|Yes, please.|The same to you.|Đáp lời xin lỗi.
-Tìm lỗi sai: He (A) [suggested] (B) [to go] (C) [camping] (D) [at] the weekend.|B|A|C|D|Suggest + V-ing: suggested going.
-=Đọc đoạn văn rồi trả lời.
+Find the mistake: He (A) [suggested] (B) [to go] (C) [camping] (D) [at] the weekend.|B|A|C|D|Suggest + V-ing: suggested going.
+=Read the text and answer the questions.
 p:When a strong earthquake happens, knowing what to do can save your life. If you are indoors, stay there. Drop to the floor, get under a strong table and hold on until the shaking stops. Keep away from windows, because broken glass is dangerous. Never use the lift. If you are outside, move to an open area far from buildings, trees and power lines. After the shaking stops, check whether anyone near you is hurt and listen to the radio for news. Families should also prepare an emergency kit with water, food, a torch and medicine.
 What should you do if you are indoors?|Get under a strong table.|Run outside quickly.|Stand near a window.|Take the lift.|Bài viết: get under a strong table and hold on.
 Why should you keep away from windows?|Broken glass can hurt you.|You may fall out.|It is cold there.|People can see you.|Because broken glass is dangerous.
@@ -267,10 +267,10 @@ Where should you go if you are outside?|To an open area.|Under a tree.|Into a bu
 Which of these is NOT mentioned in the emergency kit?|A blanket.|Water.|A torch.|Medicine.|Bài chỉ nêu water, food, torch, medicine.
 What is the best title for the text?|Staying Safe in an Earthquake|Why Earthquakes Happen|The Strongest Earthquake|How to Build Safe Houses|Cả bài hướng dẫn cách giữ an toàn.
 -
-Viết lại: "I am reading a novel now," he said.|He said he was reading a novel then.|He said he is reading a novel now.|He said he had read a novel then.|He said I was reading a novel now.|Lùi thì: am reading thành was reading; now thành then.
+Choose the sentence closest in meaning: "I am reading a novel now," he said.|He said he was reading a novel then.|He said he is reading a novel now.|He said he had read a novel then.|He said I was reading a novel now.|Lùi thì: am reading thành was reading; now thành then.
 #9|Lớp 9|40|20
-Từ nào có phần gạch chân đọc khác?|[ch]emist|[ch]ange|[ch]oose|tea[ch]|Chemist đọc /k/, còn lại đọc /tʃ/.
-Từ nào có trọng âm khác?|community|artisan|heritage|Internet|Community nhấn âm 2, còn lại nhấn âm 1.
+Which underlined part is pronounced differently?|[ch]emist|[ch]ange|[ch]oose|tea[ch]|Chemist đọc /k/, còn lại đọc /tʃ/.
+Which word has a different stress pattern?|community|artisan|heritage|Internet|Community nhấn âm 2, còn lại nhấn âm 1.
 The firefighters arrived quickly and put ___ the fire.|out|off|on|up|Put out: dập tắt.
 My grandparents' village is well known ___ its lacquerware.|for|with|about|of|Known for: nổi tiếng vì.
 I don't know ___ to ask for help in this new city.|who|which|whose|what|Hỏi ai: who to ask.
@@ -291,9 +291,9 @@ We decided ___ the trip because of the storm.|to cancel|cancelling|cancel|cancel
 Tourists should be ___ of pickpockets in crowded places.|aware|careful with|awareness|aware at|Be aware of.
 Look at those clouds! It ___ rain.|is going to|will be|goes to|would|Dự đoán có dấu hiệu: be going to.
 A: Shall we take a taxi? B: ___|I'd rather walk. It's not far.|Yes, I shall be a taxi.|No, I didn't.|You're right, I took it.|Đáp lời đề nghị, đưa ý khác.
-Từ trái nghĩa với "ancient":|modern|old|historic|traditional|Ancient là cổ xưa, trái với modern.
-Tìm lỗi sai: (A) [Despite] he was tired, he (B) [stayed] (C) [up late] to (D) [finish] the report.|A|B|C|D|Despite + danh từ; trước mệnh đề phải dùng Although.
-=Đọc đoạn văn rồi trả lời.
+Choose the word OPPOSITE in meaning to "ancient":|modern|old|historic|traditional|Ancient là cổ xưa, trái với modern.
+Find the mistake: (A) [Despite] he was tired, he (B) [stayed] (C) [up late] to (D) [finish] the report.|A|B|C|D|Despite + danh từ; trước mệnh đề phải dùng Although.
+=Read the text and answer the questions.
 p:Learning a language with a phone app has become popular among teenagers. Apps are cheap, and learners can use them anywhere, even on a bus. Many apps also turn lessons into games, which keeps users interested. However, teachers warn that apps alone are not enough. Most of them focus on single words and short sentences, so learners get little practice in real conversation. Some users also stop after a few weeks because nobody checks their progress. The best way, experts say, is to use an app every day for vocabulary and to join a speaking club or talk with friends at least once a week.
 What is the passage mainly about?|The good and bad sides of language apps.|How to make a language app.|Why teenagers like games.|The history of language learning.|Bài nêu cả lợi ích và hạn chế.
 According to the passage, why do games help?|They keep users interested.|They teach grammar.|They are free.|They check progress.|Turn lessons into games, which keeps users interested.
@@ -301,10 +301,10 @@ What is a weakness of most apps?|They offer little practice in real conversation
 The word "them" in the passage refers to ___.|apps|teenagers|teachers|users|Learners can use them: them là apps.
 What do experts advise?|Combining an app with speaking practice.|Using an app once a week.|Stopping using apps.|Learning only long sentences.|Dùng app mỗi ngày và nói mỗi tuần.
 -
-Viết lại: It's a pity I can't speak French.|I wish I could speak French.|I wish I can speak French.|I wish I spoke not French.|I hope I could speak French.|Ước trái hiện tại: could.
+Choose the sentence closest in meaning: It's a pity I can't speak French.|I wish I could speak French.|I wish I can speak French.|I wish I spoke not French.|I hope I could speak French.|Ước trái hiện tại: could.
 #10|Lớp 10|40|20
-Từ nào có phần gạch chân đọc khác?|br[ea]dwinner|cl[ea]n|t[ea]m|r[ea]son|Bread đọc /ɛ/, còn lại đọc /iː/.
-Từ nào có trọng âm khác?|volunteer|benefit|family|household|Volunteer nhấn âm 3, còn lại nhấn âm 1.
+Which underlined part is pronounced differently?|br[ea]dwinner|cl[ea]n|t[ea]m|r[ea]son|Bread đọc /ɛ/, còn lại đọc /iː/.
+Which word has a different stress pattern?|volunteer|benefit|family|household|Volunteer nhấn âm 3, còn lại nhấn âm 1.
 In my family, my parents share the household ___ equally.|chores|works|jobs of|homeworks|Household chores: việc nhà.
 My mother is the ___; she earns most of the money.|breadwinner|homemaker|housekeeper|caretaker|Người kiếm tiền chính: breadwinner.
 We must cut down ___ plastic to reduce our carbon footprint.|on|off|in|of|Cut down on: cắt giảm.
@@ -322,12 +322,12 @@ If people used public transport more, there ___ less pollution.|would be|will be
 He told me that he ___ the museum the day before.|had visited|visits|has visited|would visit|Lùi về quá khứ hoàn thành.
 Ecotourism aims to ___ the environment while helping local people.|protect|damage|pollute|ignore|Du lịch sinh thái nhằm bảo vệ môi trường.
 This laptop is ___ more expensive than that one, but it is worth it.|much|very|more|too|Much nhấn mạnh so sánh hơn.
-Từ đồng nghĩa với "eliminate":|remove|create|allow|increase|Eliminate là loại bỏ.
-Từ trái nghĩa với "permanent":|temporary|lasting|stable|constant|Permanent lâu dài, trái với temporary.
+Choose the word CLOSEST in meaning to "eliminate":|remove|create|allow|increase|Eliminate là loại bỏ.
+Choose the word OPPOSITE in meaning to "permanent":|temporary|lasting|stable|constant|Permanent lâu dài, trái với temporary.
 A: Would you like me to carry that box for you? B: ___|That's very kind of you.|I don't like it.|Yes, you would.|It's a box.|Nhận lời giúp đỡ.
-Tìm lỗi sai: The (A) [number] of students (B) [are] (C) [increasing] (D) [every year].|B|A|C|D|The number of + danh từ số nhiều đi với động từ số ít: is.
-Viết lại: They will build a new hospital here next year.|A new hospital will be built here next year.|A new hospital will build here next year.|A new hospital is built here next year.|A new hospital will be building here next year.|Bị động tương lai: will be + phân từ.
-=Đọc đoạn văn rồi trả lời.
+Find the mistake: The (A) [number] of students (B) [are] (C) [increasing] (D) [every year].|B|A|C|D|The number of + danh từ số nhiều đi với động từ số ít: is.
+Choose the sentence closest in meaning: They will build a new hospital here next year.|A new hospital will be built here next year.|A new hospital will build here next year.|A new hospital is built here next year.|A new hospital will be building here next year.|Bị động tương lai: will be + phân từ.
+=Read the text and answer the questions.
 p:Many teenagers think that volunteering is only about giving, but it also gives something back. Tuan, a tenth grader, spends two afternoons a week at a centre for the elderly. He reads newspapers aloud, plays chess with the residents and fixes their phones. "At first I was too shy to start a conversation," he admits. "Now I can talk to anyone." Volunteering has also helped him manage his time, because he must finish his schoolwork before each visit. Researchers have found that teenagers who volunteer regularly tend to feel less lonely and more confident. The key word is "regularly": a single day of helping is welcome, but lasting friendships and skills need time.
 What is the main idea of the passage?|Volunteers also benefit from their work.|Old people need more phones.|Teenagers have too much schoolwork.|Volunteering takes too much time.|Câu đầu: it also gives something back.
 Which activity does Tuan NOT do at the centre?|Cook meals.|Read newspapers.|Play chess.|Fix phones.|Bài không nhắc tới nấu ăn.
@@ -336,8 +336,8 @@ The word "residents" is closest in meaning to ___.|people living there|visitors|
 What does the writer say about a single day of helping?|It is good but not enough for lasting results.|It is useless.|It is better than regular work.|It makes people lonely.|Is welcome, but lasting friendships and skills need time.
 -
 #11|Lớp 11|40|20
-Từ nào có đuôi ed đọc khác?|need[ed]|wash[ed]|cook[ed]|laugh[ed]|Needed đọc /ɪd/, còn lại đọc /t/.
-Từ nào có trọng âm khác?|communicate|population|generation|conversation|Communicate nhấn âm 2, còn lại nhấn âm 3.
+Which final -ed is pronounced differently?|need[ed]|wash[ed]|cook[ed]|laugh[ed]|Needed đọc /ɪd/, còn lại đọc /t/.
+Which word has a different stress pattern?|communicate|population|generation|conversation|Communicate nhấn âm 2, còn lại nhấn âm 3.
 To stay healthy, you should work ___ at least three times a week.|out|off|up|in|Work out: tập thể dục.
 Bacteria can be killed by antibiotics, ___ viruses cannot.|but|so|or|because|Hai ý đối lập: but.
 Parents should not ___ their children with others.|compare|comparing|compared|to compare|Should not + V nguyên mẫu.
@@ -356,12 +356,12 @@ He is the only student ___ the scholarship this year.|to win|winning of|who win|
 Old buildings should ___ for future generations.|be preserved|preserve|be preserving|have preserve|Bị động với modal.
 She can cook, ___ she can also bake well.|and|or|nor|because|Thêm ý cùng chiều: and.
 Young people are becoming more independent, ___ is a good sign.|which|that|what|who|Which thay cho cả mệnh đề trước.
-Từ đồng nghĩa với "crucial":|very important|difficult|harmful|unusual|Crucial là rất quan trọng.
-Từ trái nghĩa với "urban":|rural|modern|crowded|central|Urban thuộc thành thị, rural thuộc nông thôn.
+Choose the word CLOSEST in meaning to "crucial":|very important|difficult|harmful|unusual|Crucial là rất quan trọng.
+Choose the word OPPOSITE in meaning to "urban":|rural|modern|crowded|central|Urban thuộc thành thị, rural thuộc nông thôn.
 A: I've decided to take a gap year. B: ___|Really? What are you going to do?|Yes, you should have.|I didn't take it.|It was last year.|Tỏ ra quan tâm và hỏi thêm.
-Tìm lỗi sai: The students (A) [who] (B) [has] finished the test (C) [may] (D) [leave] the room.|B|A|C|D|Who thay cho students nên dùng have.
-Viết lại: "Why don't we join the cooking class?" said Mai.|Mai suggested joining the cooking class.|Mai asked why we joined the cooking class.|Mai refused to join the cooking class.|Mai told us not to join the cooking class.|Why don't we là lời gợi ý: suggest + V-ing.
-=Đọc đoạn văn rồi trả lời.
+Find the mistake: The students (A) [who] (B) [has] finished the test (C) [may] (D) [leave] the room.|B|A|C|D|Who thay cho students nên dùng have.
+Choose the sentence closest in meaning: "Why don't we join the cooking class?" said Mai.|Mai suggested joining the cooking class.|Mai asked why we joined the cooking class.|Mai refused to join the cooking class.|Mai told us not to join the cooking class.|Why don't we là lời gợi ý: suggest + V-ing.
+=Read the text and answer the questions.
 p:Leaving home for university is exciting, but it can be a shock. For the first time, students have to cook, manage money and look after their own health. Surveys show that many first-year students run out of money before the end of the month, usually because they do not record small daily expenses such as snacks and drinks. Counsellors recommend starting early. A teenager who plans a weekly budget, does the laundry and prepares simple meals at sixteen will find life at eighteen far easier. Parents can help by stepping back: giving advice when asked, but allowing their children to make mistakes and learn from them.
 What is the passage mainly about?|Preparing teenagers for independent life.|Choosing a good university.|Cooking healthy meals.|Earning money at university.|Cả bài nói về chuẩn bị sống tự lập.
 Why do many first-year students run out of money?|They don't keep track of small expenses.|Their parents stop helping.|They buy expensive books.|They eat in restaurants every day.|They do not record small daily expenses.
@@ -370,8 +370,8 @@ What does "them" at the end of the passage refer to?|mistakes|parents|children|m
 Which statement is TRUE?|Practising life skills early makes university life easier.|Parents should make all decisions.|Students should start budgeting at university.|Laundry is the hardest skill.|A teenager who plans ... will find life far easier.
 -
 #12|Lớp 12|40|20
-Từ nào có phần gạch chân đọc khác?|m[a]jor|c[a]reer|[a]bout|[a]gree|Major đọc /eɪ/, còn lại đọc /ə/.
-Từ nào có trọng âm khác?|environment|biography|graduation|philosophy|Graduation nhấn âm 3, còn lại nhấn âm 2.
+Which underlined part is pronounced differently?|m[a]jor|c[a]reer|[a]bout|[a]gree|Major đọc /eɪ/, còn lại đọc /ə/.
+Which word has a different stress pattern?|environment|biography|graduation|philosophy|Graduation nhấn âm 3, còn lại nhấn âm 2.
 She dropped ___ of college to start her own business.|out|off|down|away|Drop out of: bỏ học giữa chừng.
 He devoted his whole life to ___ wild animals.|protecting|protect|be protected|protected|Devote sth to + V-ing.
 By the end of next year, they ___ the new metro line.|will have completed|will complete|have completed|complete|By the end of + tương lai: tương lai hoàn thành.
@@ -389,13 +389,13 @@ She is said ___ three languages fluently.|to speak|speaking|speak|spoken|Be said
 Many species are ___ the verge of extinction.|on|in|at|under|On the verge of: bên bờ.
 He has made a great ___ to medical research.|contribution|contribute|contributor|contributing|Sau tính từ great cần danh từ chỉ việc: contribution.
 It's high time we ___ using single-use plastic.|stopped|stop|will stop|have stopped|It's high time + quá khứ đơn.
-Từ đồng nghĩa với "enhance":|improve|reduce|delay|hide|Enhance là nâng cao.
-Từ trái nghĩa với "reluctant":|willing|unhappy|careful|slow|Reluctant miễn cưỡng, trái với willing.
+Choose the word CLOSEST in meaning to "enhance":|improve|reduce|delay|hide|Enhance là nâng cao.
+Choose the word OPPOSITE in meaning to "reluctant":|willing|unhappy|careful|slow|Reluctant miễn cưỡng, trái với willing.
 A: Do you mind if I open the window? B: ___|No, go ahead.|Yes, I do it.|I opened it.|Not yet.|Không phiền: No, go ahead.
-Tìm lỗi sai: Lifelong learning (A) [helps] people (B) [adapting] to changes (C) [in] the (D) [job market].|B|A|C|D|Help sb + (to) V: adapt.
-Viết lại: He didn't bring a map, so he got lost.|If he had brought a map, he wouldn't have got lost.|If he brought a map, he wouldn't get lost.|If he didn't bring a map, he would get lost.|Unless he had brought a map, he wouldn't have got lost.|Trái quá khứ: điều kiện loại 3.
-Viết lại: The last time I saw her was in 2020.|I haven't seen her since 2020.|I didn't see her in 2020.|I have seen her since 2020.|I hadn't seen her for 2020.|Lần cuối gặp là 2020: haven't seen ... since.
-=Đọc đoạn văn rồi trả lời.
+Find the mistake: Lifelong learning (A) [helps] people (B) [adapting] to changes (C) [in] the (D) [job market].|B|A|C|D|Help sb + (to) V: adapt.
+Choose the sentence closest in meaning: He didn't bring a map, so he got lost.|If he had brought a map, he wouldn't have got lost.|If he brought a map, he wouldn't get lost.|If he didn't bring a map, he would get lost.|Unless he had brought a map, he wouldn't have got lost.|Trái quá khứ: điều kiện loại 3.
+Choose the sentence closest in meaning: The last time I saw her was in 2020.|I haven't seen her since 2020.|I didn't see her in 2020.|I have seen her since 2020.|I hadn't seen her for 2020.|Lần cuối gặp là 2020: haven't seen ... since.
+=Read the text and answer the questions.
 p:Not long ago, a degree was seen as the end of learning and the beginning of work. That line has now blurred. Because technology changes so quickly, skills learned at twenty may be outdated by thirty. Companies therefore value workers who keep learning, whether through evening classes, online courses or projects of their own. Lifelong learning is not only about careers, however. Studies suggest that older adults who take up a new language or instrument keep their memory sharper for longer. The greatest barrier is rarely ability; it is time. Successful learners tend to set small goals, such as fifteen minutes a day, rather than wait for a free weekend that never comes.
 What does "That line has now blurred" mean?|Learning and working are no longer clearly separate.|Degrees are no longer given.|People stop working earlier.|Work is harder to find.|Ranh giới giữa học và làm không còn rõ.
 Why do companies value workers who keep learning?|Skills quickly become outdated.|They ask for lower pay.|They have more degrees.|They work at weekends.|Skills learned at twenty may be outdated by thirty.
@@ -404,13 +404,13 @@ According to the passage, the greatest barrier to learning is ___.|lack of time|
 What would the writer most likely advise?|Study a little every day.|Wait until you have a free weekend.|Give up work to study.|Take one long course.|Small goals, such as fifteen minutes a day.
 -
 #V1|Vào lớp 10, đề 1|60|
-=Phát âm: chọn từ có phần gạch chân đọc khác.
-Chọn từ khác|w[a]ter|m[a]p|pl[a]n|h[a]bit|Water đọc /ɔː/, còn lại đọc /æ/.
-Chọn từ khác|visit[ed]|play[ed]|clean[ed]|open[ed]|Visited đọc /ɪd/, còn lại đọc /d/.
-=Trọng âm: chọn từ có trọng âm khác.
-Chọn từ khác|begin|happen|offer|listen|Begin nhấn âm 2, còn lại nhấn âm 1.
-Chọn từ khác|develop|celebrate|decorate|organize|Develop nhấn âm 2, còn lại nhấn âm 1.
-=Chọn từ hoặc cụm từ đúng để hoàn thành câu.
+=Pronunciation: choose the word whose underlined part is pronounced differently.
+Which word is different?|w[a]ter|m[a]p|pl[a]n|h[a]bit|Water đọc /ɔː/, còn lại đọc /æ/.
+Which word is different?|visit[ed]|play[ed]|clean[ed]|open[ed]|Visited đọc /ɪd/, còn lại đọc /d/.
+=Stress: choose the word with a different stress pattern.
+Which word is different?|begin|happen|offer|listen|Begin nhấn âm 2, còn lại nhấn âm 1.
+Which word is different?|develop|celebrate|decorate|organize|Develop nhấn âm 2, còn lại nhấn âm 1.
+=Choose the correct word or phrase to complete each sentence.
 My uncle has worked as a tour guide ___ ten years.|for|since|in|during|For + khoảng thời gian.
 We were having dinner when the lights ___ out.|went|go|were going|have gone|Việc ngắn xen vào dùng quá khứ đơn.
 Bat Trang is a craft village ___ people make beautiful pottery.|where|which|who|when|Chỉ nơi chốn: where.
@@ -423,25 +423,25 @@ We should use ___ plastic bags to protect the environment.|fewer|less|much|a lit
 My brother ___ the piano since he was six.|has played|plays|played|is playing|Since: hiện tại hoàn thành.
 The children were ___ about the trip to the zoo.|excited|exciting|excite|excitement|Người cảm thấy: excited.
 These days, many teenagers ___ on their phones for information.|rely|look|turn|put|Rely on: dựa vào.
-=Chọn câu đáp phù hợp.
+=Choose the most suitable response.
 A: Could you tell me the way to the post office? B: ___|Sure. Go straight and turn right.|Yes, I could.|It closes at five.|I sent a letter.|Chỉ đường cho người hỏi.
 A: I passed my driving test! B: ___|Well done!|Never mind.|What a pity!|Good luck!|Chúc mừng thành tích: Well done.
-=Chọn từ đồng nghĩa hoặc trái nghĩa với từ gạch chân.
-Đồng nghĩa: The view from the top was [amazing].|wonderful|boring|strange|ugly|Amazing là tuyệt vời.
-Đồng nghĩa: We need to [find out] when the train leaves.|discover|forget|hide|decide|Find out là tìm ra, tìm hiểu.
-Trái nghĩa: The instructions are very [simple].|complicated|easy|clear|short|Simple đơn giản, trái với complicated.
-Trái nghĩa: He is always [polite] to customers.|rude|kind|friendly|quiet|Polite lịch sự, trái với rude.
-=Tìm phần sai trong câu.
+=Choose the word CLOSEST or OPPOSITE in meaning to the underlined part.
+CLOSEST in meaning: The view from the top was [amazing].|wonderful|boring|strange|ugly|Amazing là tuyệt vời.
+CLOSEST in meaning: We need to [find out] when the train leaves.|discover|forget|hide|decide|Find out là tìm ra, tìm hiểu.
+OPPOSITE in meaning: The instructions are very [simple].|complicated|easy|clear|short|Simple đơn giản, trái với complicated.
+OPPOSITE in meaning: He is always [polite] to customers.|rude|kind|friendly|quiet|Polite lịch sự, trái với rude.
+=Find the underlined part that needs correction.
 (A) [Neither] Lan nor her sister (B) [like] (C) [eating] (D) [seafood].|B|A|C|D|Neither ... nor chia theo chủ ngữ gần: likes.
 I'm (A) [looking] forward (B) [to see] you (C) [at] the party (D) [on] Sunday.|B|A|C|D|Look forward to + V-ing: to seeing.
-=Đọc đoạn văn và chọn từ đúng cho mỗi chỗ trống.
+=Read the passage and choose the correct word for each blank.
 p:Night markets are popular in many Vietnamese cities. They usually open (1) ___ six in the evening and close around midnight. Visitors can buy clothes, souvenirs and, most importantly, street food. Many people come not only to shop (2) ___ to enjoy the lively atmosphere. If you visit a night market, you should (3) ___ care of your bag, because the streets are often crowded. It is also a good idea to ask the price before you order. Sellers are friendly, and many of them can speak a (4) ___ English.
-Chỗ trống (1)|at|in|on|for|Giờ cụ thể dùng at.
-Chỗ trống (2)|but also|and too|or else|so that|Not only ... but also.
-Chỗ trống (3)|take|make|do|give|Take care of.
-Chỗ trống (4)|little|few|lot|many|A little + danh từ không đếm được.
+Blank (1)|at|in|on|for|Giờ cụ thể dùng at.
+Blank (2)|but also|and too|or else|so that|Not only ... but also.
+Blank (3)|take|make|do|give|Take care of.
+Blank (4)|little|few|lot|many|A little + danh từ không đếm được.
 -
-=Đọc đoạn văn và trả lời câu hỏi.
+=Read the passage and answer the questions.
 p:Every spring, a small village in Quang Nam holds a kite competition. It began in 1998, when a teacher wanted his pupils to spend less time watching television. Only twelve children joined that first year. Today teams come from five provinces, and some of the kites are longer than a bus. Each team must design and build its own kite using bamboo and paper; plastic is not allowed. Judges give points for beauty, for the time the kite stays in the air and for teamwork. Last year's winners were four sisters, who spent two months on a dragon kite. They gave their prize money to the village school to buy new books.
 Why did the teacher start the competition?|To get pupils away from the television.|To earn money for the school.|To sell bamboo kites.|To teach history.|Wanted his pupils to spend less time watching television.
 What is NOT allowed in making a kite?|Plastic.|Bamboo.|Paper.|Teamwork.|Plastic is not allowed.
@@ -449,22 +449,22 @@ Which of these do the judges NOT consider?|The price of the kite.|Its beauty.|It
 The word "They" in the last sentence refers to ___.|the four sisters|the judges|the pupils|the kites|Người thắng là bốn chị em.
 What did the winners do with their prize?|They gave it to the school.|They bought a bus.|They built a new kite.|They went on a trip.|Gave their prize money to the village school.
 What is the passage mainly about?|A village kite competition.|How to make a dragon.|Television in the past.|A school in the city.|Cả bài kể về cuộc thi diều.
-=Chọn câu cùng nghĩa với câu đã cho.
+=Choose the sentence closest in meaning to the given one.
 "I will call you tonight," Nam said to me.|Nam told me he would call me that night.|Nam told me he will call me tonight.|Nam said me he would call that night.|Nam asked me to call him that night.|Will thành would, tonight thành that night.
 This is the first time I have eaten sushi.|I have never eaten sushi before.|I ate sushi the first time.|I have eaten sushi once before.|I didn't eat sushi before then.|Lần đầu tiên nghĩa là trước đó chưa từng.
 People speak English all over the world.|English is spoken all over the world.|English was spoken all over the world.|English is speaking all over the world.|English has spoken all over the world.|Bị động hiện tại đơn.
 She is too young to drive a car.|She isn't old enough to drive a car.|She is old enough to drive a car.|She is so young that she can drive a car.|She isn't young enough to drive a car.|Too young = not old enough.
-=Chọn câu nối đúng nhất từ hai câu đã cho.
+=Choose the sentence that best combines the two given ones.
 Mai was ill. She went to school.|Although Mai was ill, she went to school.|Because Mai was ill, she went to school.|Mai was ill, so she went to school.|Mai was ill if she went to school.|Hai ý trái ngược: although.
 I met a man. He lives in Canada.|I met a man who lives in Canada.|I met a man which lives in Canada.|I met a man he lives in Canada.|I met a man whose lives in Canada.|Người, làm chủ ngữ: who.
 #V2|Vào lớp 10, đề 2|60|
-=Phát âm: chọn từ có phần gạch chân đọc khác.
-Chọn từ khác|mou[th]|wea[th]er|fa[th]er|toge[th]er|Mouth đọc /θ/, còn lại đọc /ð/.
-Chọn từ khác|watch[es]|lik[es]|hop[es]|writ[es]|Watches đọc /ɪz/, còn lại đọc /s/.
-=Trọng âm: chọn từ có trọng âm khác.
-Chọn từ khác|relax|modern|local|famous|Relax nhấn âm 2, còn lại nhấn âm 1.
-Chọn từ khác|environment|agriculture|necessary|television|Environment nhấn âm 2, còn lại nhấn âm 1.
-=Chọn từ hoặc cụm từ đúng để hoàn thành câu.
+=Pronunciation: choose the word whose underlined part is pronounced differently.
+Which word is different?|mou[th]|wea[th]er|fa[th]er|toge[th]er|Mouth đọc /θ/, còn lại đọc /ð/.
+Which word is different?|watch[es]|lik[es]|hop[es]|writ[es]|Watches đọc /ɪz/, còn lại đọc /s/.
+=Stress: choose the word with a different stress pattern.
+Which word is different?|relax|modern|local|famous|Relax nhấn âm 2, còn lại nhấn âm 1.
+Which word is different?|environment|agriculture|necessary|television|Environment nhấn âm 2, còn lại nhấn âm 1.
+=Choose the correct word or phrase to complete each sentence.
 I wish my father ___ so hard. He looks tired.|didn't work|doesn't work|won't work|hasn't worked|Ước trái hiện tại: quá khứ đơn.
 The book ___ I borrowed from Lan is very funny.|which|who|whose|where|Thay cho vật: which.
 You can improve your English by ___ to podcasts.|listening|listen|to listen|listened|By + V-ing.
@@ -477,25 +477,25 @@ She made me ___ the whole story again.|tell|to tell|telling|told|Make sb + V ngu
 He drives ___ than his brother.|more carefully|more careful|most carefully|carefully|So sánh trạng từ.
 Many old houses in the town ___ into cafes recently.|have been turned|have turned|were turning|are turned|Recently + bị động: have been turned.
 There is ___ university near my house.|a|an|the one|some|University phát âm bắt đầu bằng /j/ nên dùng a.
-=Chọn câu đáp phù hợp.
+=Choose the most suitable response.
 A: Do you fancy going swimming this afternoon? B: ___|I'd love to, but I have a lesson.|I went swimming.|Yes, it was fun.|You're welcome.|Từ chối lịch sự lời rủ.
 A: Your English is really good. B: ___|Thanks. I practise every day.|No problem.|I'm sorry.|So do you.|Đáp lời khen.
-=Chọn từ đồng nghĩa hoặc trái nghĩa với từ gạch chân.
-Đồng nghĩa: The meeting was [put off] because of the storm.|delayed|started|finished|arranged|Put off là hoãn.
-Đồng nghĩa: It is [essential] to drink enough water.|necessary|possible|unusual|expensive|Essential là cần thiết.
-Trái nghĩa: The museum's entrance is [free].|paid|cheap|open|closed|Free miễn phí, trái với phải trả tiền.
-Trái nghĩa: Prices have [increased] this year.|fallen|risen|changed|stayed|Tăng, trái với giảm.
-=Tìm phần sai trong câu.
+=Choose the word CLOSEST or OPPOSITE in meaning to the underlined part.
+CLOSEST in meaning: The meeting was [put off] because of the storm.|delayed|started|finished|arranged|Put off là hoãn.
+CLOSEST in meaning: It is [essential] to drink enough water.|necessary|possible|unusual|expensive|Essential là cần thiết.
+OPPOSITE in meaning: The museum's entrance is [free].|paid|cheap|open|closed|Free miễn phí, trái với phải trả tiền.
+OPPOSITE in meaning: Prices have [increased] this year.|fallen|risen|changed|stayed|Tăng, trái với giảm.
+=Find the underlined part that needs correction.
 My friend (A) [asked] me (B) [where] (C) [did I buy] that (D) [lovely] hat.|C|A|B|D|Câu hỏi tường thuật không đảo ngữ: where I had bought.
 There (A) [are] too (B) [much] cars (C) [on] the roads (D) [nowadays].|B|A|C|D|Cars đếm được: too many.
-=Đọc đoạn văn và chọn từ đúng cho mỗi chỗ trống.
+=Read the passage and choose the correct word for each blank.
 p:Sleep is as important (1) ___ food for teenagers. Doctors say that people your age need eight to ten hours a night, but many get only six. One reason is the phone. The light from the screen makes the brain think it is still daytime, (2) ___ it becomes harder to fall asleep. Try to (3) ___ your phone in another room at least thirty minutes before bed. Reading a book or taking a warm shower can also help you (4) ___.
-Chỗ trống (1)|as|than|like|so|So sánh ngang bằng: as important as.
-Chỗ trống (2)|so|although|because|unless|Nêu kết quả: so.
-Chỗ trống (3)|leave|leaving|left|leaves|Try to + V nguyên mẫu.
-Chỗ trống (4)|relax|relaxing|relaxed|relaxation|Help sb + V nguyên mẫu.
+Blank (1)|as|than|like|so|So sánh ngang bằng: as important as.
+Blank (2)|so|although|because|unless|Nêu kết quả: so.
+Blank (3)|leave|leaving|left|leaves|Try to + V nguyên mẫu.
+Blank (4)|relax|relaxing|relaxed|relaxation|Help sb + V nguyên mẫu.
 -
-=Đọc đoạn văn và trả lời câu hỏi.
+=Read the passage and answer the questions.
 p:When Ms. Hien opened her small bookshop in Can Tho, friends told her that nobody bought paper books any more. She did not listen. Instead of competing with online stores on price, she offered something they could not: a place to meet. On Tuesdays, writers read their stories aloud. On Fridays, children listen to fairy tales in both Vietnamese and English. Customers may also swap an old book for another one for free. After three years, the shop has not made her rich, but it pays its bills, and it has become the heart of the neighbourhood. "People come for a book," Ms. Hien says, "and they stay for a conversation."
 What did Ms. Hien's friends think?|A bookshop would not succeed.|Books were too cheap.|She should open online.|She should write stories.|Nobody bought paper books any more.
 What does her shop offer that online stores cannot?|A place to meet.|Lower prices.|Faster delivery.|More books.|A place to meet.
@@ -503,50 +503,50 @@ When do children listen to fairy tales?|On Fridays.|On Tuesdays.|At weekends.|Ev
 The word "swap" is closest in meaning to ___.|exchange|sell|borrow|lose|Swap là đổi.
 Which statement is TRUE about the shop?|It earns enough to pay its bills.|It has made her very rich.|It closed after three years.|It sells only English books.|It pays its bills.
 What does Ms. Hien mean in the last sentence?|The shop brings people together.|Customers talk too loudly.|Her books are too long.|People don't buy books.|Người ta ở lại để trò chuyện.
-=Chọn câu cùng nghĩa với câu đã cho.
+=Choose the sentence closest in meaning to the given one.
 They started learning English five years ago.|They have learned English for five years.|They learned English for five years.|They have started English since five years.|They haven't learned English for five years.|Bắt đầu 5 năm trước và còn học: hiện tại hoàn thành.
 "Where do you live?" the policeman asked me.|The policeman asked me where I lived.|The policeman asked me where did I live.|The policeman asked me where do I live.|The policeman told me where I lived.|Tường thuật câu hỏi: không đảo ngữ, lùi thì.
 Hoa runs faster than anyone else in her class.|Hoa is the fastest runner in her class.|Hoa runs as fast as her class.|Someone in her class runs faster than Hoa.|Hoa isn't the fastest runner in her class.|Nhanh hơn mọi người tức nhanh nhất.
 Study hard or you will fail the exam.|If you don't study hard, you will fail the exam.|If you study hard, you will fail the exam.|Unless you fail the exam, you study hard.|You study hard because you fail the exam.|Or nghĩa là nếu không thì.
-=Chọn câu nối đúng nhất từ hai câu đã cho.
+=Choose the sentence that best combines the two given ones.
 The coffee was very hot. I couldn't drink it.|The coffee was too hot for me to drink.|The coffee was hot enough for me to drink.|The coffee was so hot that I drank it.|The coffee was not hot because I couldn't drink it.|Too + adj + for sb + to V.
 He was tired. He kept working.|In spite of being tired, he kept working.|Because of being tired, he kept working.|He was tired, so he kept working.|He was so tired that he kept working.|In spite of + V-ing: mặc dù.
 #T1|Tốt nghiệp THPT, đề 1|50|
-=Đọc tờ quảng cáo và chọn phương án đúng cho mỗi chỗ trống từ 1 đến 6.
+=Read the advertisement and choose the best option for each blank from 1 to 6.
 p:SUNRISE LANGUAGE CLUB
 Do you want to speak English with (1) ___? Join our weekend club! We offer small classes (2) ___ by experienced teachers, and every lesson focuses (3) ___ real conversation. Members can also use our (4) ___ free of charge. Sign up before 30 June (5) ___ a 20% discount. Don't miss this chance to (6) ___ friends and improve your skills at the same time!
-Chỗ trống (1)|confidence|confident|confidently|confide|Sau giới từ with cần danh từ.
-Chỗ trống (2)|taught|teaching|to teach|which taught|Rút gọn bị động: classes taught by.
-Chỗ trống (3)|on|at|in|for|Focus on.
-Chỗ trống (4)|online learning library|library online learning|learning online library|library learning online|Trật tự: tính từ bổ nghĩa đứng trước danh từ chính library.
-Chỗ trống (5)|to get|getting|get|got|To V chỉ mục đích.
-Chỗ trống (6)|make|do|have got|take|Make friends.
+Blank (1)|confidence|confident|confidently|confide|Sau giới từ with cần danh từ.
+Blank (2)|taught|teaching|to teach|which taught|Rút gọn bị động: classes taught by.
+Blank (3)|on|at|in|for|Focus on.
+Blank (4)|online learning library|library online learning|learning online library|library learning online|Trật tự: tính từ bổ nghĩa đứng trước danh từ chính library.
+Blank (5)|to get|getting|get|got|To V chỉ mục đích.
+Blank (6)|make|do|have got|take|Make friends.
 -
-=Đọc thông báo và chọn phương án đúng cho mỗi chỗ trống từ 7 đến 12.
+=Read the announcement and choose the best option for each blank from 7 to 12.
 p:HOW TO CUT FOOD WASTE AT HOME
 Every year, families throw away a large (7) ___ of food that could still be eaten. Here are some simple tips. Plan your meals and write a shopping list; (8) ___, you will buy only what you need. Store food properly and check the use-by dates. Do not (9) ___ leftovers; turn them into soup or fried rice instead. Some shops sell "ugly" vegetables at lower prices, while (10) ___ give them to charities. Small (11) ___ like these can save money and protect the planet. Remember to (12) ___ your ideas with your neighbours!
-Chỗ trống (7)|amount|number|few|majority|Food không đếm được: a large amount of.
-Chỗ trống (8)|in this way|in contrast|on the other hand|despite this|Nêu kết quả của cách làm: in this way.
-Chỗ trống (9)|throw away|give in|look after|turn up|Throw away: vứt đi.
-Chỗ trống (10)|others|another|the other|other|Some ... others: một số khác, đứng một mình.
-Chỗ trống (11)|changes|exchanges|damages|chances|Small changes: thay đổi nhỏ.
-Chỗ trống (12)|share|divide up|separate|spend|Share your ideas: chia sẻ ý tưởng.
+Blank (7)|amount|number|few|majority|Food không đếm được: a large amount of.
+Blank (8)|in this way|in contrast|on the other hand|despite this|Nêu kết quả của cách làm: in this way.
+Blank (9)|throw away|give in|look after|turn up|Throw away: vứt đi.
+Blank (10)|others|another|the other|other|Some ... others: một số khác, đứng một mình.
+Blank (11)|changes|exchanges|damages|chances|Small changes: thay đổi nhỏ.
+Blank (12)|share|divide up|separate|spend|Share your ideas: chia sẻ ý tưởng.
 -
-=Sắp xếp các câu thành đoạn hội thoại, bức thư hoặc đoạn văn hoàn chỉnh.
+=Put the sentences in order to make a complete conversation, letter or paragraph.
 a. Lan: Really? What did you see there?  b. Ben: I went to the Museum of Ethnology.  c. Lan: Hi, Ben. What did you do last weekend?|c – b – a|a – b – c|b – c – a|c – a – b|Chào hỏi, trả lời, rồi hỏi tiếp.
 a. Mum: Then ask your teacher for some advice after class.  b. Mum: What's wrong, dear? You look worried.  c. Son: I've got a presentation tomorrow and I feel nervous.  d. Son: Good idea. I'll do that.  e. Son: I have, but I still forget my words.  f. Mum: Have you practised it?|b – c – f – e – a – d|b – e – f – c – a – d|f – e – b – c – a – d|b – c – a – e – f – d|Hỏi thăm, nêu lý do, hỏi đã tập chưa, đáp, khuyên, nhận lời.
 Dear Anna,  a. I especially loved the cooking class you arranged for us.  b. Thank you so much for looking after me during my stay in London.  c. I hope you can visit me in Hanoi next year so I can return your kindness.  d. I arrived home safely last night.  e. My family were delighted with the cake we baked together.  Love, Mai|d – b – a – e – c|b – c – a – d – e|a – e – d – b – c|c – d – b – a – e|Báo đã về, cảm ơn, kể kỷ niệm, chi tiết bánh, rồi mời.
 a. As a result, I can now talk to foreign visitors without feeling shy.  b. I used to be afraid of speaking English in public.  c. Then a friend persuaded me to join a volunteer guide team.  d. At first I only smiled and pointed, but I learned new phrases every week.  e. Looking back, joining that team was the best decision of my school years.|b – c – d – a – e|c – b – a – d – e|b – a – c – d – e|e – b – d – c – a|Trước kia, bước ngoặt, quá trình, kết quả, nhìn lại.
 a. These gardens cool the air and give residents a place to relax.  b. Many cities are running out of space for parks.  c. However, they need regular care, so owners must plan carefully.  d. One solution is to grow plants on the roofs of buildings.  e. With good planning, green roofs could change the way our cities look and feel.|b – d – a – c – e|d – b – c – a – e|b – a – d – e – c|a – c – b – d – e|Vấn đề, giải pháp, lợi ích, hạn chế, kết luận.
-=Đọc đoạn văn và chọn phương án đúng cho mỗi chỗ trống từ 18 đến 22.
+=Read the passage and choose the best option for each blank from 18 to 22.
 p:Tran Thi Mai, (18) ___, has become an unlikely star of the internet. Her videos show her cooking traditional dishes in a clay kitchen in Ben Tre. She began filming in 2021, when her grandson gave her an old phone. (19) ___. Within a year, half a million people were following her. What makes the videos special is their slow pace. There is no loud music, and Mai rarely looks at the camera. (20) ___, viewers hear the sound of rain, chickens and boiling water. Many followers live abroad and say that (21) ___. Mai does not earn much from her channel, but she is pleased that young people are writing to ask for recipes. "(22) ___," she says, "someone has to teach the grandchildren."
-Chỗ trống (18)|a 74-year-old grandmother from the Mekong Delta|is a 74-year-old grandmother|who she is 74 years old|whose age 74|Cụm danh từ đồng vị, câu đã có động từ has become.
-Chỗ trống (19)|At first, only her neighbours watched|Because only her neighbours watched|Only watching by her neighbours|To be watched at first by neighbours|Cần một câu hoàn chỉnh có chủ ngữ và động từ.
-Chỗ trống (20)|Instead|As a result of|Despite|Unless|Thay vì nhạc lớn, người xem nghe tiếng mưa: Instead.
-Chỗ trống (21)|the videos remind them of home|reminding them of home the videos|the videos which remind them of home|remind the videos of their home|Sau say that cần mệnh đề đầy đủ.
-Chỗ trống (22)|If these dishes are to survive|These dishes surviving are|So that these dishes survived|Without these dishes survive|Mệnh đề điều kiện hợp nghĩa với someone has to teach.
+Blank (18)|a 74-year-old grandmother from the Mekong Delta|is a 74-year-old grandmother|who she is 74 years old|whose age 74|Cụm danh từ đồng vị, câu đã có động từ has become.
+Blank (19)|At first, only her neighbours watched|Because only her neighbours watched|Only watching by her neighbours|To be watched at first by neighbours|Cần một câu hoàn chỉnh có chủ ngữ và động từ.
+Blank (20)|Instead|As a result of|Despite|Unless|Thay vì nhạc lớn, người xem nghe tiếng mưa: Instead.
+Blank (21)|the videos remind them of home|reminding them of home the videos|the videos which remind them of home|remind the videos of their home|Sau say that cần mệnh đề đầy đủ.
+Blank (22)|If these dishes are to survive|These dishes surviving are|So that these dishes survived|Without these dishes survive|Mệnh đề điều kiện hợp nghĩa với someone has to teach.
 -
-=Đọc đoạn văn và trả lời câu hỏi từ 23 đến 30.
+=Read the passage and answer questions 23 to 30.
 p:In many Vietnamese cities, the morning traffic is as loud as a concert. Noise is often treated as a small annoyance, yet doctors now regard it as a serious threat to health. People who live beside busy roads sleep badly even when they believe they are used to the sound. Their bodies continue to release stress hormones, which over time can raise blood pressure and damage the heart.
 Children are affected too. A study of schools near an airport found that pupils in the noisiest classrooms were several months behind in reading. When the airport moved, their scores improved, which suggests that the harm can be reversed.
 Solutions do exist. Trees and walls along roads absorb some sound, and quieter road surfaces reduce it further. Electric buses are almost silent at low speeds. Some cities have even created "quiet zones" around hospitals, where drivers who use their horns are fined. The cheapest solution, however, costs nothing: drivers could simply stop using their horns when there is no danger.
@@ -559,7 +559,7 @@ Which of the following is NOT mentioned as a solution?|Banning motorbikes|Planti
 The word "reversed" in paragraph 2 is OPPOSITE in meaning to ___.|made permanent|undone|repaired|corrected|Reversed là đảo ngược được, trái với thành vĩnh viễn.
 What does the writer suggest in the last sentence?|Changing drivers' habits is a free solution.|Horns should be cheaper.|Drivers need more danger training.|Quiet zones cost too much.|Dừng bấm còi khi không cần thì không tốn tiền.
 -
-=Đọc đoạn văn và trả lời câu hỏi từ 31 đến 40.
+=Read the passage and answer questions 31 to 40.
 p:[1] For most of history, a person who forgot a fact had to live with the gap. Today the answer is seconds away on a phone, and psychologists have begun to ask what this does to memory. Their experiments point to a pattern often called "digital forgetting": when people expect that information will be saved, they remember it less well. What they do remember is where to find it.
 [2] Critics see this as a decline. If students store nothing in their heads, they argue, there is nothing to think with. Understanding a poem or solving a problem in physics depends on linking new ideas to ones already known. A person who must look up every word will never enjoy a novel.
 [3] Others are more relaxed. Humans have always placed knowledge outside the mind, first in songs, then in books. The Greek philosopher Socrates worried that writing itself would weaken memory, yet writing allowed people to build on the thoughts of strangers. In the same way, a phone may free the mind for tasks that machines do badly, such as judging, imagining and caring.
@@ -576,41 +576,41 @@ What can be inferred from the passage?|The effect of phones on memory depends on
 Which best summarises the whole passage?|Phones change how we remember, but used wisely they can support memory rather than replace it.|Phones destroy memory and should be avoided by all students.|Human memory has not changed since the time of Socrates.|Searching online is always better than remembering facts.|Bài cân nhắc hai phía rồi kết luận dùng đúng cách.
 -
 #T2|Tốt nghiệp THPT, đề 2|50|
-=Đọc tờ rơi và chọn phương án đúng cho mỗi chỗ trống từ 1 đến 6.
+=Read the leaflet and choose the best option for each blank from 1 to 6.
 p:VOLUNTEER WITH OCEAN FRIENDS!
 Are you worried (1) ___ plastic in our seas? Ocean Friends is looking for (2) ___ volunteers this summer. You will help clean beaches, record data and give talks to tourists (3) ___ know little about sea life. No experience is needed, as full (4) ___ will be provided. We ask only that you (5) ___ at least one morning a week. To apply, please (6) ___ the online form by 15 May.
-Chỗ trống (1)|about|for|with|of|Worried about.
-Chỗ trống (2)|enthusiastic young|young enthusiastic of|enthusiasm young|youngly enthusiastic|Hai tính từ bổ nghĩa cho volunteers: ý kiến trước, tuổi sau.
-Chỗ trống (3)|who|which|whose|whom|Tourists là người, làm chủ ngữ: who.
-Chỗ trống (4)|training|trainer|trained|trainee|Cần danh từ chỉ việc đào tạo.
-Chỗ trống (5)|spare|spend up|waste|lose|Spare a morning: dành ra một buổi sáng.
-Chỗ trống (6)|fill in|fill up with|put on|turn into|Fill in the form: điền đơn.
+Blank (1)|about|for|with|of|Worried about.
+Blank (2)|enthusiastic young|young enthusiastic of|enthusiasm young|youngly enthusiastic|Hai tính từ bổ nghĩa cho volunteers: ý kiến trước, tuổi sau.
+Blank (3)|who|which|whose|whom|Tourists là người, làm chủ ngữ: who.
+Blank (4)|training|trainer|trained|trainee|Cần danh từ chỉ việc đào tạo.
+Blank (5)|spare|spend up|waste|lose|Spare a morning: dành ra một buổi sáng.
+Blank (6)|fill in|fill up with|put on|turn into|Fill in the form: điền đơn.
 -
-=Đọc thông báo và chọn phương án đúng cho mỗi chỗ trống từ 7 đến 12.
+=Read the announcement and choose the best option for each blank from 7 to 12.
 p:SCHOOL LIBRARY: NEW RULES FROM SEPTEMBER
 The library will stay open until 7 p.m. on weekdays (7) ___ students can study after class. Each student may borrow up to five books (8) ___ a time. Books must (9) ___ within two weeks; otherwise, a small fee will be charged. Mobile phones should be switched to silent mode, and phone calls are not (10) ___ inside. A number of new computers have been installed, (11) ___ students may use for research only. We would (12) ___ it if everyone kept the tables clean. Thank you!
-Chỗ trống (7)|so that|in order to|because of|even if|Chỉ mục đích, sau là mệnh đề: so that.
-Chỗ trống (8)|at|in|on|for|At a time: mỗi lần.
-Chỗ trống (9)|be returned|return|be returning|have returned|Bị động với must.
-Chỗ trống (10)|allowed|let|agreed|accepted to|Be allowed: được phép.
-Chỗ trống (11)|which|that|what|where|Mệnh đề không xác định sau dấu phẩy: which.
-Chỗ trống (12)|appreciate|thank|enjoy that|admire|We would appreciate it if: mẫu nhờ lịch sự.
+Blank (7)|so that|in order to|because of|even if|Chỉ mục đích, sau là mệnh đề: so that.
+Blank (8)|at|in|on|for|At a time: mỗi lần.
+Blank (9)|be returned|return|be returning|have returned|Bị động với must.
+Blank (10)|allowed|let|agreed|accepted to|Be allowed: được phép.
+Blank (11)|which|that|what|where|Mệnh đề không xác định sau dấu phẩy: which.
+Blank (12)|appreciate|thank|enjoy that|admire|We would appreciate it if: mẫu nhờ lịch sự.
 -
-=Sắp xếp các câu thành đoạn hội thoại, bức thư hoặc đoạn văn hoàn chỉnh.
+=Put the sentences in order to make a complete conversation, letter or paragraph.
 a. Nam: Thanks. I'll try it this evening.  b. Nam: My laptop has become really slow.  c. Rose: Have you tried deleting some old files?|b – c – a|a – b – c|c – a – b|b – a – c|Nêu vấn đề, gợi ý, cảm ơn.
 a. Interviewer: And why did you leave your last job?  b. Applicant: Thank you for inviting me.  c. Interviewer: Good morning. Please take a seat.  d. Applicant: The company moved to another city.  e. Interviewer: I see. When could you start with us?|c – b – a – d – e|b – c – a – e – d|a – d – c – b – e|c – a – b – d – e|Mời ngồi, cảm ơn, hỏi lý do nghỉ, trả lời, hỏi ngày bắt đầu.
 Dear Mr. Brown,  a. Unfortunately, two of the lamps were broken when the box arrived.  b. I would be grateful if you could replace them as soon as possible.  c. I am writing about the order I received on 3 March.  d. I have attached photos of the damage and a copy of the receipt.  e. I look forward to your reply.  Yours sincerely, Le Hoa|c – a – d – b – e|a – c – b – d – e|c – b – a – e – d|d – c – a – b – e|Lý do viết, vấn đề, bằng chứng, yêu cầu, kết thư.
 a. By the end of the month, I was reading for half an hour without noticing.  b. So I decided to read just two pages before bed each night.  c. Last year I realised I had not finished a single book since primary school.  d. The first few evenings were hard, because I kept checking my phone.  e. It taught me that small habits matter more than big plans.|c – b – d – a – e|b – c – a – d – e|c – d – b – e – a|d – a – c – b – e|Nhận ra, quyết định, khó khăn, tiến bộ, bài học.
 a. For example, a shop can use it to answer simple questions at midnight.  b. Artificial intelligence is changing customer service.  c. Still, customers with complicated problems usually prefer to talk to a person.  d. It can deal with thousands of messages at once and never gets tired.  e. The most successful companies therefore combine the two.|b – d – a – c – e|b – c – e – d – a|d – a – b – e – c|a – b – d – c – e|Chủ đề, ưu điểm, ví dụ, hạn chế, kết luận.
-=Đọc đoạn văn và chọn phương án đúng cho mỗi chỗ trống từ 18 đến 22.
+=Read the passage and choose the best option for each blank from 18 to 22.
 p:Bamboo has been used in Viet Nam for thousands of years, but (18) ___. It grows faster than any tree, needs little water and (19) ___. A young company in Thanh Hoa, (20) ___, now makes bicycles from bamboo. The frames are light and absorb the shocks of rough roads. (21) ___, each bicycle takes about forty hours of work. The price is therefore higher than that of an ordinary model. The founders are not discouraged. They believe that (22) ___.
-Chỗ trống (18)|it is now attracting new attention|now attracting new attention it|which is attracting new attention|having attracted new attention|Sau but cần một mệnh đề đầy đủ.
-Chỗ trống (19)|can be harvested without killing the plant|harvesting without killing the plant|to harvest without killing the plant|which harvested without killing the plant|Song song với grows, needs: động từ chia.
-Chỗ trống (20)|founded by three engineers in 2019|which founding by three engineers|three engineers founded it|was founded by three engineers|Rút gọn mệnh đề bị động.
-Chỗ trống (21)|Because every frame is made by hand|Every frame is made by hand|Despite made by hand|Making by hand every frame|Mệnh đề lý do nối với mệnh đề chính.
-Chỗ trống (22)|buyers will pay more for a product that lasts|buyers paying more for a lasting product|that buyers will pay for lasting|to pay more for a product that lasts|Sau believe that cần mệnh đề đầy đủ.
+Blank (18)|it is now attracting new attention|now attracting new attention it|which is attracting new attention|having attracted new attention|Sau but cần một mệnh đề đầy đủ.
+Blank (19)|can be harvested without killing the plant|harvesting without killing the plant|to harvest without killing the plant|which harvested without killing the plant|Song song với grows, needs: động từ chia.
+Blank (20)|founded by three engineers in 2019|which founding by three engineers|three engineers founded it|was founded by three engineers|Rút gọn mệnh đề bị động.
+Blank (21)|Because every frame is made by hand|Every frame is made by hand|Despite made by hand|Making by hand every frame|Mệnh đề lý do nối với mệnh đề chính.
+Blank (22)|buyers will pay more for a product that lasts|buyers paying more for a lasting product|that buyers will pay for lasting|to pay more for a product that lasts|Sau believe that cần mệnh đề đầy đủ.
 -
-=Đọc đoạn văn và trả lời câu hỏi từ 23 đến 30.
+=Read the passage and answer questions 23 to 30.
 p:Working four days a week for the same pay sounds like a dream, but dozens of companies have now tested it. In one large trial, staff worked 32 hours instead of 40, and managers agreed to judge results rather than hours at the desk. After six months, most firms reported that income had stayed the same or grown slightly. Sick days fell sharply, and fewer workers left.
 How was this possible? Teams cut long meetings, used technology for routine tasks and protected quiet hours for difficult work. "We discovered how much time we had been wasting," one manager admitted.
 The idea does not suit everyone. Hospitals, restaurants and factories need people to be present, so a shorter week may mean hiring extra staff. Some employees also found the four days exhausting, because the same amount of work was squeezed into less time. Supporters reply that the plan fails only when companies reduce hours without changing how work is organised.
@@ -623,7 +623,7 @@ Why may the plan be difficult for hospitals?|They need staff to be there all the
 The word "it" in paragraph 1 refers to ___.|the four-day week|the same pay|a dream job|a company|Tested it: thử tuần làm 4 ngày.
 According to supporters, the plan succeeds when ___.|companies also change the way work is organised|companies only reduce hours|workers do more in less time without help|managers count hours carefully|Fails only when hours are cut without changing how work is organised.
 -
-=Đọc đoạn văn và trả lời câu hỏi từ 31 đến 40.
+=Read the passage and answer questions 31 to 40.
 p:[1] A museum used to be a quiet building where visitors looked at objects behind glass. Touching was forbidden, labels were long, and children were often bored. Over the last two decades, many museums have changed their approach. They now invite visitors to handle copies, walk through sound and light, or wear headsets that rebuild a lost temple around them.
 [2] The reasons are partly financial. Public money has shrunk in many countries, so museums must attract larger crowds. Yet there is also an educational argument. People remember an experience better when several senses are involved, and a visitor who has ground rice with a stone tool understands ancient life in a way that no label can offer.
 [3] Not everyone is delighted. Some historians complain that technology steals attention from the objects themselves. A crowd may queue for twenty minutes to try a headset and then walk past a genuine two-thousand-year-old drum without a glance. Equipment is also costly to maintain, and nothing looks sadder than a dark screen with a sign saying "out of order".
